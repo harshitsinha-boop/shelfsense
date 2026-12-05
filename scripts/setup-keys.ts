@@ -67,8 +67,32 @@ if (await yes('Set up Neon now?')) {
   }
 }
 
-// 3 ── GitHub
-step(3, 'GitHub repo');
+// 3 ── Optional integrations
+step(3, 'Optional integrations (all skippable: mock mode works without them)');
+const ENV_KEYS = ['DB_MODE', 'DATABASE_URL', 'AI_MODE', 'GEMINI_API_KEY', 'GEMINI_FAST_MODEL', 'GEMINI_SMART_MODEL', 'GEMINI_FALLBACK_MODEL', 'AI_DAILY_BUDGET', 'APP_URL', 'NEXT_PUBLIC_PORT_URL',
+  'SLACK_WEBHOOK_URL', 'SLACK_CHANNEL_LABEL', 'TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID', 'RESEND_API_KEY', 'RESEND_TO', 'RESEND_FROM',
+  'WHATSAPP_TOKEN', 'WHATSAPP_PHONE_NUMBER_ID', 'WHATSAPP_TO', 'LANGFUSE_PUBLIC_KEY', 'LANGFUSE_SECRET_KEY', 'LANGFUSE_BASE_URL', 'CRON_SECRET', 'DEMO_PASSCODE'];
+
+async function optional(name: string, help: string, fields: { k: string; q: string; def?: string }[], test?: string) {
+  if (!(await yes(`Set up ${name}?`, false))) return;
+  console.log(help);
+  for (const f of fields) { const v = await ask(f.q, f.def); if (v) setEnv(f.k, v); }
+  if (test) {
+    const r = sh('npx', ['tsx', 'scripts/test-send.ts', test]);
+    summary[name] = r.ok ? 'ok' : 'FAILED';
+    console.log(r.ok ? `✅ ${name} test sent (vercel gets the values in step 5)` : `❌ ${name} test failed: read the message above, fix .env.local and re-run`);
+  }
+}
+await optional('Slack', 'Create an incoming webhook: https://api.slack.com/messaging/webhooks', [{ k: 'SLACK_WEBHOOK_URL', q: 'SLACK_WEBHOOK_URL' }, { k: 'SLACK_CHANNEL_LABEL', q: 'Channel name to show in the UI', def: '#ops-alerts' }], 'slack');
+await optional('Telegram', 'Create a bot with @BotFather, send it a message, then get your chat id from https://api.telegram.org/bot<TOKEN>/getUpdates', [{ k: 'TELEGRAM_BOT_TOKEN', q: 'TELEGRAM_BOT_TOKEN' }, { k: 'TELEGRAM_CHAT_ID', q: 'TELEGRAM_CHAT_ID' }], 'telegram');
+await optional('Resend email', 'Free key: https://resend.com/api-keys . Until you verify a domain, RESEND_TO must be your own Resend account email.', [{ k: 'RESEND_API_KEY', q: 'RESEND_API_KEY' }, { k: 'RESEND_TO', q: 'RESEND_TO (your own email)' }], 'email');
+await optional('WhatsApp test number', 'Meta for Developers → your app → WhatsApp → API setup: https://developers.facebook.com/apps . Add and verify your phone as a recipient. The temporary token expires in ~24 h.', [{ k: 'WHATSAPP_TOKEN', q: 'WHATSAPP_TOKEN' }, { k: 'WHATSAPP_PHONE_NUMBER_ID', q: 'WHATSAPP_PHONE_NUMBER_ID' }, { k: 'WHATSAPP_TO', q: 'WHATSAPP_TO (your number, digits only with country code)' }], 'whatsapp');
+await optional('Langfuse tracing', 'Free Hobby project: https://cloud.langfuse.com → Settings → API keys', [{ k: 'LANGFUSE_PUBLIC_KEY', q: 'LANGFUSE_PUBLIC_KEY' }, { k: 'LANGFUSE_SECRET_KEY', q: 'LANGFUSE_SECRET_KEY' }, { k: 'LANGFUSE_BASE_URL', q: 'LANGFUSE_BASE_URL', def: 'https://cloud.langfuse.com' }], 'langfuse');
+if (await yes('Generate a CRON_SECRET (lets Vercel Cron run your scheduled jobs)?', false)) { setEnv('CRON_SECRET', (await import('node:crypto')).randomBytes(24).toString('hex')); console.log('✅ CRON_SECRET generated (not printed).'); }
+if (await yes('Set a DEMO_PASSCODE (required to press "Run now" once live sending is on)?', false)) { const p = await ask('DEMO_PASSCODE'); if (p) setEnv('DEMO_PASSCODE', p); }
+
+// 4 ── GitHub
+step(4, 'GitHub repo');
 let repoUrl = '';
 if (await yes('Create the public GitHub repo and push?')) {
   if (!sh('gh', ['auth', 'status'], { quiet: true }).ok) { console.log('Run `gh auth login` in another terminal, then continue.'); await ask('Press Enter when done'); }
@@ -80,14 +104,14 @@ if (await yes('Create the public GitHub repo and push?')) {
   summary.github = r.ok ? repoUrl : 'FAILED';
 }
 
-// 4 ── Vercel
-step(4, 'Vercel (Hobby)');
+// 5 ── Vercel
+step(5, 'Vercel (Hobby)');
 let liveUrl = '';
 if (await yes('Deploy to Vercel now?')) {
   if (!has('vercel')) console.log('Install the CLI first: npm i -g vercel');
   else {
     sh('vercel', ['link', '--yes', '--project', repoName]);
-    for (const k of ['DB_MODE', 'DATABASE_URL', 'AI_MODE', 'GEMINI_API_KEY', 'GEMINI_FAST_MODEL', 'GEMINI_SMART_MODEL', 'APP_URL']) {
+    for (const k of ENV_KEYS) {
       const v = process.env[k];
       if (!v) continue;
       sh('vercel', ['env', 'rm', k, 'production', '--yes'], { quiet: true });
@@ -96,20 +120,20 @@ if (await yes('Deploy to Vercel now?')) {
     const d = sh('vercel', ['--prod', '--yes'], { quiet: true });
     liveUrl = d.out.split('\n').pop() ?? '';
     console.log(d.ok ? `✅ Deployed: ${liveUrl}` : '❌ Deploy failed – run `vercel --prod` to see the log');
-    console.log('Hobby limits check: API routes set maxDuration ≤ 30s (limit 60s); AI calls are queued + cached; no cron jobs; static assets < 100 MB.');
+    console.log('Hobby limits check: API routes set maxDuration ≤ 30s (limit 60s); AI calls are queued + cached; cron runs once a day (vercel.json); static assets < 100 MB.');
     summary.vercel = d.ok ? liveUrl : 'FAILED';
   }
 }
 
-// 5 ── Smoke test
-step(5, 'Smoke test the production URL');
+// 6 ── Smoke test
+step(6, 'Smoke test the production URL');
 if (liveUrl && (await yes('Run the smoke test against production?'))) {
   const r = sh('npx', ['tsx', 'scripts/smoke-test.ts', liveUrl, ...(process.env.AI_MODE === 'live' ? ['--live'] : [])]);
   summary.smoke = r.ok ? 'passed' : 'FAILED';
 }
 
-// 6 ── Summary
-step(6, 'Done');
+// 7 ── Summary
+step(7, 'Done');
 console.log(`Live URL : ${liveUrl || '(not deployed)'}\nRepo URL : ${repoUrl || '(not created)'}\nChecks   : ${JSON.stringify(summary)}`);
 console.log(`\nRecord in the demo video (≈2 min, see docs/DEMO.md):\n 1. Home hero + the numbers\n 2. ▶ 60-second tour\n 3. Click "Why?" on a score\n 4. Generate + edit an AI draft (note the ✨ badge and sources)\n 5. How-it-works diagram + Evals page`);
 rl.close();

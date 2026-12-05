@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { CBadge, CButton, CCard, CCardBody, CCardHeader, CFormTextarea, CPlaceholder } from '@coreui/react';
 
-export interface AiMetaInfo { mode: string; model: string; latencyMs: number }
+export interface AiMetaInfo { mode: string; model: string; latencyMs: number; note?: string }
 
 /** AI text, honestly labelled: ✨ AI draft badge, sources used, Regenerate + Edit + Copy. */
 export function AiDraftCard({
@@ -68,6 +68,7 @@ export function AiDraftCard({
                 {copied ? '✓ Copied' : 'Copy'}
               </CButton>
               {modeNote && <span className="small text-body-secondary">{modeNote}</span>}
+              {meta?.note && <span className="small text-warning-emphasis">{meta.note}</span>}
             </div>
             {basedOn && basedOn.length > 0 && <div className="small text-body-secondary mt-2">Based on: {basedOn.join(' · ')}</div>}
           </>

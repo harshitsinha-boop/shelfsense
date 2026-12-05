@@ -1,0 +1,6 @@
+{
+  "task": "example_agent",
+  "responses": {
+    "default": { "reply": "Thanks for getting in touch. I can see your account is active, and I've asked your account manager to follow up with you within one business day to help with this." }
+  }
+}

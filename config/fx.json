@@ -1,0 +1,5 @@
+{
+  "_note": "Fixed fallback rates (units per 1 USD), used when the Frankfurter API is unreachable. Update occasionally.",
+  "asOf": "2026-12-01",
+  "usd": { "USD": 1, "INR": 84.5, "AED": 3.6725, "EUR": 0.93, "GBP": 0.79, "SGD": 1.34 }
+}

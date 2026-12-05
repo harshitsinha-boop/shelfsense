@@ -8,6 +8,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
 import { cacheGet, cacheKey, cacheSet, logEvent } from './cache';
+import { query } from './db';
+import { traceAi } from './integrations/trace';
 
 export type AiMode = 'mock' | 'live';
 export type Tier = 'fast' | 'smart';
@@ -30,6 +32,8 @@ export interface AiMeta {
   latencyMs: number;
   inputTokens?: number;
   outputTokens?: number;
+  /** Shown in the UI, e.g. when the daily budget forced a saved answer. */
+  note?: string;
 }
 
 export interface AiResult<T> {
@@ -126,6 +130,29 @@ export async function withBackoff<T>(fn: () => Promise<T>, tries = 4, baseMs = 1
   }
 }
 
+/* ------------------------- daily budget (free tier) ---------------------- */
+
+export function aiBudget(): number {
+  const n = Number(process.env.AI_DAILY_BUDGET ?? 150);
+  return Number.isFinite(n) && n >= 0 ? n : 150;
+}
+
+/** Live Gemini calls made today (UTC), counted from app_events. */
+export async function aiCallsToday(): Promise<number> {
+  try {
+    const rows = await query<{ n: string }>(`SELECT count(*) AS n FROM app_events WHERE kind = 'ai_call' AND created_at >= date_trunc('day', now() at time zone 'utc') at time zone 'utc'`);
+    return Number(rows[0]?.n ?? 0);
+  } catch {
+    return 0;
+  }
+}
+
+export const BUDGET_NOTE = 'Daily AI budget reached – showing a saved answer.';
+
+async function overBudget(): Promise<boolean> {
+  return (await aiCallsToday()) >= aiBudget();
+}
+
 /* -------------------------------- live call ------------------------------ */
 
 let client: any;
@@ -150,17 +177,29 @@ async function callGemini(model: string, prompt: string, opts: AiOptions, jsonSc
     config.responseJsonSchema = jsonSchema;
   }
   const t0 = Date.now();
-  const res: any = await enqueue(() => withBackoff(() => ai.models.generateContent({ model, contents: prompt, config })));
+  const gen = (m: string) => ai.models.generateContent({ model: m, contents: prompt, config });
+  const fallbackModel = process.env.GEMINI_FALLBACK_MODEL?.trim();
+  let usedModel = model;
+  let res: any;
+  try {
+    // With a fallback configured, fail fast on 429 and switch models instead of waiting.
+    res = await enqueue(() => withBackoff(() => gen(model), fallbackModel && fallbackModel !== model ? 1 : 4));
+  } catch (e) {
+    if (fallbackModel && fallbackModel !== model && is429(e)) {
+      usedModel = fallbackModel;
+      res = await enqueue(() => withBackoff(() => gen(fallbackModel)));
+    } else throw e;
+  }
   const latencyMs = Date.now() - t0;
   const meta: AiMeta = {
     mode: 'live',
-    model,
+    model: usedModel,
     latencyMs,
     inputTokens: res.usageMetadata?.promptTokenCount,
     outputTokens: res.usageMetadata?.candidatesTokenCount,
   };
-  console.log(`[ai] ${model} ${latencyMs}ms in=${meta.inputTokens ?? '?'} out=${meta.outputTokens ?? '?'} task=${opts.task}`);
-  await logEvent('ai_call', { task: opts.task, model, latencyMs, in: meta.inputTokens, out: meta.outputTokens });
+  console.log(`[ai] ${usedModel} ${latencyMs}ms in=${meta.inputTokens ?? '?'} out=${meta.outputTokens ?? '?'} task=${opts.task}`);
+  await logEvent('ai_call', { task: opts.task, model: usedModel, latencyMs, in: meta.inputTokens, out: meta.outputTokens });
   return { text: (res.text ?? '') as string, meta };
 }
 
@@ -178,7 +217,7 @@ function extractJson(text: string): unknown {
 /* --------------------------------- public API ---------------------------- */
 
 /** Structured output: JSON mode + zod validation, one retry with the validation error fed back. */
-export async function generateJSON<S extends z.ZodType>(
+async function generateJSONInner<S extends z.ZodType>(
   prompt: string,
   schema: S,
   opts: AiOptions,
@@ -197,6 +236,10 @@ export async function generateJSON<S extends z.ZodType>(
     await logEvent('ai_cache_hit', { task: opts.task });
     return { data: schema.parse(JSON.parse(hit)), meta: { mode: 'cache', model, latencyMs: Date.now() - t0 } };
   }
+  if (await overBudget()) {
+    const data = schema.parse(mockResponse(opts));
+    return { data, meta: { mode: 'mock', model: 'fixture', latencyMs: Date.now() - t0, note: BUDGET_NOTE } };
+  }
   let lastErr = '';
   for (let attempt = 0; attempt < 2; attempt++) {
     const p = attempt === 0 ? prompt : `${prompt}\n\nYour previous answer was invalid: ${lastErr}\nReturn valid JSON only.`;
@@ -212,7 +255,7 @@ export async function generateJSON<S extends z.ZodType>(
   throw new Error(`AI returned invalid JSON twice for task "${opts.task}": ${lastErr}`);
 }
 
-export async function generateText(prompt: string, opts: AiOptions): Promise<AiResult<string>> {
+async function generateTextInner(prompt: string, opts: AiOptions): Promise<AiResult<string>> {
   const t0 = Date.now();
   if (aiMode() === 'mock') {
     const r = mockResponse(opts) as string | { text: string };
@@ -222,7 +265,25 @@ export async function generateText(prompt: string, opts: AiOptions): Promise<AiR
   const key = cacheKey(model, prompt, opts.grounding ? 'grounded' : 'text');
   const hit = await cacheGet(key);
   if (hit) return { data: hit, meta: { mode: 'cache', model, latencyMs: Date.now() - t0 } };
+  if (await overBudget()) {
+    const r = mockResponse(opts) as string | { text: string };
+    return { data: typeof r === 'string' ? r : r.text, meta: { mode: 'mock', model: 'fixture', latencyMs: Date.now() - t0, note: BUDGET_NOTE } };
+  }
   const { text, meta } = await callGemini(model, prompt, opts);
   await cacheSet(key, model, text);
   return { data: text, meta };
+}
+
+/* ------------------- public API (traced when Langfuse is on) ------------------ */
+
+export async function generateJSON<S extends z.ZodType>(prompt: string, schema: S, opts: AiOptions): Promise<AiResult<z.infer<S>>> {
+  const r = await generateJSONInner(prompt, schema, opts);
+  void traceAi({ task: opts.task, model: r.meta.model, mode: r.meta.mode, latencyMs: r.meta.latencyMs, inputTokens: r.meta.inputTokens, outputTokens: r.meta.outputTokens, cacheHit: r.meta.mode === 'cache', input: prompt, output: JSON.stringify(r.data) });
+  return r;
+}
+
+export async function generateText(prompt: string, opts: AiOptions): Promise<AiResult<string>> {
+  const r = await generateTextInner(prompt, opts);
+  void traceAi({ task: opts.task, model: r.meta.model, mode: r.meta.mode, latencyMs: r.meta.latencyMs, inputTokens: r.meta.inputTokens, outputTokens: r.meta.outputTokens, cacheHit: r.meta.mode === 'cache', input: prompt, output: r.data });
+  return r;
 }

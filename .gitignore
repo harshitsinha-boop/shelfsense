@@ -12,3 +12,5 @@ data/raw/*
 *.tsbuildinfo
 next-env.d.ts
 data/interim
+evals/promptfoo/.build
+evals/promptfoo/results.json

@@ -14,9 +14,17 @@ Goal: portfolio apps for senior Revenue / Partnerships / Founder's Office / Grow
 ## Conventions
 - `DB_MODE=pglite|neon`. pglite auto-migrates on first use; neon needs `npm run db:migrate && npm run db:load`.
 - `AI_MODE=mock|live`. Mock replays `fixtures/ai/<task>.json` (shape `{task, responses:{default, <key>}}`). **Every AI feature must have a task name and a fixture** so the full app works offline. `npm run ai:record` regenerates fixtures from live mode.
-- Never hardcode Gemini model ids. Run `npm run ai:models`; set `GEMINI_FAST_MODEL` (Flash-class) and `GEMINI_SMART_MODEL` (Pro-class).
+- Never hardcode Gemini model ids. Run `npm run ai:models`; it suggests Flash-Lite as `GEMINI_FAST_MODEL` and Flash as `GEMINI_SMART_MODEL`; optional `GEMINI_FALLBACK_MODEL` is retried once on a 429. `AI_DAILY_BUDGET` (default 150 live calls/day) caps usage: beyond it the app serves cache or fixtures.
 - Free-tier safety: AI calls go through the queue with 429 backoff and the `llm_cache` table. Keep API routes under `maxDuration` 30s.
 - Secrets live only in `.env.local` or Vercel env. Never commit them, print them, or return them from an API.
+
+## Integrations (Slack, Telegram, email, WhatsApp, FX, Langfuse): mock-first, never block, only message the owner
+- **Mock-first.** An integration is `live` only when *all* its env vars are set; otherwise `mock`: the action is written to the `outbox` table and shown as "would have sent…". Live sends are still logged, with status `sent` or `failed` + error.
+- **Never break the main flow.** Integrations never throw into a user action. On failure: log, mark `failed`, show a toast (`useSendToast`).
+- **Only message the owner.** WhatsApp only to `WHATSAPP_TO`, email only to `RESEND_TO`, Slack/Telegram only to the owner's own workspace/chat. No addresses, numbers or webhook URLs in code or committed files; the Outbox stores labels like "my inbox".
+- **Secrets stay server-side:** read from env, never logged (use `scrub()`), never sent to the browser.
+- New integrations go in `lib/integrations/`, get a row in `registry.ts` and a description in `APP.integrations`. Scheduled jobs live in `lib/app-jobs.ts`; Vercel Hobby cron is daily at most. The cron route requires `CRON_SECRET`; "Run now" requires `DEMO_PASSCODE` once any channel is live.
+- Red-team the agent with `npm run eval:redteam` (promptfoo runs via `npx`; never add it as a dependency).
 
 ## Free-tier rules
 Everything runs on: GitHub (public repos), Vercel Hobby, Neon Free (one project per app), Gemini API free tier, OpenStreetMap tiles, browser-native APIs. No paid services, no credit card. The story: "built on free tiers in a weekend; imagine real budgets and real data."

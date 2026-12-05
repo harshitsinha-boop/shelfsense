@@ -17,6 +17,7 @@ export const APP = {
   nav: [
     { href: '/', label: 'Home', icon: 'cilHome' },
     { href: '/how-it-works', label: 'How it works', icon: 'cilLightbulb' },
+    { href: '/automations', label: 'Automations', icon: 'cilBolt' },
     { href: '/evals', label: 'Evals', icon: 'cilChartLine' },
   ],
   tour: [
@@ -45,6 +46,17 @@ export const APP = {
     'Stream real-time product-usage events instead of a static snapshot.',
     'Use larger models with long context and per-customer fine-tuned scoring.',
   ],
+  /** What each integration does IN THIS APP (shown on /how-it-works and in the README). Edit per app. */
+  integrations: {
+    slack: 'Posts the daily risk digest and high-risk alerts to a team channel.',
+    telegram: 'Same alerts, to a personal Telegram chat (alternative to Slack).',
+    email: 'Emails the daily digest with the top-10 accounts as a CSV attachment.',
+    whatsapp: 'Sends the owner a short WhatsApp summary of today’s riskiest accounts.',
+    langfuse: 'Records every AI call (task, model, time, tokens, cache hit) so it can be inspected.',
+    fx: 'Converts account revenue between currencies at the latest central-bank rate.',
+    ics: 'Builds a calendar invite for the suggested follow-up call.',
+    walink: 'Adds a “share on WhatsApp” link to drafts, opened on the viewer’s own phone.',
+  },
   currency: 'INR' as 'INR' | 'AED' | 'USD',
 };
 export type AppConfig = typeof APP;

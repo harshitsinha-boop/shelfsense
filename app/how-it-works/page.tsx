@@ -3,7 +3,8 @@ import { APP } from '@/app.config';
 import { listEvals } from '@/lib/queries';
 import { MermaidDiagram } from '@/components/MermaidDiagram';
 import { EvalsTable } from '@/components/EvalsTable';
-import { aiMode } from '@/lib/ai';
+import { aiBudget, aiCallsToday, aiMode } from '@/lib/ai';
+import { IntegrationsCard } from '@/components/IntegrationsCard';
 import { dbMode } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -22,6 +23,7 @@ const DIAGRAM = `flowchart LR
 
 export default async function HowItWorks() {
   const evals = await listEvals().catch(() => []);
+  const used = await aiCallsToday();
   return (
     <>
       <h1 className="h3">How it works</h1>
@@ -43,6 +45,14 @@ export default async function HowItWorks() {
           <ul className="mb-0">{APP.models.map((m) => <li key={m.role} className="mb-1"><b>{m.role}</b> – {m.why} <code className="small">{m.env}</code></li>)}</ul>
         </CCardBody></CCard></CCol>
       </CRow>
+
+      <CCard className="mb-4"><CCardBody>
+        <h2 className="h5">AI usage today</h2>
+        <p className="mb-1"><b>AI calls today: {used} / {aiBudget()}</b> <span className="text-body-secondary small">(live Gemini calls; past the budget the app serves a saved answer so the free tier is never exhausted)</span></p>
+        <p className="small text-body-secondary mb-0">Fast model: <code>{process.env.GEMINI_FAST_MODEL || 'not set'}</code> · Smart model: <code>{process.env.GEMINI_SMART_MODEL || 'not set'}</code> · Fallback on rate limit: <code>{process.env.GEMINI_FALLBACK_MODEL || 'none'}</code></p>
+      </CCardBody></CCard>
+
+      <IntegrationsCard />
 
       <CCard className="mb-4"><CCardBody>
         <h2 className="h5">Eval results</h2>

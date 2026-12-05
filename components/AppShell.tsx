@@ -7,6 +7,7 @@ import CIcon from '@coreui/icons-react';
 import * as icons from '@coreui/icons';
 import { APP } from '@/app.config';
 import { GuidedTour, startTour } from './GuidedTour';
+import { ToastProvider } from './OutboxToast';
 
 const THEME_KEY = 'coreui-theme';
 
@@ -28,8 +29,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setDark(!dark);
   };
 
+  const portUrl = process.env.NEXT_PUBLIC_PORT_URL || '#';
   return (
-    <>
+    <ToastProvider>
       <a href="#main" className="skip-link">Skip to content</a>
       <CSidebar className="border-end" colorScheme="dark" position="fixed" visible={open} onVisibleChange={setOpen}>
         <CSidebarHeader className="border-bottom">
@@ -55,6 +57,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <CIcon icon={icons.cilMenu} size="lg" />
             </CHeaderToggler>
             <CHeaderNav className="ms-auto gap-2 align-items-center">
+              <a className="btn btn-sm btn-outline-primary d-none d-sm-inline-flex" href={portUrl} {...(portUrl === '#' ? { title: 'Portfolio hub link coming soon' } : { target: '_blank', rel: 'noreferrer' })}>Part of Harshit&apos;s Port ↗</a>
               <CButton color="primary" size="sm" onClick={startTour}>▶ 60-second tour</CButton>
               <CButton color="secondary" variant="outline" size="sm" onClick={toggleTheme} aria-label="Toggle light or dark mode">{dark ? '☀ Light' : '🌙 Dark'}</CButton>
             </CHeaderNav>
@@ -72,7 +75,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </CFooter>
       </div>
       <GuidedTour />
-    </>
+    </ToastProvider>
   );
 }
 export default AppShell;

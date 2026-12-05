@@ -1,6 +1,6 @@
 # Eval report
 
-_Generated 2026-12-05T06:54:03.360Z · AI mode: **mock**_
+_Generated 2026-12-05T14:56:05.541Z · AI mode: **mock**_
 
 | Suite | Metric | Value | Target | Pass |
 |---|---|---|---|---|
@@ -8,7 +8,7 @@ _Generated 2026-12-05T06:54:03.360Z · AI mode: **mock**_
 | template demo · scoring | Top-10% lift | 2.13x | ≥ 2x | ✅ |
 | template demo · scoring | Leavers caught in top 30% | 47.8% | ≥ 60% | ❌ |
 | template demo · ai drafts | AI drafts passing safety checks | 100% | ≥ 100% | ✅ |
-| template demo · ai drafts | Average draft time | 1ms | ≤ 8000ms | ✅ |
+| template demo · ai drafts | Average draft time | 3ms | ≤ 8000ms | ✅ |
 | template demo · data | Rows passing data checks | 100% | ≥ 100% | ✅ |
 
 ## Notes

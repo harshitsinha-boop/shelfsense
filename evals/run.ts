@@ -32,7 +32,7 @@ export async function runEvals(opts: { quiet?: boolean } = {}): Promise<EvalMetr
   await ensureDemoData();
   const all: EvalMetric[] = [];
   for (const c of CASES) all.push(...(await c()));
-  await query('DELETE FROM eval_results');
+  await query("DELETE FROM eval_results WHERE suite NOT LIKE '%red-team'");
   for (const m of all) {
     const passed = m.target === undefined ? true : m.lowerIsBetter ? m.value <= m.target : m.value >= m.target;
     await query(

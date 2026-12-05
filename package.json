@@ -23,7 +23,10 @@
     "eval": "tsx evals/harness.ts",
     "smoke": "tsx scripts/smoke-test.ts",
     "setup:keys": "tsx scripts/setup-keys.ts",
-    "data:prep": "if [ -x .venv/bin/python ]; then .venv/bin/python pipeline/run.py; else python3 pipeline/run.py; fi"
+    "data:prep": "if [ -x .venv/bin/python ]; then .venv/bin/python pipeline/run.py; else python3 pipeline/run.py; fi",
+    "eval:redteam": "tsx scripts/eval-redteam.ts",
+    "docs:integrations": "tsx scripts/gen-integrations-docs.ts",
+    "send:test": "tsx scripts/test-send.ts"
   },
   "dependencies": {
     "@coreui/coreui": "^5.10.0",
@@ -33,7 +36,10 @@
     "@coreui/react-chartjs": "^3.0.0",
     "@electric-sql/pglite": "^0.6.1",
     "@google/genai": "^3.7.0",
+    "@langfuse/otel": "^6.2.0",
+    "@langfuse/tracing": "^6.2.0",
     "@neondatabase/serverless": "^1.2.2",
+    "@opentelemetry/sdk-node": "^0.223.2",
     "chart.js": "^4.6.2",
     "driver.js": "^1.14.0",
     "javascript-lp-solver": "^1.2.0",
@@ -48,6 +54,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
     "eslint-config-next": "^15.5.29",
     "tsx": "^4.23.15",

@@ -23,9 +23,10 @@ const textual = names.filter((n) => /^gemini/.test(n) && !/(embed|image|tts|live
 const ver = (n: string) => Number((n.match(/gemini-(\d+(?:\.\d+)?)/) ?? [])[1] ?? 0);
 const best = (re: RegExp) =>
   textual.filter((n) => re.test(n)).sort((a, b) => ver(b) - ver(a) || (/preview|exp/.test(a) ? 1 : 0) - (/preview|exp/.test(b) ? 1 : 0) || a.length - b.length)[0];
-const fast = best(/flash(?!-lite)/) ?? best(/flash/);
-const smart = best(/pro/);
-console.log(`\nSuggested  GEMINI_FAST_MODEL=${fast ?? '(none found)'}\n           GEMINI_SMART_MODEL=${smart ?? '(none found)'}`);
+const fast = best(/flash-lite/) ?? best(/flash/);
+const smart = best(/flash(?!-lite)/) ?? best(/pro/);
+const pro = best(/pro/);
+console.log(`\nSuggested  GEMINI_FAST_MODEL=${fast ?? '(none found)'}\n           GEMINI_SMART_MODEL=${smart ?? '(none found)'}\n           GEMINI_FALLBACK_MODEL=${best(/flash(?!-lite)/) ?? '(none)'}  (optional: used when the FAST model hits a 429)\n           Flash-Lite is suggested as FAST (highest free-tier limits), Flash as SMART${pro ? `; Pro-class available: ${pro}` : ''}.`);
 
 if (process.argv.includes('--write') && fast && smart) {
   let env = fs.existsSync('.env.local') ? fs.readFileSync('.env.local', 'utf8') : '';
