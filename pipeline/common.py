@@ -1,6 +1,6 @@
 """Shared constants + helpers for the ShelfSense pipeline. Everything here is deterministic (seeded)."""
 from __future__ import annotations
-import hashlib, json
+import contextlib, hashlib, json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -12,6 +12,36 @@ for p in (INTERIM, PROCESSED, CONFIG):
     p.mkdir(parents=True, exist_ok=True)
 
 SEED = 20261205
+
+# ---- raw data is READ-ONLY ----
+# data/raw holds the untouched M5 download. The pipeline only ever opens files from it for reading (raw_path), writes go to
+# data/interim and data/processed, and every run checks that nothing under data/raw was added, removed or modified.
+RAW_FILES = ("calendar.csv", "sales_train_evaluation.csv", "sell_prices.csv")
+RESTORE_HINT = ("Restore it from the M5 zip: unzip -j -n ~/Downloads/m5-forecasting-accuracy.zip "
+                "sales_train_evaluation.csv sell_prices.csv -d data/raw")
+
+
+def raw_path(name: str) -> Path:
+    """Path of a raw input file, for reading only. Never write to the returned path."""
+    p = RAW / name
+    if not p.is_file():
+        raise FileNotFoundError(f"data/raw/{name} is missing. {RESTORE_HINT}")
+    return p
+
+
+def _raw_state() -> dict[str, tuple[int, int]]:
+    return {f.name: (f.stat().st_size, f.stat().st_mtime_ns) for f in sorted(RAW.iterdir()) if f.is_file() and f.name != ".gitkeep"}
+
+
+@contextlib.contextmanager
+def raw_readonly():
+    """Fail loudly if anything in data/raw changes while the wrapped code runs."""
+    before = _raw_state()
+    yield
+    after = _raw_state()
+    if after != before:
+        changed = sorted({*before, *after} - {k for k in before if before.get(k) == after.get(k)})
+        raise RuntimeError(f"data/raw must never change, but these files did: {', '.join(changed)}")
 
 # ---- time windows (M5 day indices) ----
 D_START = 1212          # 2014-05-24, ~2 years before the end of the data

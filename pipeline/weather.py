@@ -4,10 +4,10 @@ cached to data/interim/weather_raw_<state>.json and written to data/processed/we
 from __future__ import annotations
 import json, urllib.parse, urllib.request
 import pandas as pd
-from common import INTERIM, PROCESSED, WEATHER_CITIES, D_START, D_FUT_END, RAW
+from common import INTERIM, PROCESSED, WEATHER_CITIES, D_START, D_FUT_END, raw_path
 
 def date_range() -> tuple[str, str]:
-    cal = pd.read_csv(RAW / "calendar.csv", usecols=["date", "d"])
+    cal = pd.read_csv(raw_path("calendar.csv"), usecols=["date", "d"])
     cal["i"] = cal["d"].str[2:].astype(int)
     return cal.loc[cal.i == D_START, "date"].iloc[0], cal.loc[cal.i == D_FUT_END, "date"].iloc[0]
 

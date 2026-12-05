@@ -20,10 +20,10 @@ FESTIVALS = {  # name in the `holidays` library -> (slug, M5 type)
 }
 
 def uplift_table(panel: dict) -> pd.DataFrame:
-    cal = pd.read_csv(RAW / "calendar.csv"); cal["i"] = cal.d.str[2:].astype(int)
+    cal = pd.read_csv(raw_path("calendar.csv")); cal["i"] = cal.d.str[2:].astype(int)
     cal = cal[cal.i <= D_END].reset_index(drop=True)
     day_cols = [f"d_{i}" for i in range(1, D_END + 1)]
-    sales = pd.read_csv(RAW / "sales_train_evaluation.csv", usecols=["item_id", "dept_id", "store_id"] + day_cols)
+    sales = pd.read_csv(raw_path("sales_train_evaluation.csv"), usecols=["item_id", "dept_id", "store_id"] + day_cols)
     sales = sales[sales.item_id.isin(panel["items"]) & sales.store_id.isin(STORES)]
     tot = sales.groupby("dept_id")[day_cols].sum()
     any_ev = (cal.event_type_1.notna() | cal.event_type_2.notna()).to_numpy()

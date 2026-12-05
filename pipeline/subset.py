@@ -6,17 +6,17 @@ import numpy as np, pandas as pd
 from common import *
 
 def build() -> dict:
-    cal = pd.read_csv(RAW / "calendar.csv")
+    cal = pd.read_csv(raw_path("calendar.csv"))
     cal["i"] = cal["d"].str[2:].astype(int)
     cal = cal[(cal.i >= D_START) & (cal.i <= D_FUT_END)].reset_index(drop=True)
 
     day_cols = [f"d_{i}" for i in range(D_START, D_END + 1)]
     usecols = ["item_id", "dept_id", "cat_id", "store_id"] + day_cols
-    sales = pd.read_csv(RAW / "sales_train_evaluation.csv", usecols=usecols)
+    sales = pd.read_csv(raw_path("sales_train_evaluation.csv"), usecols=usecols)
     sales = sales[sales.store_id.isin(STORES) & sales.dept_id.isin(DEPTS)].copy()
     print(f"[subset] {len(sales)} series in the 3 stores / 5 departments")
 
-    prices = pd.read_csv(RAW / "sell_prices.csv")
+    prices = pd.read_csv(raw_path("sell_prices.csv"))
     prices = prices[prices.store_id.isin(STORES)]
     wk_last = cal.loc[cal.i == D_END, "wm_yr_wk"].iloc[0]
     has_price_now = prices[prices.wm_yr_wk == wk_last].groupby("item_id").store_id.nunique()
@@ -71,4 +71,5 @@ def build() -> dict:
     return out
 
 if __name__ == "__main__":
-    build()
+    with raw_readonly():
+        build()
