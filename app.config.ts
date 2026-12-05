@@ -51,6 +51,15 @@ export const APP = {
     'Send the PO to suppliers directly, with an approval workflow and a verified domain.',
     'Add a true weather forecast and promo calendar instead of realised weather and past events.',
   ],
+  /** What this demo does NOT prove (shown on /how-it-works and in the README). */
+  limits: [
+    'Stock levels, supplier lead times, minimum orders, pack sizes and truck capacity are simulated, so the inventory results show the policy is sound, not what a real warehouse would see.',
+    'The data is Walmart’s, from 2011 to 2016: product names are relabelled and “today” is fixed at 22 May 2016. Nothing here was measured on a real D2C brand.',
+    'Weather does not measurably improve the forecast on these lines (error 0.470 with it, 0.471 without). The heatwave slider uses the small per-degree effect learned per category, and realised weather stands in for a weather forecast.',
+    'The festival lift for Diwali, Holi and the rest is a projection from US retail events of the same type (Religious, National, Cultural, Sporting), not from Indian sales.',
+    'The forecast is a single global model for 750 series. It is 20% better than a naive guess overall, but it is not equally good everywhere: slow sellers (class C) are still hard to predict.',
+    'AI text is saved demo wording until AI_MODE=live is switched on with a key; every figure in it is checked against the planner’s tables, and anything that fails the check is replaced by template wording.',
+  ],
   /** What each integration does IN THIS APP (shown on /how-it-works and in the README). */
   integrations: {
     slack: 'Posts the daily stock-out alert: how many SKU × store lines run out within 7 days, the revenue at risk, and the top 3 actions.',

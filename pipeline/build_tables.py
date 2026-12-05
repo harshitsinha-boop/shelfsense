@@ -152,7 +152,8 @@ def main():
         for mname, key_ in MODELS.items():
             m = F.metrics(actual[msk], bt[key_][msk], train_hist[msk])
             for metric in ("wape", "wape7", "bias", "rmsse"): add("forecast", scope, k, mname, metric, m[metric])
-        add("forecast", scope, k, "lightgbm", "coverage80", ((actual[msk] >= bt["q10"][msk]) & (actual[msk] <= bt["q90"][msk])).mean())
+        # coverage of the band exactly as stored (lo80/hi80 are rounded to 3 dp in forecasts.csv, which is what the app shows and the eval re-checks)
+        add("forecast", scope, k, "lightgbm", "coverage80", ((actual[msk] >= bt["q10"][msk].round(3)) & (actual[msk] <= bt["q90"][msk].round(3))).mean())
     for pname, r in ((n, sim[n]) for n in ("shelfsense", "last_week")):
         add("inventory", "overall", "all", pname, "fill_rate", r["fill_rate"]); add("inventory", "overall", "all", pname, "stockout_rate", r["stockout_rate"])
         add("inventory", "overall", "all", pname, "avg_inventory_usd", r["avg_inventory_usd"]); add("inventory", "overall", "all", pname, "lost_revenue_usd", r["lost_revenue_usd"])

@@ -7,6 +7,7 @@ import path from 'node:path';
 import { migrate, query } from '../lib/db';
 import { ensureDemoData } from '../lib/loader';
 import { aiMode } from '../lib/ai';
+import { forecastCase, groundingCase, inventoryCase, optimiserCase, scenarioCase } from './cases';
 
 export interface EvalMetric {
   suite: string;
@@ -23,9 +24,7 @@ export interface EvalMetric {
 
 type Case = () => Promise<EvalMetric[]>;
 
-const CASES: Case[] = [
-  // ShelfSense eval cases are added here (forecast accuracy, inventory sim, optimiser, agent grounding).
-];
+const CASES: Case[] = [forecastCase, inventoryCase, optimiserCase, groundingCase, scenarioCase];
 
 export async function runEvals(opts: { quiet?: boolean } = {}): Promise<EvalMetric[]> {
   await migrate();

@@ -11,15 +11,16 @@ export const dynamic = 'force-dynamic';
 export const metadata = { title: 'How it works' };
 
 const DIAGRAM = `flowchart LR
-  U([You in the browser]) --> UI[Next.js UI<br/>CoreUI components]
+  M5[(M5 sales, prices, calendar<br/>+ Open-Meteo weather)] --> P[Offline Python pipeline<br/>LightGBM · policy · PuLP · simulation]
+  P -->|clean CSVs| DB[(Postgres<br/>PGlite local · Neon prod)]
+  DB --> UI[Next.js UI<br/>CoreUI components]
+  UI --> W[Browser worker<br/>LP re-plan as you drag the budget]
   UI --> API[API routes<br/>serverless]
-  API --> DB[(Postgres<br/>PGlite local · Neon prod)]
-  API --> AI{{AI layer<br/>cache + queue}}
-  AI -->|mock| FX[Saved fixtures]
-  AI -->|live| G[Gemini API]
-  P[Offline Python pipeline<br/>pandas · scikit-learn] -->|clean CSVs| DB
-  E[Evals] --> DB
-  DB --> UI`;
+  API --> DB
+  API --> AI{{AI layer<br/>saved answers · Gemini}}
+  API --> INT[Email · Slack · WhatsApp<br/>owner only, logged in the Outbox]
+  CRON[Daily cron<br/>stock-out alert] --> API
+  E[Evals] --> DB`;
 
 export default async function HowItWorks() {
   const evals = await listEvals().catch(() => []);
@@ -32,7 +33,7 @@ export default async function HowItWorks() {
       <CCard className="mb-4"><CCardBody>
         <h2 className="h5">Architecture & data flow</h2>
         <MermaidDiagram chart={DIAGRAM} />
-        <p className="small text-body-secondary mb-0">Heavy maths runs offline in Python and is stored as tables, so the website only reads data and calls the AI – it stays fast and inside free-tier limits.</p>
+        <p className="small text-body-secondary mb-0">The forecast, the reorder policy and the exact PuLP purchase plan are computed offline in Python and stored as tables. The website reads them, re-plans the purchase order in your browser with the same maths (a linear program, tested to stay within 1% of the exact answer), and only calls the AI to phrase facts the planner already computed.</p>
       </CCardBody></CCard>
 
       <CRow className="g-3 mb-4">
@@ -57,6 +58,11 @@ export default async function HowItWorks() {
       <CCard className="mb-4"><CCardBody>
         <h2 className="h5">Eval results</h2>
         {evals.length ? <EvalsTable rows={evals} /> : <p className="text-body-secondary mb-0">No evals yet – run <code>npm run eval</code>.</p>}
+      </CCardBody></CCard>
+
+      <CCard className="border-danger-subtle mb-4"><CCardBody>
+        <h2 className="h5">What this does not prove</h2>
+        <ul className="mb-0">{APP.limits.map((l) => <li key={l} className="mb-1">{l}</li>)}</ul>
       </CCardBody></CCard>
 
       <CCard className="border-warning mb-4"><CCardBody>

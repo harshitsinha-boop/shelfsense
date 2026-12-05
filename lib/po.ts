@@ -127,11 +127,12 @@ export async function buildPoEmail(lines: PoLine[], o: { usdToInr: number; fxNot
   const units = groups.reduce((s, g) => s + g.units, 0);
   const totals = { lines: lines.length, units, valueInr, suppliers: groups.length };
 
-  const sections = covers.map(({ g, email }) => {
+  const sections = covers.map(({ g, email, meta }) => {
+    const wording = /standard wording/i.test(meta.note ?? '') || meta.model === 'template' ? 'Standard wording, edit before sending:' : meta.mode === 'mock' ? 'Saved demo note (live mode drafts this with AI), edit before sending:' : '✨ AI-drafted note, edit before sending:';
     const deliverBy = fmtDay(addDays(o.asOf, g.leadTimeDays));
     const rows = g.lines.map((l) => `<tr><td>${esc(l.name)}</td><td>${esc(l.storeName)}</td><td align="right">${l.qty}</td><td align="right">${esc(inr(l.unitCostUsd * o.usdToInr, false))}</td><td align="right">${esc(inr(l.lineCostUsd * o.usdToInr, false))}</td></tr>`).join('');
     return `<h3 style="margin:24px 0 4px">${esc(g.supplierName)} <small style="font-weight:normal;color:#666">(${g.supplierId})</small></h3>
-<p style="margin:0 0 8px"><i>✨ AI-drafted note, edit before sending:</i><br/>${esc(email.intro)} ${esc(email.closing)}</p>
+<p style="margin:0 0 8px"><i>${wording}</i><br/>${esc(email.intro)} ${esc(email.closing)}</p>
 <table cellpadding="6" cellspacing="0" border="1" style="border-collapse:collapse;border-color:#ddd;font-size:13px">
 <tr style="background:#f3f4f6"><th align="left">Product</th><th align="left">Dark store</th><th>Units</th><th>Unit cost</th><th>Line cost</th></tr>${rows}
 <tr><td colspan="2"><b>Total, deliver by ${esc(deliverBy)}</b></td><td align="right"><b>${g.units}</b></td><td></td><td align="right"><b>${esc(inr(g.valueUsd * o.usdToInr, false))}</b></td></tr></table>`;

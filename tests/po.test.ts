@@ -110,7 +110,7 @@ describe('Approve & email me (mock mode)', () => {
     const body = JSON.parse((f.mock.calls[0] as any)[1].body);
     expect(body.to).toEqual(['owner@example.test']);
     expect(Buffer.from(body.attachments[0].content, 'base64').toString()).toMatch(/^supplier,sku_id,product/);
-    expect(body.html).toContain('✨ AI-drafted note');
+    expect(body.html).toContain('Saved demo note (live mode drafts this with AI)');   // mock AI: never presented as live model output
   });
 });
 

@@ -24,7 +24,6 @@
     "smoke": "tsx scripts/smoke-test.ts",
     "setup:keys": "tsx scripts/setup-keys.ts",
     "data:prep": "if [ -x .venv/bin/python ]; then .venv/bin/python pipeline/run.py; else python3 pipeline/run.py; fi",
-    "eval:redteam": "tsx scripts/eval-redteam.ts",
     "docs:integrations": "tsx scripts/gen-integrations-docs.ts",
     "send:test": "tsx scripts/test-send.ts"
   },

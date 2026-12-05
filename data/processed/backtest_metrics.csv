@@ -15,7 +15,7 @@ forecast,overall,all,ma28,wape,0.51726
 forecast,overall,all,ma28,wape7,0.30207
 forecast,overall,all,ma28,bias,-0.05428
 forecast,overall,all,ma28,rmsse,0.818
-forecast,overall,all,lightgbm,coverage80,0.80486
+forecast,overall,all,lightgbm,coverage80,0.81714
 forecast,category,Snacks & bars,lightgbm,wape,0.66358
 forecast,category,Snacks & bars,lightgbm,wape7,0.47603
 forecast,category,Snacks & bars,lightgbm,bias,-0.18641
@@ -32,7 +32,7 @@ forecast,category,Snacks & bars,ma28,wape,0.67116
 forecast,category,Snacks & bars,ma28,wape7,0.47575
 forecast,category,Snacks & bars,ma28,bias,-0.24728
 forecast,category,Snacks & bars,ma28,rmsse,0.88226
-forecast,category,Snacks & bars,lightgbm,coverage80,0.69462
+forecast,category,Snacks & bars,lightgbm,coverage80,0.70393
 forecast,category,Pantry & breakfast,lightgbm,wape,0.503
 forecast,category,Pantry & breakfast,lightgbm,wape7,0.23713
 forecast,category,Pantry & breakfast,lightgbm,bias,-0.00144
@@ -49,7 +49,7 @@ forecast,category,Pantry & breakfast,ma28,wape,0.53868
 forecast,category,Pantry & breakfast,ma28,wape7,0.25357
 forecast,category,Pantry & breakfast,ma28,bias,0.03404
 forecast,category,Pantry & breakfast,ma28,rmsse,0.79889
-forecast,category,Pantry & breakfast,lightgbm,coverage80,0.81273
+forecast,category,Pantry & breakfast,lightgbm,coverage80,0.82692
 forecast,category,Ready-to-eat & drinks,lightgbm,wape,0.43301
 forecast,category,Ready-to-eat & drinks,lightgbm,wape7,0.25066
 forecast,category,Ready-to-eat & drinks,lightgbm,bias,-0.06869
@@ -66,7 +66,7 @@ forecast,category,Ready-to-eat & drinks,ma28,wape,0.4893
 forecast,category,Ready-to-eat & drinks,ma28,wape7,0.28509
 forecast,category,Ready-to-eat & drinks,ma28,bias,-0.06532
 forecast,category,Ready-to-eat & drinks,ma28,rmsse,0.81584
-forecast,category,Ready-to-eat & drinks,lightgbm,coverage80,0.81609
+forecast,category,Ready-to-eat & drinks,lightgbm,coverage80,0.83074
 forecast,category,Home care,lightgbm,wape,0.53346
 forecast,category,Home care,lightgbm,wape7,0.30633
 forecast,category,Home care,lightgbm,bias,0.05665
@@ -83,7 +83,7 @@ forecast,category,Home care,ma28,wape,0.56212
 forecast,category,Home care,ma28,wape7,0.32418
 forecast,category,Home care,ma28,bias,0.04492
 forecast,category,Home care,ma28,rmsse,0.80365
-forecast,category,Home care,lightgbm,coverage80,0.81772
+forecast,category,Home care,lightgbm,coverage80,0.82222
 forecast,store,DS1,lightgbm,wape,0.45518
 forecast,store,DS1,lightgbm,wape7,0.2688
 forecast,store,DS1,lightgbm,bias,-0.04434
@@ -100,7 +100,7 @@ forecast,store,DS1,ma28,wape,0.5119
 forecast,store,DS1,ma28,wape7,0.29697
 forecast,store,DS1,ma28,bias,-0.04727
 forecast,store,DS1,ma28,rmsse,0.82039
-forecast,store,DS1,lightgbm,coverage80,0.79657
+forecast,store,DS1,lightgbm,coverage80,0.81143
 forecast,store,DS2,lightgbm,wape,0.47816
 forecast,store,DS2,lightgbm,wape7,0.29522
 forecast,store,DS2,lightgbm,bias,-0.05726
@@ -117,7 +117,7 @@ forecast,store,DS2,ma28,wape,0.50295
 forecast,store,DS2,ma28,wape7,0.31313
 forecast,store,DS2,ma28,bias,-0.05355
 forecast,store,DS2,ma28,rmsse,0.80491
-forecast,store,DS2,lightgbm,coverage80,0.80557
+forecast,store,DS2,lightgbm,coverage80,0.82186
 forecast,store,DS3,lightgbm,wape,0.48183
 forecast,store,DS3,lightgbm,wape7,0.25669
 forecast,store,DS3,lightgbm,bias,-0.0615
@@ -134,7 +134,7 @@ forecast,store,DS3,ma28,wape,0.54135
 forecast,store,DS3,ma28,wape7,0.29619
 forecast,store,DS3,ma28,bias,-0.0648
 forecast,store,DS3,ma28,rmsse,0.82869
-forecast,store,DS3,lightgbm,coverage80,0.81243
+forecast,store,DS3,lightgbm,coverage80,0.81814
 forecast,class,A,lightgbm,wape,0.3897
 forecast,class,A,lightgbm,wape7,0.2359
 forecast,class,A,lightgbm,bias,-0.06335
@@ -151,7 +151,7 @@ forecast,class,A,ma28,wape,0.44741
 forecast,class,A,ma28,wape7,0.26859
 forecast,class,A,ma28,bias,-0.06088
 forecast,class,A,ma28,rmsse,0.87555
-forecast,class,A,lightgbm,coverage80,0.79412
+forecast,class,A,lightgbm,coverage80,0.80525
 forecast,class,B,lightgbm,wape,0.56748
 forecast,class,B,lightgbm,wape7,0.33592
 forecast,class,B,lightgbm,bias,-0.04987
@@ -168,7 +168,7 @@ forecast,class,B,ma28,wape,0.59588
 forecast,class,B,ma28,wape7,0.35099
 forecast,class,B,ma28,bias,-0.04093
 forecast,class,B,ma28,rmsse,0.82201
-forecast,class,B,lightgbm,coverage80,0.80758
+forecast,class,B,lightgbm,coverage80,0.81466
 forecast,class,C,lightgbm,wape,0.74593
 forecast,class,C,lightgbm,wape7,0.3716
 forecast,class,C,lightgbm,bias,-0.00189
@@ -185,7 +185,7 @@ forecast,class,C,ma28,wape,0.76825
 forecast,class,C,ma28,wape7,0.39873
 forecast,class,C,ma28,bias,-0.04301
 forecast,class,C,ma28,rmsse,0.70609
-forecast,class,C,lightgbm,coverage80,0.82143
+forecast,class,C,lightgbm,coverage80,0.84231
 inventory,overall,all,shelfsense,fill_rate,0.95248
 inventory,overall,all,shelfsense,stockout_rate,0.04233
 inventory,overall,all,shelfsense,avg_inventory_usd,84012.66089
