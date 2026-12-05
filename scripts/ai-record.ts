@@ -3,8 +3,11 @@ import { closeDb, migrate } from '../lib/db';
 import { ensureDemoData } from '../lib/loader';
 import { writeFixture, aiMode, generateJSON } from '../lib/ai';
 import { groupBySupplier, policyPoLines, resolvePoLines, supplierFacts } from '../lib/po';
-import { asOfDate } from '../lib/queries';
-import { RECORD_TASKS, grounded, allowedNumbers } from '../lib/tasks';
+import { getRate } from '../lib/integrations/fx';
+import { asOfDate, topActions } from '../lib/queries';
+import { PRESETS, presetParams } from '../lib/planning/scenario';
+import { runScenario } from '../lib/scenario-run';
+import { RECORD_TASKS, grounded, allowedNumbers, recAllowed, recFacts, scenarioAllowed } from '../lib/tasks';
 
 /** Regenerates fixtures/ai/*.json from LIVE Gemini so mock mode mirrors real output. */
 if (aiMode() !== 'live') {
@@ -29,5 +32,24 @@ for (const g of groups) {
   writeFixture('supplier_email', g.supplierId, data);
   if (first) { writeFixture('supplier_email', 'default', data); first = false; }
   console.log(`  recorded supplier_email/${g.supplierId}`);
+}
+
+// rec_narrative: the 30 biggest actions on the control tower (the ones a visitor is most likely to open)
+const usdToInr = (await getRate('USD', 'INR')).rate;
+for (const a of await topActions(30)) {
+  const facts = recFacts(a, usdToInr);
+  const { data } = await generateJSON(RECORD_TASKS.rec_narrative.build(facts), RECORD_TASKS.rec_narrative.schema, { task: 'rec_narrative', key: a.recId, tier: 'fast' });
+  if (!grounded(`${data.headline} ${data.why} ${data.next_step}`, recAllowed(facts), 0.01)) { console.log(`  skipped rec_narrative/${a.recId}: the model used a figure that is not in the facts`); continue; }
+  writeFixture('rec_narrative', a.recId, data);
+  console.log(`  recorded rec_narrative/${a.recId}`);
+}
+
+// scenario_narrative: one answer per named preset (a tweaked scenario falls back to template wording in mock mode)
+for (const pr of PRESETS) {
+  const run = await runScenario(presetParams(pr.id)!);
+  const { data } = await generateJSON(RECORD_TASKS.scenario_narrative.build(run.facts), RECORD_TASKS.scenario_narrative.schema, { task: 'scenario_narrative', key: pr.id, tier: 'fast' });
+  if (!grounded(`${data.headline} ${data.why} ${data.next_step}`, scenarioAllowed(run.facts), 0.01)) { console.log(`  skipped scenario_narrative/${pr.id}: the model used a figure that is not in the facts`); continue; }
+  writeFixture('scenario_narrative', pr.id, data);
+  console.log(`  recorded scenario_narrative/${pr.id}`);
 }
 await closeDb();

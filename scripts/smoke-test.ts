@@ -23,6 +23,16 @@ async function get(p: string) {
 await check('home page', async () => { const t = await (await get('/')).text(); if (!/Take the 60-second tour/.test(t)) throw new Error('hero missing'); });
 await check('how-it-works page', async () => { await get('/how-it-works'); });
 await check('/api/health', async () => { const j: any = await (await get('/api/health')).json(); if (!j.ok) throw new Error(JSON.stringify(j)); if (j.series !== 750) throw new Error(`expected 750 series, got ${j.series}: load data`); return `db=${j.db} skus=${j.skus} series=${j.series}`; });
+await check('reorder desk page', async () => { const t = await (await get('/reorder')).text(); if (!/Reorder desk/.test(t)) throw new Error('reorder desk missing'); });
+await check('scenario planner page', async () => { const t = await (await get('/scenarios')).text(); if (!/Scenario planner/.test(t)) throw new Error('scenario planner missing'); });
+await check('scenario narration route answers and rejects junk', async () => {
+  const bad = await fetch(`${base}/api/scenario/narrative`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nope: 1 }) });
+  if (bad.status !== 400) throw new Error(`expected 400 for a body without params, got ${bad.status}`);
+  const ok = await fetch(`${base}/api/scenario/narrative`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ params: { heatC: 4, ltDelta: 2 } }) });
+  const j: any = await ok.json();
+  if (!ok.ok || !j.narrative?.headline || !Array.isArray(j.basedOn)) throw new Error(JSON.stringify(j).slice(0, 200));
+  return j.meta?.model === 'template' ? 'template wording' : `AI (${j.meta?.mode})`;
+});
 await check('/automations page', async () => { const t = await (await get('/automations')).text(); if (!/stock-out alert/i.test(t)) throw new Error('stock-out job missing'); });
 await check('PO email route rejects a bad PO', async () => {
   const r = await fetch(base + '/api/po/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lines: [{ skuId: 'NOPE', storeId: 'DS1', qty: 6 }] }) });

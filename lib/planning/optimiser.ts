@@ -3,41 +3,10 @@
  * Runs in the browser with javascript-lp-solver; tests/optimiser.test.ts keeps it within 1% of the PuLP optimum at 5 budgets.
  */
 import solver from 'javascript-lp-solver';
-import { cumsum, R_DAYS, type PolicyOut } from './policy';
-import { normalLoss } from './stats';
-import type { PoItem, PoSolution, Series } from './types';
-import { itemId } from './types';
-import { FLOOR, PENALTY_X, protectedRevenue, totalProtected, objectiveValue, spend, greedyPlan } from './plan';
+import type { PoItem, PoSolution } from './types';
+import { FLOOR, PENALTY_X, protectedRevenue, totalProtected, objectiveValue, spend, greedyPlan, makeItems } from './plan';
 
-export { FLOOR, PENALTY_X, protectedRevenue, totalProtected, objectiveValue, spend, greedyPlan };
-
-/** Build optimiser items for every series the policy says to reorder. */
-export function makeItems(series: Series[], pol: PolicyOut[]): PoItem[] {
-  const items: PoItem[] = [];
-  series.forEach((s, i) => {
-    const p = pol[i];
-    if (!p.needsOrder) return;
-    const cum = cumsum(s.f);
-    const H = Math.min(28, Math.max(1, Math.round(s.lt)) + R_DAYS);
-    const mu = cum[H - 1];
-    const sd = Math.max(s.sigma * Math.sqrt(H), 1e-6);
-    const S = p.orderUpTo;
-    const x0 = Math.min(p.invPosition, S);
-    const x1 = Math.min(Math.max(mu, x0), S);
-    const g = (x: number) => mu - sd * normalLoss((x - mu) / sd);
-    const u1 = x1 - x0;
-    const u2 = S - x1;
-    items.push({
-      id: itemId(s.skuId, s.storeId), skuId: s.skuId, storeId: s.storeId, supplierId: s.supplierId, abc: s.abc,
-      pack: s.pack, moqPacks: Math.round(s.moq / s.pack), kmax: Math.floor(p.orderQty / s.pack), cost: s.cost, price: s.price,
-      u1, u2,
-      slope1: u1 > 1e-9 ? (s.price * (g(x1) - g(x0))) / u1 : 0,
-      slope2: u2 > 1e-9 ? (s.price * (g(S) - g(x1))) / u2 : 0,
-      revenueAtRisk: p.revenueAtRisk7d, orderQty: p.orderQty,
-    });
-  });
-  return items;
-}
+export { FLOOR, PENALTY_X, protectedRevenue, totalProtected, objectiveValue, spend, greedyPlan, makeItems };
 
 /**
  * Fast path used by the UI. Two stages:

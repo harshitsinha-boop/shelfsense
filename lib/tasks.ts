@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { aiMode, generateJSON, readFixture, type AiResult } from './ai';
 import { actionSentence, fmtDay, type ActionRow } from './actions';
 import { inr } from './format';
+import type { ScenarioNarrative } from './scenario-facts';
 
 /* ------------------------- supplier email (PO cover note) ------------------------- */
 
@@ -132,8 +133,46 @@ export async function generateRecNarrative(a: ActionRow, usdToInr: number): Prom
   }
 }
 
+/* ------------------------- scenario narration (/scenarios) ------------------------- */
+
+export const scenarioNarrativeSchema = z.object({
+  headline: z.string().describe('One sentence on the most important consequence, using the figures and dates given'),
+  why: z.string().describe('Two or three plain-English sentences on what changes and why, using only the facts given'),
+  next_step: z.string().describe('One concrete next step for the planner, with a quantity and a date if the facts give them'),
+});
+
+export function scenarioPrompt(facts: string[]): string {
+  return `You are a supply-planning assistant for a small D2C brand with dark stores. A planner has changed some assumptions and the planner software has recomputed the plan. Narrate the result in plain English.
+Use ONLY the facts below. Copy every number and date exactly as written; never round, add or invent a figure, product, store or date. Do not promise outcomes.
+Facts:
+${facts.map((l) => `- ${l}`).join('\n')}`;
+}
+
+/** Numbers a scenario write-up may contain: those in the fact lines, their roundings, and the 7- and 28-day horizons. */
+export function scenarioAllowed(facts: string[]): number[] {
+  const base = [...numbersIn(facts.join(' ')), 7, 28];
+  return [...base, ...base.map((x) => Math.round(x)), ...base.map((x) => Math.round(x * 10) / 10)];
+}
+
+/**
+ * Narrates a scenario. In mock mode only the named presets have a saved answer (`key` = preset id); anything else, a model failure,
+ * or a figure that is not in the facts (±1%) gives the template wording, which the UI labels as such. Never throws.
+ */
+export async function generateScenarioNarrative(key: string, facts: string[], template: ScenarioNarrative): Promise<AiResult<ScenarioNarrative>> {
+  const tpl = (note: string): AiResult<ScenarioNarrative> => ({ data: template, meta: { mode: 'mock', model: 'template', latencyMs: 0, note } });
+  try {
+    if (aiMode() === 'mock' && readFixture('scenario_narrative').responses[key] === undefined) return tpl('Template wording: no saved AI answer for this scenario yet.');
+    const res = await generateJSON(scenarioPrompt(facts), scenarioNarrativeSchema, { task: 'scenario_narrative', key, tier: 'fast' });
+    if (grounded(`${res.data.headline} ${res.data.why} ${res.data.next_step}`, scenarioAllowed(facts), 0.01)) return res;
+    return tpl('The AI wording contained a figure that is not in the plan, so template wording is shown.');
+  } catch {
+    return tpl('Template wording: the AI model was unavailable.');
+  }
+}
+
 /** Registry used by scripts/ai-record.ts: which tasks exist and how to build their prompts. */
 export const RECORD_TASKS = {
   supplier_email: { schema: supplierEmailSchema, build: supplierEmailPrompt },
   rec_narrative: { schema: recNarrativeSchema, build: recNarrativePrompt },
+  scenario_narrative: { schema: scenarioNarrativeSchema, build: scenarioPrompt },
 };

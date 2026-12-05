@@ -1,5 +1,6 @@
 /** Server-side loader: Postgres rows -> Series[] (the shape the shared planning code and the browser use). */
 import { query } from '../db';
+import type { ScenarioData } from './scenario';
 import type { Series, Supplier } from './types';
 
 export function productLine(name: string): string {
@@ -36,4 +37,19 @@ export async function loadSeries(): Promise<Series[]> {
 export async function loadSuppliers(): Promise<Supplier[]> {
   const rows = await query<any>('SELECT * FROM suppliers ORDER BY supplier_id');
   return rows.map((r) => ({ supplierId: r.supplier_id, name: r.name, leadTimeDays: Number(r.lead_time_days), truckCapacityUnits: Number(r.truck_capacity_units) }));
+}
+
+/** Weather effect per department, the typical lift of each M5 event type, and the Indian festival list (names -> event type). */
+export async function loadScenarioData(): Promise<ScenarioData & { festivals: string[] }> {
+  const [w, u, f] = await Promise.all([
+    query<any>('SELECT dept_id, pct_per_degc FROM weather_effect'),
+    query<any>('SELECT dept_id, event_type, uplift_pct FROM event_uplift'),
+    query<any>('SELECT name, m5_type, MIN(date) AS first FROM festivals GROUP BY name, m5_type ORDER BY MIN(date)'),
+  ]);
+  return {
+    weather: Object.fromEntries(w.map((r) => [r.dept_id, Number(r.pct_per_degc)])),
+    uplift: Object.fromEntries(u.map((r) => [`${r.dept_id}|${r.event_type}`, Number(r.uplift_pct)])),
+    festivalType: Object.fromEntries(f.map((r) => [r.name, r.m5_type])),
+    festivals: f.map((r) => r.name),
+  };
 }

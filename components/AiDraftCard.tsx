@@ -46,7 +46,7 @@ export function AiDraftCard({
     <CCard className="h-100">
       <CCardHeader className="d-flex align-items-center gap-2 flex-wrap">
         <strong>{title}</strong>
-        {isTemplate ? <CBadge color="secondary" shape="rounded-pill">Template wording</CBadge> : <CBadge className="ai-badge" shape="rounded-pill">✨ AI draft</CBadge>}
+        {!meta ? null : isTemplate ? <CBadge color="secondary" shape="rounded-pill">Template wording</CBadge> : <CBadge className="ai-badge" shape="rounded-pill">✨ AI draft</CBadge>}
         <div className="ms-auto d-flex gap-2">
           {onRegenerate && <CButton size="sm" color="secondary" variant="outline" onClick={onRegenerate} disabled={loading || !body}>↻ Regenerate</CButton>}
           <CButton size="sm" color="secondary" variant="outline" onClick={() => setEditing((e) => !e)} disabled={!body}>{editing ? 'Done' : '✎ Edit'}</CButton>
