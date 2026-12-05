@@ -1,4 +1,6 @@
-# CLAUDE.md – rules for every app built from this starter
+# CLAUDE.md – rules for ShelfSense (built from the portfolio starter)
+
+ShelfSense: a D2C demand-planning agent on real M5 Walmart data (3 stores shown as dark stores, 250 SKUs). Its build brief is `BUILD_PROMPT.md`; these are the rules it follows.
 
 Goal: portfolio apps for senior Revenue / Partnerships / Founder's Office / Growth roles. Recruiters and non-technical hiring managers open the live link and must understand the app in 60 seconds without the author present.
 
@@ -24,7 +26,6 @@ Goal: portfolio apps for senior Revenue / Partnerships / Founder's Office / Grow
 - **Only message the owner.** WhatsApp only to `WHATSAPP_TO`, email only to `RESEND_TO`, Slack/Telegram only to the owner's own workspace/chat. No addresses, numbers or webhook URLs in code or committed files; the Outbox stores labels like "my inbox".
 - **Secrets stay server-side:** read from env, never logged (use `scrub()`), never sent to the browser.
 - New integrations go in `lib/integrations/`, get a row in `registry.ts` and a description in `APP.integrations`. Scheduled jobs live in `lib/app-jobs.ts`; Vercel Hobby cron is daily at most. The cron route requires `CRON_SECRET`; "Run now" requires `DEMO_PASSCODE` once any channel is live.
-- Red-team the agent with `npm run eval:redteam` (promptfoo runs via `npx`; never add it as a dependency).
 
 ## Free-tier rules
 Everything runs on: GitHub (public repos), Vercel Hobby, Neon Free (one project per app), Gemini API free tier, OpenStreetMap tiles, browser-native APIs. No paid services, no credit card. The story: "built on free tiers in a weekend; imagine real budgets and real data."
@@ -54,7 +55,15 @@ It is the single place that turns the starter into an app: `name`, `tagline`, `r
 - Report the real number, compare it to a baseline (random, majority class, or the simple rule a human would use), and explain honestly in the UI, README and `evals/REPORT.md`, including when it misses the target.
 - A failing metric stays visible as "below target". If a target truly was wrong, change it in a separate commit with a written justification, never in the same change that fixes the number.
 - State caveats (simulated data, in-sample evaluation, small sample) next to the numbers.
-- The shipped example is labelled "template demo" everywhere its results appear.
+- Simulated inputs (stock, suppliers, lead times, MOQ, pack sizes, truck capacity) are said to be simulated wherever results that depend on them appear.
 
 ## Before declaring done
 `npm run lint && npm run typecheck && npm test && npm run eval && npm run build` must pass (a below-target eval is reported, not hidden). Then follow `docs/SUBMISSION.md`.
+
+## ShelfSense rules
+- **Raw data is read-only.** `data/raw/` (M5 CSVs, gitignored) is never modified or deleted. The pipeline opens raw files only through `pipeline/common.raw_path()` inside `raw_readonly()`, which aborts if anything there changes. Restore a missing file from the M5 zip; never re-create it.
+- **One process per `.data/pglite`.** Stop `npm run dev` before running `eval`, `db:load` or `ai:record`, or restart it afterwards; otherwise the dev server shows a stale database.
+- **AI only phrases facts.** Every AI task passes structured facts; the answer is checked with `grounded()` (exact for supplier emails, ±1% elsewhere) and replaced by template wording if it fails. Saved answers in `fixtures/ai/` are hand-written placeholders until `npm run ai:record` is run with a Gemini key, and the UI labels them "saved demo".
+- **Money** is stored in USD and shown in ₹ at the live Frankfurter rate (`getRate`, with a fixed fallback).
+- **Demo "today"** is 2016-05-22, the last day of real data; the holdout is the 28 days before it.
+- **Shared planner maths.** The browser worker (`app/reorder/po.worker.ts`) is reused by `/scenarios`; any change under `lib/planning/` must keep `npm test` and the PuLP-gap eval (≤ 1%) passing.

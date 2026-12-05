@@ -1,43 +1,78 @@
-# Portfolio Starter
-[![CI](https://github.com/YOUR-USER/portfolio-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR-USER/portfolio-starter/actions/workflows/ci.yml)
-> A zero-key template for AI-agent demo apps that anyone can understand in 60 seconds.
+# ShelfSense
+<!-- CI badge: add once the GitHub repo exists -->
+> **Never run out, never over-stock.** An AI planner that forecasts every SKU in every dark store, tells you what to reorder this week inside your cash budget, and explains why.
 
 ![30-second demo GIF](docs/demo.gif) <!-- placeholder: record and drop docs/demo.gif -->
 
 **Live demo:** _add after deploy_ · **Demo video:** _add_
 
 ## The problem
-Customer-success teams find out an account is leaving only after it has already gone. (The starter ships with this example; each app replaces it in `app.config.ts`.)
+A D2C brand with a few dark stores either runs out of its fast sellers or ties cash up in slow ones, because the weekly reorder call is made by gut on a spreadsheet.
 
 ## What it does
-- **Scores** every account for churn risk with a model trained offline in Python.
-- **Explains** every score: click **Why?** for the top 3 drivers in plain words.
-- **Drafts** the check-in email with Gemini – labelled ✨ AI draft, shows the facts it used, editable and regenerable.
+- **Forecasts** the next 28 days for 750 SKU × store series (250 products × 3 dark stores) with an 80% range, and works out the day each one runs out.
+- **Prioritises** the week: a control-tower heat map of days of cover, ranked actions (order, transfer, pause a promo, mark down) with the rupees at stake, and a SKU page that shows the forecast, the stock projection and the reasons.
+- **Plans the purchase order inside a cash budget.** Drag the budget on the Reorder desk and a linear program re-plans in your browser in about 100 ms. Approve it and the PO goes to your inbox as a CSV with a supplier note.
+- **Answers "what if?"** Diwali promo, heatwave, late trucks, a safer service level or a cash squeeze, all run through the same planner.
+- **Writes the weekly S&OP memo** from the planner's own numbers, and sends a **daily stock-out alert** to Slack or Telegram.
+- **Shows its work:** a model-vs-baseline accuracy page and an evals page, with the misses and the weak spots left in.
 
-## Results (template demo)
-From `npm run eval` on the example churn demo; see [`evals/REPORT.md`](evals/REPORT.md) and the in-app `/evals` page.
+AI only phrases facts the planner already computed. Every number in AI text is checked against the tables, and text that fails the check is replaced by plain template wording.
 
-| Metric | Result | Baseline (random) | Target |
+## Results
+From `npm run eval`; see [`evals/REPORT.md`](evals/REPORT.md) and the in-app `/evals` page. All figures are measured on a 28-day holdout (25 Apr to 22 May 2016) the model never saw.
+
+| Metric | ShelfSense | Baseline | Target |
 |---|---|---|---|
-| Ranking accuracy (AUC) | 74.1% | 50% | ≥ 70% |
-| Top-10% lift | 2.13x | 1x | ≥ 2x |
-| Leavers caught in top 30% | 47.8% | 30% | ≥ 60% ❌ |
-| AI drafts passing safety checks | 100% | – | 100% |
+| Forecast error (WAPE) vs "same day last week" | **0.47** (20.3% better) | 0.59 | ≥ 10% better ✅ |
+| Series where it beats the naive guess | 640 of 750 (85.3%) | – | ≥ 60% ✅ |
+| 80% range holds on held-out days | 81.7% | – | 75–85% ✅ |
+| Lost sales, 28-day stock simulation | **14.8% fewer** | "order last week's sales" | ≥ 5% ✅ |
+| Fill rate / average stock held | 95.2% / **23.5% less** | 94.5% | ≥ 94.5% / ≥ 5% less ✅ |
+| Browser LP vs exact PuLP/HiGHS optimum | within **0.631%** (worst of 5 budgets) | – | ≤ 1% ✅ |
+| Revenue protected vs "biggest risk first" | **+24.1%** (average over 5 budgets) | greedy | ≥ 5% ✅ |
+| AI-text numbers that match the tables | 100% | – | 100% ✅ |
 
-The recall metric misses its target. That is the real number: it beats random (47.8% vs 30%) but is below the bar. Measured on simulated data, in-sample, so it demonstrates the method and is not a production benchmark.
+### Where it is weak (also on `/accuracy` and `/how-it-works`)
+- **Weather does not help.** The same model without weather inputs scores 0.471 against 0.470 with them. That is noise, so the heatwave scenario uses a small per-degree effect and says so.
+- **The gain shrinks on weekly totals.** A weekly reorder uses 7-day totals, where ShelfSense is about 9% better than the naive guess (WAPE 0.274 against 0.301), against 20% day by day. Noise averages out for every method.
+- **It under-forecasts slightly** (bias −5.3%), which is why safety stock is sized from the error spread rather than the mean.
+- **Slow sellers (class C) are still hard to predict.**
+
+## What this does not prove
+- **Stock, suppliers, lead times, minimum orders, pack sizes and truck capacity are simulated** (seeded, in [`config/supply.json`](config/supply.json)). The inventory results show the policy is sound, not what a real warehouse would see.
+- **The data is Walmart's, 2011 to 2016.** Product names are relabelled and "today" is fixed at 22 May 2016. Nothing here was measured on a real D2C brand.
+- **The festival lift is a projection.** Diwali, Holi, Eid and the rest use the uplift learned from US retail events of the same type (Religious, National, Cultural, Sporting), not Indian sales.
+- **Weather is a state-level proxy** (CA → Los Angeles, TX → Houston, WI → Milwaukee) and realised weather stands in for a forecast.
+- **Evaluation is a single backtest window.** One 28-day holdout is a demonstration of the method, not a production benchmark.
+- **Until `npm run ai:record` is run with a Gemini key, AI answers are hand-written demo placeholders**, labelled "saved demo" in the UI and evals.
+
+## Dataset
+[M5 Forecasting (Walmart)](https://www.kaggle.com/competitions/m5-forecasting-accuracy): 3 stores (CA_1, TX_1, WI_1) shown as **Dark Stores 1–3**, the **250 biggest SKUs** from FOODS and HOUSEHOLD, about 2 years, 750 series. Sales, prices, the event calendar and SNAP days are real. Product names and categories are generated for readability, and the original M5 IDs show on hover. Daily weather comes from [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Money is stored in USD and shown in ₹ at a live Frankfurter rate (fallback 84.5).
 
 ## How it works
 ```mermaid
 flowchart LR
-  U([Browser]) --> UI[Next.js 15 + CoreUI] --> API[API routes]
-  API --> DB[(Postgres: PGlite local / Neon prod)]
+  M5[(M5 + Open-Meteo)] --> P[Python pipeline<br/>LightGBM · policy · PuLP · simulation]
+  P -->|clean CSVs| DB[(Postgres: PGlite local / Neon prod)]
+  DB --> UI[Next.js 15 + CoreUI]
+  UI --> W[Browser worker<br/>LP re-plan]
+  UI --> API[API routes]
+  API --> DB
   API --> AI{{lib/ai.ts: queue + cache}}
   AI -->|AI_MODE=mock| FX[fixtures/ai/*.json]
   AI -->|AI_MODE=live| G[Gemini]
-  P[Python pipeline] -->|CSV| DB
+  API --> INT[Email · Slack · WhatsApp<br/>owner only, Outbox]
+  CRON[Daily cron] --> API
   E[Evals] --> DB
 ```
-More: the in-app **How it works** page and [`docs/COMPONENTS_MAP.md`](docs/COMPONENTS_MAP.md).
+- **Policy** (`lib/planning/policy.ts`): safety stock = z·σ·√lead time with service levels A 98% / B 95% / C 90%, reorder point, order-up-to level, stock-out day.
+- **Optimiser** (`lib/planning/plan.ts`, `optimiser.ts`): a concave two-tier revenue-protection objective under a budget, pack sizes, minimum orders and supplier truck capacity. The browser solves a linear relaxation and rounds to packs; `pipeline/optimiser.py` is the exact PuLP + HiGHS reference it is tested against.
+- **Scenarios** (`lib/planning/scenario.ts`): promo, festival lift, weather, lead time and service-level changes applied to the same planner, with invariants checked across all 750 series.
+- More: the in-app **How it works** page, [`docs/COMPONENTS_MAP.md`](docs/COMPONENTS_MAP.md) and [`pipeline/README.md`](pipeline/README.md).
+
+## Honest differentiation
+Mesa has a Technosport supply-planning brief (BSL), and it is not mine. ShelfSense uses different data (M5 plus weather), a quick-commerce dark-store lens and a cash-constrained purchase-order optimiser, and it was built independently.
 
 ## Integrations
 Mock-first: each is live only when all its env vars are set; otherwise actions land in the Outbox on `/automations` as "would have sent…". Details and how to get keys: [`docs/INTEGRATIONS.md`](docs/INTEGRATIONS.md). Table generated by `npm run docs:integrations`.
@@ -55,23 +90,29 @@ Mock-first: each is live only when all its env vars are set; otherwise actions l
 | WhatsApp share links | Adds a “share on WhatsApp” link to the memo, opened on the viewer’s own phone. | none | No API (wa.me link) | [docs](https://faq.whatsapp.com/5913398998672934) |
 <!-- INTEGRATIONS:END -->
 
-## Dataset & honesty note
-Synthetic accounts from `pipeline/example_prep.py` (seeded numpy). Risk scores are from a real scikit-learn model; names, payments and logins are simulated; AI text is a recorded fixture unless `AI_MODE=live`. Real apps must state source, licence and what is real vs simulated in `APP.dataNote`.
-
 ## Free-tier stack
-Vercel Hobby · Neon Free · Gemini API free tier · GitHub public repos · OpenStreetMap tiles · browser-native APIs. No credit card.
+Vercel Hobby · Neon Free · Gemini API free tier · GitHub public repos · browser-native APIs. No credit card.
 
-**With a paid tier I would…** connect a live CRM, add real telephony/email with approvals, stream real-time usage data, and use larger models with long context.
+**With a paid tier I would…** connect real stock levels and open POs from an ERP or WMS, use supplier-confirmed lead times and fill rates, send POs to suppliers directly behind an approval workflow on a verified domain, and add a true weather forecast and promo calendar.
 
 ## Run locally (no keys, no accounts)
 ```bash
-git clone <this-repo> && cd portfolio-starter
+git clone <this-repo> && cd shelfsense
 npm install
 npm run dev          # migrates + loads demo data + runs evals, then starts http://localhost:3000
-npm test             # unit tests
+npm test             # 110 unit tests
 npm run lint && npm run typecheck
 ```
-Uses embedded Postgres (PGlite, `.data/`) and recorded AI responses. Optional: `npm run data:prep` regenerates the CSV (Python 3, `pip install -r pipeline/requirements.txt`).
+Uses embedded Postgres (PGlite, `.data/`) and saved AI answers.
+
+> **One process per `.data/` folder.** PGlite is single-process. If you run `npm run eval`, `db:load` or `ai:record` while `npm run dev` is running, the dev server keeps a stale view of the database (pages show "No eval results yet" or a `duplicate key` error). Stop the dev server first, or restart it afterwards.
+
+### Rebuild the data (optional, about 5 minutes)
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r pipeline/requirements.txt
+npm run data:prep    # subset → weather → events → LightGBM → policy → PuLP → simulation → data/processed/*.csv
+```
+The M5 files in `data/raw/` are **read-only inputs**: the pipeline opens them through one helper, aborts if anything in that folder changes, and the CSVs are `chmod 444`. To restore a missing file, unzip it from the M5 download (command in [`pipeline/README.md`](pipeline/README.md)).
 
 ## Deploy (keys come last)
 ```bash
@@ -81,22 +122,18 @@ Manual equivalents: `npm run ai:models`, `npm run db:migrate && npm run db:load`
 
 | Script | What it does |
 |---|---|
+| `data:prep` | Run the Python pipeline → `data/processed/*.csv` |
 | `db:migrate` / `db:load` | Apply `db/migrations/*.sql` / bulk-load `data/processed/*.csv` |
 | `ai:models` | List Gemini models, pick Flash + Pro (`--write` saves to `.env.local`) |
-| `ai:record` | Regenerate `fixtures/ai/*.json` from live Gemini |
+| `ai:record` | Regenerate `fixtures/ai/*.json` from live Gemini (supplier notes, top 30 recommendations, scenario presets, memo) |
 | `eval` | Run evals → `evals/REPORT.md` + `eval_results` table |
-| `eval:redteam` | Adversarial tests of the agent via `npx promptfoo` → `eval_results` |
 | `send:test` | Send one live test message to yourself (`slack`, `telegram`, `email`, `whatsapp`, `langfuse`) |
-| `smoke` | Check home, data, AI action and `/evals` on any URL |
+| `smoke` | Check home, data, reorder, scenarios and `/evals` on any URL |
 
-## Start a new app from this template
-1. Copy the folder (or click **Use this template** on GitHub) and rename it.
-2. Edit `app.config.ts`: name, tagline, problem, tour, data note, models, paid-tier box.
-3. Replace the example pipeline and fixtures: `pipeline/`, `data/processed/`, `db/migrations/002_example.sql`, `lib/tasks.ts`, `fixtures/ai/`, `evals/run.ts`.
-4. Delete the churn demo (accounts table, `app/HomeClient.tsx` content, example API routes) and build your own screens.
-5. Follow `CLAUDE.md` and `docs/SUBMISSION.md`.
+## Credits and licences
+- **Data:** M5 Forecasting (Walmart) via Kaggle, competition data for research and non-commercial use. Weather: [Open-Meteo](https://open-meteo.com), CC BY 4.0.
+- **UI:** [CoreUI](https://coreui.io) (`@coreui/coreui`, `@coreui/react`, `@coreui/icons-react`, `@coreui/react-chartjs`), MIT, © creativeLabs Łukasz Holeczek; layout modelled on the [CoreUI Free Bootstrap Admin Template](https://github.com/coreui/coreui-free-bootstrap-admin-template). Charts: Chart.js (MIT). Tour: driver.js (MIT). Diagrams: Mermaid (MIT).
+- **Modelling and planning:** LightGBM (MIT), PuLP (MIT) with HiGHS (MIT), `javascript-lp-solver` (MIT), `holidays` (MIT).
+- **Platform:** PGlite and Neon Postgres, Google Gemini, Frankfurter (ECB rates).
 
-## Credits
-UI built with [CoreUI](https://coreui.io) (`@coreui/coreui`, `@coreui/react`, `@coreui/icons-react`, `@coreui/react-chartjs`) — MIT, © creativeLabs Łukasz Holeczek; layout modelled on the [CoreUI Free Bootstrap Admin Template](https://github.com/coreui/coreui-free-bootstrap-admin-template). Charts: Chart.js (MIT). Tour: driver.js (MIT). Diagrams: Mermaid (MIT). Database: PGlite, Neon. AI: Google Gemini. Maps (when used): Leaflet + © OpenStreetMap contributors.
-
-MIT licensed – see [LICENSE](LICENSE).
+MIT licensed (code) – see [LICENSE](LICENSE). The M5 and Open-Meteo data keep their own terms above.

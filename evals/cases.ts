@@ -151,8 +151,8 @@ export async function groundingCase(): Promise<EvalMetric[]> {
 
   const total = saved + tmpl;
   return [
-    { suite: 'agent', metric: 'ai_text_grounded', label: 'AI-written numbers that match the tables', value: r1((100 * ok) / total), unit: '%', target: 100, detail: `${ok} of ${total} texts have every number inside ±1% of the planner’s facts (${saved} saved AI answers, ${tmpl} template wordings).${bad.length ? ` Failed: ${bad.slice(0, 5).join(', ')}.` : ''} The model only phrases facts; at request time any text that fails this check is replaced by template wording.` },
-    { suite: 'agent', metric: 'saved_ai_answers', label: 'Saved AI answers checked', value: saved, unit: '', detail: saved === 0 ? 'None yet: demo mode shows labelled template wording. Run npm run ai:record with a Gemini key to save real model answers; this eval then checks them too.' : 'Answers saved in fixtures/ai. Until npm run ai:record is run with a Gemini key these are hand-written placeholders, not model output, and the UI labels them “saved demo”; after it, this eval checks the real model answers.' },
+    { suite: 'agent', metric: 'ai_text_grounded', label: 'AI-written numbers that match the tables', value: r1((100 * ok) / total), unit: '%', target: 100, detail: `${ok} of ${total} texts have every number inside ±1% of the planner’s facts (${saved} saved demo answers, ${tmpl} template wordings).${bad.length ? ` Failed: ${bad.slice(0, 5).join(', ')}.` : ''} The model only phrases facts; at request time any text that fails this check is replaced by template wording.` },
+    { suite: 'agent', metric: 'saved_ai_answers', label: 'Saved demo answers checked', value: saved, unit: '', detail: saved === 0 ? 'None yet: demo mode shows labelled template wording. Run npm run ai:record with a Gemini key to save real model answers; this eval then checks them too.' : 'Answers saved in fixtures/ai. Until npm run ai:record is run with a Gemini key these are hand-written placeholders, not model output, and the UI labels them “saved demo”; after it, this eval checks the real model answers.' },
   ];
 }
 

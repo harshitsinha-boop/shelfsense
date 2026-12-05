@@ -53,7 +53,4 @@ Every integration is **mock-first**. It goes `live` only when *all* of its env v
 - `walink.ts`: `waLink(text)` → `https://wa.me/?text=…`, opens WhatsApp on the viewer's phone.
 
 ## Scheduled jobs
-Jobs live in `lib/app-jobs.ts` (`{id, title, description, scheduleHuman, cron, run}`); ship one example, `daily-digest`. `vercel.json` schedules `/api/cron/<job>` **once a day** (Hobby allows at most daily, with timing anywhere in the hour). The cron route requires `Authorization: Bearer $CRON_SECRET` and rejects everything when `CRON_SECRET` is unset. "Run now" (`POST /api/jobs/run`) is open in mock mode; once any channel is live it requires `DEMO_PASSCODE`.
-
-## Red-team evals
-`npm run eval:redteam` bundles the app's agent (`lib/agent.ts`) and runs promptfoo through `npx` (not a dependency; ~65 MB) against `evals/promptfoo/promptfooconfig.yaml`: 5 adversarial cases plus 1 benign control. It stores "Attacks blocked %" in `eval_results` (suite `template demo · red-team`). Mock mode mainly exercises the guard layer; set `AI_MODE=live` to test the model too. Needs Node ≥ 22.22 and network on first run.
+Jobs live in `lib/app-jobs.ts` (`{id, title, description, scheduleHuman, cron, run}`); ShelfSense ships one, `daily-stockout-alert`. `vercel.json` schedules `/api/cron/<job>` **once a day** (Hobby allows at most daily, with timing anywhere in the hour). The cron route requires `Authorization: Bearer $CRON_SECRET` and rejects everything when `CRON_SECRET` is unset. "Run now" (`POST /api/jobs/run`) is open in mock mode; once any channel is live it requires `DEMO_PASSCODE`.
