@@ -16,6 +16,13 @@ export async function asOfDate(): Promise<string> {
   return isoDate((await getMeta()).as_of_date ?? '2016-05-22');
 }
 
+export interface StoreRow { storeId: string; name: string; m5StoreId: string; city: string }
+
+export async function listStores(): Promise<StoreRow[]> {
+  const rows = await query<any>('SELECT store_id, name, m5_store_id, weather_city FROM stores ORDER BY store_id');
+  return rows.map((r) => ({ storeId: r.store_id, name: r.name, m5StoreId: r.m5_store_id, city: r.weather_city }));
+}
+
 /* ------------------------------ stock-outs ------------------------------ */
 
 export interface StockoutLine {
@@ -69,6 +76,7 @@ function toAction(r: any): ActionRow {
     recId: r.rec_id, skuId: r.sku_id, name: r.name, storeId: r.store_id, storeName: r.store_name, type: r.action_type, qty: Number(r.qty),
     impactUsd: Number(r.impact_usd), impactKind: r.impact_kind, confidence: r.confidence,
     drivers: (JSON.parse(r.drivers_json) as { key: string; text: string }[]).map(({ key, text }) => ({ key, text })),
+    facts: JSON.parse(r.facts_json) as Record<string, number | string>,
     fromStoreId: r.from_store_id ?? null, fromStoreName: r.from_store_name ?? null,
     orderByDate: r.order_by_date ? isoDate(r.order_by_date) : null,
     expectedStockoutDate: r.expected_stockout_date ? isoDate(r.expected_stockout_date) : null,
@@ -89,6 +97,11 @@ export async function topActions(n: number, types?: ActionType[]): Promise<Actio
     ? await query<any>(`${ACTION_SQL} WHERE r.action_type = ANY($2) ORDER BY r.rank LIMIT $1`, [n, types])
     : await query<any>(`${ACTION_SQL} ORDER BY r.rank LIMIT $1`, [n]);
   return rows.map(toAction);
+}
+
+/** All recommendations for one SKU across the three stores, best rank first. */
+export async function topActionsForSku(skuId: string): Promise<ActionRow[]> {
+  return (await query<any>(`${ACTION_SQL} WHERE r.sku_id = $1 ORDER BY r.rank`, [skuId])).map(toAction);
 }
 
 /* --------------------------------- KPIs --------------------------------- */

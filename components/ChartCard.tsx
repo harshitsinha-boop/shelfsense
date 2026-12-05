@@ -26,7 +26,7 @@ export function ChartCard({
       </CCardHeader>
       <CCardBody>
         <div style={{ height }}>
-          <CChart type={type} data={data} options={{ maintainAspectRatio: false, plugins: { legend: { display: type !== 'bar' && type !== 'line' } }, ...axis, ...options }} />
+          <CChart style={{ position: 'relative', height: '100%' }} type={type} data={data} options={{ maintainAspectRatio: false, plugins: { legend: { display: type !== 'bar' && type !== 'line' } }, ...axis, ...options }} />
         </div>
       </CCardBody>
     </CCard>

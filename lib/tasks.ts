@@ -3,7 +3,9 @@
  * it never chooses quantities, prices or dates. `npm run ai:record` replays every task in live mode and rewrites fixtures/ai/*.json.
  */
 import { z } from 'zod';
-import { generateJSON, type AiResult } from './ai';
+import { aiMode, generateJSON, readFixture, type AiResult } from './ai';
+import { actionSentence, fmtDay, type ActionRow } from './actions';
+import { inr } from './format';
 
 /* ------------------------- supplier email (PO cover note) ------------------------- */
 
@@ -39,8 +41,9 @@ export function numbersIn(text: string): number[] {
   return (text.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((t) => Number(t.replace(/,/g, '')));
 }
 
-/** True when every number in the text is one of the allowed facts. */
-export const grounded = (text: string, allowed: number[]): boolean => numbersIn(text).every((n) => allowed.includes(n));
+/** True when every number in the text is one of the allowed facts (within `tol`, a fraction: 0.01 = ±1%). */
+export const grounded = (text: string, allowed: number[], tol = 0): boolean =>
+  numbersIn(text).every((n) => allowed.some((a) => (tol === 0 ? n === a : Math.abs(n - a) <= Math.max(1e-9, tol * Math.abs(a)))));
 
 export function fallbackSupplierEmail(f: SupplierPoFacts): SupplierEmail {
   return {
@@ -58,7 +61,79 @@ export async function generateSupplierEmail(f: SupplierPoFacts): Promise<AiResul
   return { data: fallbackSupplierEmail(f), meta: { ...res.meta, note: 'The AI wording contained a figure that is not in the plan, so the standard wording was used.' } };
 }
 
+/* --------------------- recommendation write-up (SKU detail) --------------------- */
+
+export const recNarrativeSchema = z.object({
+  headline: z.string().describe('One sentence that states the action, using the quantities and dates given'),
+  why: z.string().describe('Two or three plain-English sentences on why, using only the facts given'),
+  next_step: z.string().describe('One concrete next step for the planner'),
+});
+export type RecNarrative = z.infer<typeof recNarrativeSchema>;
+
+export interface RecFacts { recId: string; type: ActionRow['type']; lines: string[] }
+
+/** Turns a planner recommendation into the labelled fact lines the model may use. Money is pre-converted to ₹. */
+export function recFacts(a: ActionRow, usdToInr: number): RecFacts {
+  const f = a.facts as Record<string, number | string>;
+  const n = (k: string) => (typeof f[k] === 'number' ? (f[k] as number) : null);
+  const lines: (string | null)[] = [
+    `Recommended action: ${actionSentence(a, usdToInr)}`,
+    `Product: ${a.name}; store: ${a.storeName}; class: ${f.class ?? 'n/a'}`,
+    n('on_hand') !== null ? `On hand ${n('on_hand')} units${n('on_order') ? `, ${n('on_order')} already on order` : ', nothing on order'}; ${n('cover_days')} days of cover` : null,
+    n('lead_time_days') !== null ? `Supplier lead time ${n('lead_time_days')} days${a.expectedStockoutDate ? `; expected stock-out ${fmtDay(a.expectedStockoutDate)}` : '; no stock-out expected within 28 days'}` : null,
+    n('forecast_7d_units') !== null ? `Forecast demand: ${n('forecast_7d_units')} units in 7 days, ${n('forecast_28d_units')} in 28 days` : null,
+    n('stockout_risk_7d') !== null ? `Chance of running out within 7 days: ${Math.round((n('stockout_risk_7d') as number) * 100)}%` : null,
+    n('revenue_at_risk_7d_usd') ? `Revenue at risk in 7 days: ${inr((n('revenue_at_risk_7d_usd') as number) * usdToInr)}` : null,
+    n('reorder_point') !== null ? `Reorder point ${Math.round(n('reorder_point') as number)} units; order-up-to ${Math.round(n('order_up_to') as number)} units; safety stock ${Math.round(n('safety_stock') as number)} units` : null,
+    n('pack') !== null ? `Pack size ${n('pack')}; supplier minimum ${n('moq')} units` : null,
+    ...a.drivers.map((d) => `Driver: ${d.text}`),
+  ];
+  return { recId: a.recId, type: a.type, lines: lines.filter((l): l is string => !!l) };
+}
+
+export function recNarrativePrompt(f: RecFacts): string {
+  return `You are a supply-planning assistant for a small D2C brand with dark stores. Explain one recommendation to the planner in plain English.
+Use ONLY the facts below. Copy every number exactly as written; never round, add or invent a figure, product, date or supplier. Do not promise outcomes.
+Facts:
+${f.lines.map((l) => `- ${l}`).join('\n')}`;
+}
+
+/** Every number the write-up may contain: the numbers in the fact lines, plus their whole-number and one-decimal roundings. */
+export function recAllowed(f: RecFacts): number[] {
+  const base = numbersIn(f.lines.join(' '));
+  return [...base, ...base.map((x) => Math.round(x)), ...base.map((x) => Math.round(x * 10) / 10)];
+}
+
+/** Plain template wording, built from the same facts. Labelled as such in the UI; never presented as AI. */
+export function templateNarrative(a: ActionRow, usdToInr: number): RecNarrative {
+  const why = a.drivers.slice(0, 2).map((d) => `${d.text}.`).join(' ');
+  const step = {
+    ORDER: 'Review the quantity in the Reorder desk and approve it with the rest of this week’s purchase order.',
+    TRANSFER: 'Ask the store with surplus to send these units today; a transfer is faster than a supplier order.',
+    PAUSE_PROMO: 'Hold the promo until the next delivery lands, or confirm the promo stock with the store manager.',
+    MARKDOWN: 'Pick a markdown depth with the category owner and schedule it for this week.',
+  }[a.type];
+  return { headline: actionSentence(a, usdToInr), why, next_step: step };
+}
+
+const NO_AI_NOTE = 'Template wording: no saved AI answer for this recommendation yet.';
+
+/** Phrases a recommendation. Falls back to template wording when there is no saved answer, the model is unavailable, or it used a figure that is not in the facts (±1%). Never throws. */
+export async function generateRecNarrative(a: ActionRow, usdToInr: number): Promise<AiResult<RecNarrative>> {
+  const facts = recFacts(a, usdToInr);
+  const tpl = (note: string): AiResult<RecNarrative> => ({ data: templateNarrative(a, usdToInr), meta: { mode: 'mock', model: 'template', latencyMs: 0, note } });
+  try {
+    if (aiMode() === 'mock' && readFixture('rec_narrative').responses[a.recId] === undefined) return tpl(NO_AI_NOTE);
+    const res = await generateJSON(recNarrativePrompt(facts), recNarrativeSchema, { task: 'rec_narrative', key: a.recId, tier: 'fast' });
+    if (grounded(`${res.data.headline} ${res.data.why} ${res.data.next_step}`, recAllowed(facts), 0.01)) return res;
+    return tpl('The AI wording contained a figure that is not in the plan, so template wording is shown.');
+  } catch {
+    return tpl(NO_AI_NOTE);
+  }
+}
+
 /** Registry used by scripts/ai-record.ts: which tasks exist and how to build their prompts. */
 export const RECORD_TASKS = {
   supplier_email: { schema: supplierEmailSchema, build: supplierEmailPrompt },
+  rec_narrative: { schema: recNarrativeSchema, build: recNarrativePrompt },
 };

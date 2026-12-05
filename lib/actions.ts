@@ -28,6 +28,8 @@ export interface ActionRow {
   impactKind: string;
   confidence: 'low' | 'medium' | 'high';
   drivers: { key: string; text: string }[];
+  /** the structured facts the planner used (cover days, lead time, forecast units, ...); the AI may only phrase these */
+  facts: Record<string, number | string>;
   fromStoreId: string | null;
   fromStoreName: string | null;
   orderByDate: string | null;

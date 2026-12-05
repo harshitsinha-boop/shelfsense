@@ -11,6 +11,7 @@ export function AiDraftCard({
   body,
   nextStep,
   basedOn,
+  subjectLabel = 'Subject',
   meta,
   loading,
   error,
@@ -22,6 +23,8 @@ export function AiDraftCard({
   body?: string;
   nextStep?: string;
   basedOn?: string[];
+  /** label before the bold first line; '' for none */
+  subjectLabel?: string;
   meta?: AiMetaInfo;
   loading?: boolean;
   error?: string;
@@ -33,15 +36,17 @@ export function AiDraftCard({
   const [copied, setCopied] = useState(false);
   useEffect(() => { setText(body ?? ''); setEditing(false); }, [body]);
 
+  const isTemplate = meta?.model === 'template';
   const modeNote = meta
-    ? meta.mode === 'mock' ? 'Saved demo response (AI_MODE=mock)' : meta.mode === 'cache' ? `Cached ${meta.model} answer` : `Live ${meta.model} · ${meta.latencyMs} ms`
+    ? isTemplate ? 'Built from the plan’s own facts, no AI involved'
+    : meta.mode === 'mock' ? 'Saved demo response (AI_MODE=mock)' : meta.mode === 'cache' ? `Cached ${meta.model} answer` : `Live ${meta.model} · ${meta.latencyMs} ms`
     : '';
 
   return (
     <CCard className="h-100">
       <CCardHeader className="d-flex align-items-center gap-2 flex-wrap">
         <strong>{title}</strong>
-        <CBadge className="ai-badge" shape="rounded-pill">✨ AI draft</CBadge>
+        {isTemplate ? <CBadge color="secondary" shape="rounded-pill">Template wording</CBadge> : <CBadge className="ai-badge" shape="rounded-pill">✨ AI draft</CBadge>}
         <div className="ms-auto d-flex gap-2">
           {onRegenerate && <CButton size="sm" color="secondary" variant="outline" onClick={onRegenerate} disabled={loading || !body}>↻ Regenerate</CButton>}
           <CButton size="sm" color="secondary" variant="outline" onClick={() => setEditing((e) => !e)} disabled={!body}>{editing ? 'Done' : '✎ Edit'}</CButton>
@@ -56,7 +61,7 @@ export function AiDraftCard({
           <div className="text-body-secondary">{emptyHint}</div>
         ) : (
           <>
-            {subject && <div className="fw-semibold mb-2">Subject: {subject}</div>}
+            {subject && <div className="fw-semibold mb-2">{subjectLabel ? `${subjectLabel}: ` : ''}{subject}</div>}
             {editing ? (
               <CFormTextarea rows={7} value={text} onChange={(e) => setText(e.target.value)} aria-label="Edit draft" />
             ) : (
