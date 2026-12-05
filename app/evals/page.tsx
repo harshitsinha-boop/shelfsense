@@ -12,7 +12,6 @@ export default async function EvalsPage() {
   return (
     <>
       <h1 className="h3">Evals – how well does it actually work?</h1>
-      <p className="small"><span className="badge bg-secondary">template demo</span> These results are for the example churn demo that ships with the starter.</p>
       <p className="text-body-secondary">Every number on the home page comes from this table. Evals are repeatable tests: re-run them any time with <code>npm run eval</code>.
         Last run: {rows[0] ? new Date(rows[0].run_at).toUTCString() : 'never'} · AI mode: <b>{aiMode()}</b></p>
       <CCard><CCardBody>{rows.length ? <EvalsTable rows={rows} /> : <EvalsEmpty />}</CCardBody></CCard>

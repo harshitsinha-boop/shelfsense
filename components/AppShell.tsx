@@ -40,7 +40,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <CSidebarNav>
           {APP.nav.map((n) => (
             <li className="nav-item" key={n.href}>
-              <Link href={n.href} className={`nav-link${pathname === n.href ? ' active' : ''}`} data-tour={n.href === '/how-it-works' ? 'nav-how' : undefined}>
+              <Link href={n.href} className={`nav-link${pathname === n.href ? ' active' : ''}`} data-tour={n.href === '/how-it-works' ? 'nav-how' : n.href === '/reorder' ? 'nav-reorder' : undefined}>
                 <CIcon customClassName="nav-icon" icon={(icons as any)[n.icon]} />
                 {n.label}
               </Link>

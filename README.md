@@ -45,14 +45,14 @@ Mock-first: each is live only when all its env vars are set; otherwise actions l
 <!-- INTEGRATIONS:START -->
 | Tool | What it does in this app | Env vars | Free tier | Docs |
 |---|---|---|---|---|
-| Slack alerts | Posts the daily risk digest and high-risk alerts to a team channel. | `SLACK_WEBHOOK_URL` | Incoming webhooks are free | [docs](https://api.slack.com/messaging/webhooks) |
-| Telegram alerts | Same alerts, to a personal Telegram chat (alternative to Slack). | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Bots are free | [docs](https://core.telegram.org/bots/api#sendmessage) |
-| Email (Resend) | Emails the daily digest with the top-10 accounts as a CSV attachment. | `RESEND_API_KEY`, `RESEND_TO`, `RESEND_FROM (optional)` | 100/day, 3,000/month. Until a domain is verified, the test sender only delivers to your own Resend account email | [docs](https://resend.com/docs/api-reference/emails/send-email) |
-| WhatsApp (Cloud API) | Sends the owner a short WhatsApp summary of today’s riskiest accounts. | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_TO` | Meta’s free test number can message up to 5 verified recipients | [docs](https://developers.facebook.com/docs/whatsapp/cloud-api/guides/send-messages) |
-| Langfuse tracing | Records every AI call (task, model, time, tokens, cache hit) so it can be inspected. | `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_BASE_URL` | Hobby plan: free, 50k units/month | [docs](https://langfuse.com/docs/observability/sdk/instrumentation) |
-| FX rates (Frankfurter) | Converts account revenue between currencies at the latest central-bank rate. | none | Free, no key | [docs](https://frankfurter.dev) |
-| Calendar invites (.ics) | Builds a calendar invite for the suggested follow-up call. | none | No API | [docs](https://datatracker.ietf.org/doc/html/rfc5545) |
-| WhatsApp share links | Adds a “share on WhatsApp” link to drafts, opened on the viewer’s own phone. | none | No API (wa.me link) | [docs](https://faq.whatsapp.com/5913398998672934) |
+| Slack alerts | Posts the daily stock-out alert: how many SKU × store lines run out within 7 days, the revenue at risk, and the top 3 actions. | `SLACK_WEBHOOK_URL` | Incoming webhooks are free | [docs](https://api.slack.com/messaging/webhooks) |
+| Telegram alerts | The same stock-out alert, to a personal Telegram chat (alternative to Slack). | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Bots are free | [docs](https://core.telegram.org/bots/api#sendmessage) |
+| Email (Resend) | Reorder desk “Approve & email me”: sends the purchase order as a CSV with an AI-drafted supplier note. Also carries the daily stock-out list. | `RESEND_API_KEY`, `RESEND_TO`, `RESEND_FROM (optional)` | 100/day, 3,000/month. Until a domain is verified, the test sender only delivers to your own Resend account email | [docs](https://resend.com/docs/api-reference/emails/send-email) |
+| WhatsApp (Cloud API) | Sends the owner a short WhatsApp line with today’s stock-out count and revenue at risk. | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_TO` | Meta’s free test number can message up to 5 verified recipients | [docs](https://developers.facebook.com/docs/whatsapp/cloud-api/guides/send-messages) |
+| Langfuse tracing | Records each AI call (recommendation phrasing, supplier email, memo) with task, model, time, tokens and cache hit. | `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_BASE_URL` | Hobby plan: free, 50k units/month | [docs](https://langfuse.com/docs/observability/sdk/instrumentation) |
+| FX rates (Frankfurter) | Converts the USD prices in the sales data to ₹ at the latest central-bank rate, with a fixed fallback. | none | Free, no key | [docs](https://frankfurter.dev) |
+| Calendar invites (.ics) | Builds a calendar reminder for each “order by” date. | none | No API | [docs](https://datatracker.ietf.org/doc/html/rfc5545) |
+| WhatsApp share links | Adds a “share on WhatsApp” link to the memo, opened on the viewer’s own phone. | none | No API (wa.me link) | [docs](https://faq.whatsapp.com/5913398998672934) |
 <!-- INTEGRATIONS:END -->
 
 ## Dataset & honesty note

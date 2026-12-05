@@ -1,6 +1,6 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { query } from '@/lib/db';
-import { loadProcessed } from '@/lib/loader';
+import { loadPlannerData } from './_data';
 import { notify, slackBlocks } from '@/lib/integrations/notify';
 import { sendEmail } from '@/lib/integrations/email';
 import { sendTemplate, sendWhatsApp, friendlyWhatsAppError } from '@/lib/integrations/whatsapp';
@@ -13,7 +13,7 @@ import { bearerOk, safeEqual } from '@/lib/auth';
 import { GET as cronGET } from '@/app/api/cron/[job]/route';
 import { POST as runPOST } from '@/app/api/jobs/run/route';
 import { BUDGET_NOTE, aiCallsToday } from '@/lib/ai';
-import { generateDraft, type AccountFacts } from '@/lib/tasks';
+import { generateSupplierEmail, type SupplierPoFacts } from '@/lib/tasks';
 import { inputGuard, outputGuard, runAgent } from '@/lib/agent';
 
 const ENV_KEYS = ['SLACK_WEBHOOK_URL', 'TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID', 'RESEND_API_KEY', 'RESEND_TO', 'WHATSAPP_TOKEN', 'WHATSAPP_PHONE_NUMBER_ID', 'WHATSAPP_TO', 'LANGFUSE_PUBLIC_KEY', 'LANGFUSE_SECRET_KEY', 'LANGFUSE_BASE_URL', 'CRON_SECRET', 'DEMO_PASSCODE', 'FX_OFFLINE', 'AI_MODE', 'AI_DAILY_BUDGET', 'GEMINI_FAST_MODEL'];
@@ -30,7 +30,7 @@ afterEach(() => {
 });
 beforeAll(async () => {
   clearEnv();
-  await loadProcessed();
+  await loadPlannerData();
 });
 
 const lastOutbox = async () => (await query<any>('SELECT * FROM outbox ORDER BY id DESC LIMIT 1'))[0];
@@ -139,7 +139,7 @@ describe('registry status()', () => {
 });
 
 describe('cron + run-now auth', () => {
-  const call = (auth?: string) => (process.env.FX_OFFLINE = '1', cronGET)(new Request('http://x/api/cron/daily-digest', { headers: auth ? { authorization: auth } : {} }), { params: Promise.resolve({ job: 'daily-digest' }) });
+  const call = (auth?: string) => (process.env.FX_OFFLINE = '1', cronGET)(new Request('http://x/api/cron/daily-stockout-alert', { headers: auth ? { authorization: auth } : {} }), { params: Promise.resolve({ job: 'daily-stockout-alert' }) });
   it('rejects when CRON_SECRET is missing, even with a header', async () => {
     expect((await call('Bearer anything')).status).toBe(401);
     expect((await call()).status).toBe(401);
@@ -149,15 +149,15 @@ describe('cron + run-now auth', () => {
     expect((await call('Bearer nope')).status).toBe(401);
     const ok = await call('Bearer s3cret-value');
     expect(ok.status).toBe(200);
-    const runs = await query<any>("SELECT * FROM job_runs WHERE job = 'daily-digest' AND trigger = 'cron'");
+    const runs = await query<any>("SELECT * FROM job_runs WHERE job = 'daily-stockout-alert' AND trigger = 'cron'");
     expect(runs.length).toBeGreaterThan(0);
     expect(runs[0].status).toBe('ok');
-    const out = await query<any>("SELECT channel FROM outbox WHERE source = 'daily-digest'");
+    const out = await query<any>("SELECT channel FROM outbox WHERE source = 'daily-stockout-alert'");
     expect(new Set(out.map((o) => o.channel))).toEqual(new Set(['slack', 'email', 'whatsapp']));
   });
   it('Run now is open in mock mode, needs the passcode once live', async () => {
     process.env.FX_OFFLINE = '1';
-    const run = (passcode?: string) => runPOST(new Request('http://x', { method: 'POST', body: JSON.stringify({ job: 'daily-digest', passcode }) }));
+    const run = (passcode?: string) => runPOST(new Request('http://x', { method: 'POST', body: JSON.stringify({ job: 'daily-stockout-alert', passcode }) }));
     expect((await run()).status).toBe(200);
     process.env.SLACK_WEBHOOK_URL = 'https://hooks.example/h';
     expect((await run()).status).toBe(403); // live but no DEMO_PASSCODE configured
@@ -198,17 +198,17 @@ describe('fx', () => {
 });
 
 describe('AI daily budget guard', () => {
-  const acct: AccountFacts = { id: 'acct-001', name: 'X', segment: 'SMB', risk_score: 80, months_active: 5, missed_payments: 2, support_tickets: 3, last_login_days: 20, driver_1: 'a', driver_2: 'b', driver_3: 'c' };
+  const facts: SupplierPoFacts = { supplierId: 'SUP1', supplierName: 'Sattva Snacks Co-packer', leadTimeDays: 4, lines: 12, units: 480, deliverBy: 'Thu 26 May', storeNames: ['Dark Store 1'] };
   it('serves a fixture with a note once the budget is used up', async () => {
     process.env.AI_MODE = 'live';
     process.env.GEMINI_FAST_MODEL = 'test-model';
     process.env.AI_DAILY_BUDGET = '1';
     await query(`INSERT INTO app_events(kind, payload) VALUES ('ai_call', '{}')`);
     expect(await aiCallsToday()).toBeGreaterThanOrEqual(1);
-    const { data, meta } = await generateDraft(acct);
+    const { data, meta } = await generateSupplierEmail(facts);
     expect(meta.mode).toBe('mock');
     expect(meta.note).toBe(BUDGET_NOTE);
-    expect(data.body.length).toBeGreaterThan(20);
+    expect(data.intro.length).toBeGreaterThan(20);
   });
 });
 

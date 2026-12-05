@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { z } from 'zod';
-import { generateJSON, generateText, enqueue, is429, withBackoff, modelFor } from '@/lib/ai';
+import { generateText, enqueue, is429, withBackoff, modelFor } from '@/lib/ai';
 
 describe('ai (mock mode)', () => {
   it('explains a missing fixture', async () => {

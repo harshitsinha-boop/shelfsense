@@ -1,53 +1,64 @@
 /**
- * AI tasks. Each task = prompt builder + zod schema + fixture name.
- * `npm run ai:record` replays every task below in live mode and rewrites fixtures/ai/*.json.
+ * AI tasks. Each task = prompt builder + zod schema + fixture name. The AI only PHRASES facts the planner already computed;
+ * it never chooses quantities, prices or dates. `npm run ai:record` replays every task in live mode and rewrites fixtures/ai/*.json.
  */
 import { z } from 'zod';
-import { generateJSON } from './ai';
+import { generateJSON, type AiResult } from './ai';
 
-export const draftSchema = z.object({
-  subject: z.string().describe('Short email subject line'),
-  body: z.string().describe('Friendly, specific message of 60-100 words'),
-  next_step: z.string().describe('One concrete action for the account manager'),
+/* ------------------------- supplier email (PO cover note) ------------------------- */
+
+export const supplierEmailSchema = z.object({
+  subject: z.string().describe('Short subject line for the purchase order email, no quantities or amounts'),
+  intro: z.string().describe('Two or three polite sentences: a purchase order is attached and we would like a delivery confirmation. Use only the facts given. No tables.'),
+  closing: z.string().describe('One sentence asking them to flag any line they cannot fully supply'),
 });
-export type Draft = z.infer<typeof draftSchema>;
+export type SupplierEmail = z.infer<typeof supplierEmailSchema>;
 
-export interface AccountFacts {
-  id: string;
-  name: string;
-  segment: string;
-  risk_score: number;
-  months_active: number;
-  missed_payments: number;
-  support_tickets: number;
-  last_login_days: number;
-  driver_1: string;
-  driver_2: string;
-  driver_3: string;
+/** Facts the model may use. Everything else in the email (the table, totals, CSV) is rendered from data, not by the model. */
+export interface SupplierPoFacts {
+  supplierId: string;
+  supplierName: string;
+  leadTimeDays: number;
+  lines: number;
+  units: number;
+  /** e.g. "Sat 28 May" */
+  deliverBy: string;
+  storeNames: string[];
 }
 
-export function basedOn(a: AccountFacts): string[] {
-  return [
-    `${a.months_active} months as a customer`,
-    `${a.missed_payments} missed payment${a.missed_payments === 1 ? '' : 's'}`,
-    `${a.support_tickets} support tickets`,
-    `last login ${a.last_login_days} days ago`,
-  ];
+export function supplierEmailPrompt(f: SupplierPoFacts): string {
+  return `You are the purchasing assistant of a small D2C brand. Write the cover note for a purchase order sent to the supplier "${f.supplierName}".
+Facts you may use (do not invent others, and do not mention any amount of money): ${f.lines} product lines, ${f.units} units in total, for ${f.storeNames.join(', ')}; their usual lead time is ${f.leadTimeDays} days, so we need delivery by ${f.deliverBy}.
+The purchase order table is attached separately, so do not list products. Tone: warm, brief, professional. Sign off is added automatically.`;
 }
 
-export function draftPrompt(a: AccountFacts): string {
-  return `You are a customer-success assistant. Write a short, warm check-in email to the account "${a.name}" (${a.segment}).
-Facts you may use (do not invent others): ${basedOn(a).join('; ')}.
-Main risk drivers: ${a.driver_1}; ${a.driver_2}; ${a.driver_3}.
-Never mention the risk score or that an algorithm flagged them.`;
+/** Every number the cover note may contain. Anything else means the model invented a figure. */
+export const allowedNumbers = (f: SupplierPoFacts): number[] => [f.lines, f.units, f.leadTimeDays, ...(f.deliverBy.match(/\d+/g) ?? []).map(Number), ...f.storeNames.flatMap((s) => (s.match(/\d+/g) ?? []).map(Number))];
+
+export function numbersIn(text: string): number[] {
+  return (text.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((t) => Number(t.replace(/,/g, '')));
 }
 
-export function generateDraft(a: AccountFacts, opts: { regenerate?: boolean } = {}) {
-  const prompt = opts.regenerate ? `${draftPrompt(a)}\nUse a different angle than before. Variation seed: ${Date.now()}` : draftPrompt(a);
-  return generateJSON(prompt, draftSchema, { task: 'example_draft', key: a.id });
+/** True when every number in the text is one of the allowed facts. */
+export const grounded = (text: string, allowed: number[]): boolean => numbersIn(text).every((n) => allowed.includes(n));
+
+export function fallbackSupplierEmail(f: SupplierPoFacts): SupplierEmail {
+  return {
+    subject: `Purchase order for ${f.supplierName}`,
+    intro: `Please find our purchase order attached: ${f.lines} lines, ${f.units} units, for ${f.storeNames.join(', ')}. We need delivery by ${f.deliverBy}, in line with your usual ${f.leadTimeDays}-day lead time.`,
+    closing: 'Please confirm the delivery date and tell us if any line cannot be fully supplied.',
+  };
 }
 
-/** Registry used by scripts/ai-record.ts */
+/** Phrases the cover note. If the model slips in a figure that is not one of the facts, the template wording is used instead. */
+export async function generateSupplierEmail(f: SupplierPoFacts): Promise<AiResult<SupplierEmail>> {
+  const res = await generateJSON(supplierEmailPrompt(f), supplierEmailSchema, { task: 'supplier_email', key: f.supplierId, tier: 'fast' });
+  const text = `${res.data.subject} ${res.data.intro} ${res.data.closing}`;
+  if (grounded(text, allowedNumbers(f))) return res;
+  return { data: fallbackSupplierEmail(f), meta: { ...res.meta, note: 'The AI wording contained a figure that is not in the plan, so the standard wording was used.' } };
+}
+
+/** Registry used by scripts/ai-record.ts: which tasks exist and how to build their prompts. */
 export const RECORD_TASKS = {
-  example_draft: { schema: draftSchema, build: draftPrompt },
+  supplier_email: { schema: supplierEmailSchema, build: supplierEmailPrompt },
 };

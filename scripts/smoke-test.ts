@@ -22,15 +22,22 @@ async function get(p: string) {
 
 await check('home page', async () => { const t = await (await get('/')).text(); if (!/Take the 60-second tour/.test(t)) throw new Error('hero missing'); });
 await check('how-it-works page', async () => { await get('/how-it-works'); });
-await check('/api/health', async () => { const j: any = await (await get('/api/health')).json(); if (!j.ok) throw new Error(JSON.stringify(j)); return `db=${j.db} rows=${j.accounts}`; });
-await check('data API', async () => { const j: any = await (await get('/api/example/entities')).json(); if (!j.rows?.length) throw new Error('no rows – load data'); return `${j.rows.length} rows`; });
-await check('AI action', async () => {
-  const { rows }: any = await (await get('/api/example/entities')).json();
-  const r = await fetch(base + '/api/example/draft', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: rows[0].id }) });
-  const j: any = await r.json();
-  if (!r.ok) throw new Error(j.error ?? `HTTP ${r.status}`);
-  if (live && j.meta.mode === 'mock') throw new Error('expected live/cache mode but got mock');
-  return `mode=${j.meta.mode} model=${j.meta.model} ${j.meta.latencyMs}ms`;
+await check('/api/health', async () => { const j: any = await (await get('/api/health')).json(); if (!j.ok) throw new Error(JSON.stringify(j)); if (j.series !== 750) throw new Error(`expected 750 series, got ${j.series}: load data`); return `db=${j.db} skus=${j.skus} series=${j.series}`; });
+await check('/automations page', async () => { const t = await (await get('/automations')).text(); if (!/stock-out alert/i.test(t)) throw new Error('stock-out job missing'); });
+await check('PO email route rejects a bad PO', async () => {
+  const r = await fetch(base + '/api/po/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lines: [{ skuId: 'NOPE', storeId: 'DS1', qty: 6 }] }) });
+  if (r.status !== 400 && r.status !== 401 && r.status !== 403) throw new Error(`expected 400/401/403, got HTTP ${r.status}`);
+  return `HTTP ${r.status}`;
+});
+await check('AI status', async () => {
+  const j: any = await (await get('/api/ai-status')).json();
+  if (live && j.mode !== 'live') throw new Error(`expected AI_MODE=live, got ${j.mode}`);
+  if (live && !j.hasKey) throw new Error('GEMINI_API_KEY is not set');
+  return `mode=${j.mode} fast=${j.fastModel ?? 'unset'}`;
+});
+await check('cron route is locked without the secret', async () => {
+  const r = await fetch(base + '/api/cron/daily-stockout-alert');
+  if (r.status !== 401) throw new Error(`expected 401, got HTTP ${r.status}`);
 });
 await check('/evals page', async () => { const t = await (await get('/evals')).text(); if (!/Eval/.test(t)) throw new Error('evals missing'); });
 
