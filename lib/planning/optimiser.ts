@@ -7,9 +7,9 @@ import { cumsum, R_DAYS, type PolicyOut } from './policy';
 import { normalLoss } from './stats';
 import type { PoItem, PoSolution, Series } from './types';
 import { itemId } from './types';
+import { FLOOR, PENALTY_X, protectedRevenue, totalProtected, objectiveValue, spend, greedyPlan } from './plan';
 
-export const FLOOR = 1.0;
-export const PENALTY_X = 3.0;
+export { FLOOR, PENALTY_X, protectedRevenue, totalProtected, objectiveValue, spend, greedyPlan };
 
 /** Build optimiser items for every series the policy says to reorder. */
 export function makeItems(series: Series[], pol: PolicyOut[]): PoItem[] {
@@ -37,50 +37,6 @@ export function makeItems(series: Series[], pol: PolicyOut[]): PoItem[] {
     });
   });
   return items;
-}
-
-/** Revenue protected by ordering q units of one item (tier model, no penalty). */
-export function protectedRevenue(it: PoItem, q: number): number {
-  const a = Math.min(q, it.u1);
-  const b = Math.min(Math.max(q - it.u1, 0), it.u2);
-  return it.slope1 * a + it.slope2 * b;
-}
-
-export function totalProtected(items: PoItem[], qty: Record<string, number>): number {
-  return items.reduce((s, it) => s + protectedRevenue(it, qty[it.id] ?? 0), 0);
-}
-
-/** The model's objective for a plan: revenue protected minus the A-class floor penalty (what PuLP maximises). */
-export function objectiveValue(items: PoItem[], qty: Record<string, number>): number {
-  let v = 0;
-  for (const it of items) {
-    const q = qty[it.id] ?? 0;
-    v += protectedRevenue(it, q);
-    if (it.abc === 'A' && it.u1 > 1e-9) v -= PENALTY_X * it.price * (it.u1 - Math.min(q, it.u1));
-  }
-  return v;
-}
-
-export function spend(items: PoItem[], qty: Record<string, number>): number {
-  return items.reduce((s, it) => s + (qty[it.id] ?? 0) * it.cost, 0);
-}
-
-/** Baseline: biggest 7-day revenue at risk first, full policy quantity while budget and trucks allow. */
-export function greedyPlan(items: PoItem[], budget: number, caps: Record<string, number>): PoSolution {
-  const t0 = performance.now();
-  const order = [...items].sort((a, b) => b.revenueAtRisk - a.revenueAtRisk);
-  const used: Record<string, number> = Object.fromEntries(Object.keys(caps).map((k) => [k, 0]));
-  const qty: Record<string, number> = {};
-  let left = budget;
-  for (const it of order) {
-    const c = it.orderQty * it.cost;
-    if (c <= left && used[it.supplierId] + it.orderQty <= (caps[it.supplierId] ?? Infinity)) {
-      qty[it.id] = it.orderQty;
-      left -= c;
-      used[it.supplierId] += it.orderQty;
-    }
-  }
-  return { status: 'greedy', qty, revenueProtected: totalProtected(items, qty), spend: spend(items, qty), floorBreaches: 0, supplierUnits: used, ms: performance.now() - t0 };
 }
 
 /**

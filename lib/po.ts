@@ -9,25 +9,13 @@ import { describeRate, getRate } from './integrations/fx';
 import { sendEmail } from './integrations/email';
 import type { SendResult } from './integrations/types';
 import { addDays, asOfDate, fmtDay } from './queries';
+import { poCsv, type PoLine } from './po-csv';
+
+export { poCsv, type PoLine };
 import { generateSupplierEmail, type SupplierEmail, type SupplierPoFacts } from './tasks';
 import type { AiMeta } from './ai';
 
 export interface PoLineIn { skuId: string; storeId: string; qty: number }
-
-export interface PoLine {
-  skuId: string;
-  name: string;
-  storeId: string;
-  storeName: string;
-  supplierId: string;
-  supplierName: string;
-  leadTimeDays: number;
-  pack: number;
-  moq: number;
-  unitCostUsd: number;
-  qty: number;
-  lineCostUsd: number;
-}
 
 export interface SupplierGroup {
   supplierId: string;
@@ -97,17 +85,6 @@ export function groupBySupplier(lines: PoLine[]): SupplierGroup[] {
     g.set(l.supplierId, e);
   }
   return [...g.values()].sort((a, b) => a.supplierId.localeCompare(b.supplierId));
-}
-
-/* ---------------------------------- CSV ---------------------------------- */
-
-const cell = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
-
-/** The attachment: one row per SKU × store, costs in ₹ at `usdToInr`. */
-export function poCsv(lines: PoLine[], usdToInr: number): string {
-  const head = ['supplier', 'sku_id', 'product', 'dark_store', 'pack_size', 'packs', 'units', 'unit_cost_inr', 'line_cost_inr'];
-  const body = lines.map((l) => [l.supplierName, l.skuId, l.name, l.storeName, l.pack, l.qty / l.pack, l.qty, (l.unitCostUsd * usdToInr).toFixed(2), (l.lineCostUsd * usdToInr).toFixed(2)].map(cell).join(','));
-  return [head.join(','), ...body].join('\n');
 }
 
 /* ---------------------------------- email ---------------------------------- */

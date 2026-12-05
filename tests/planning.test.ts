@@ -4,8 +4,9 @@ import { loadProcessed } from '@/lib/loader';
 import { loadSeries, loadSuppliers } from '@/lib/planning/load';
 import { computeAll, computeSeries, type PolicyOut } from '@/lib/planning/policy';
 import { greedyPlan, makeItems, objectiveValue, solvePO } from '@/lib/planning/optimiser';
+import { floorBreaches, snapQty, stepDown, stepUp } from '@/lib/planning/plan';
 import { ndtr, normalLoss, zOf } from '@/lib/planning/stats';
-import type { Series } from '@/lib/planning/types';
+import type { PoItem, Series } from '@/lib/planning/types';
 
 describe('normal helpers', () => {
   it('match known values', () => {
@@ -98,5 +99,49 @@ describe('browser LP vs PuLP reference (5 budget levels)', () => {
     const t0 = performance.now();
     solvePO(items, 8000, caps);
     expect(performance.now() - t0).toBeLessThan(2000);
+  });
+});
+
+describe('Reorder desk quantity edits', () => {
+  it('snapQty rounds to whole packs and respects the minimum order', () => {
+    expect(snapQty(0, 12, 24)).toBe(0);
+    expect(snapQty(-5, 12, 24)).toBe(0);
+    expect(snapQty(Number.NaN, 12, 24)).toBe(0);
+    expect(snapQty(100, 12, 24)).toBe(96);     // nearest pack
+    expect(snapQty(102, 12, 24)).toBe(108);
+    expect(snapQty(30, 12, 24)).toBe(36);
+    expect(snapQty(14, 12, 24)).toBe(24);      // rounds to 12 = half the MOQ, so it lifts to the MOQ
+    expect(snapQty(5, 12, 24)).toBe(0);        // rounds to 0 packs
+    expect(snapQty(8, 12, 24)).toBe(24);       // rounds to 12, exactly half the MOQ
+    expect(snapQty(3, 6, 24)).toBe(0);         // rounds to 0
+    expect(snapQty(7, 6, 24)).toBe(0);         // rounds to 6, below half the MOQ: dropped
+  });
+
+  it('every snapped quantity is 0 or a pack multiple at or above the MOQ', () => {
+    for (const [pack, moq] of [[6, 12], [12, 24], [24, 72], [1, 1]] as const) {
+      for (let q = -3; q <= 400; q += 1) {
+        const s = snapQty(q, pack, moq);
+        if (s === 0) continue;
+        expect(s % pack === 0 || s === moq).toBe(true);
+        expect(s).toBeGreaterThanOrEqual(moq);
+      }
+    }
+  });
+
+  it('stepUp / stepDown move one pack, jumping between 0 and the MOQ', () => {
+    expect(stepUp(0, 12, 24)).toBe(24);
+    expect(stepUp(24, 12, 24)).toBe(36);
+    expect(stepDown(36, 12, 24)).toBe(24);
+    expect(stepDown(24, 12, 24)).toBe(0);
+    expect(stepDown(0, 12, 24)).toBe(0);
+    expect(stepUp(stepUp(0, 6, 12), 6, 12)).toBe(18);   // 0 -> MOQ 12 -> 18
+  });
+
+  it('floorBreaches counts A-class lines left short of their expected-demand tier', () => {
+    const it = (id: string, abc: 'A' | 'B', u1: number): PoItem => ({ id, skuId: id, storeId: 'DS1', supplierId: 'S1', abc, pack: 6, moqPacks: 2, kmax: 10, cost: 1, price: 2, u1, u2: 10, slope1: 2, slope2: 1, revenueAtRisk: 10, orderQty: 24 });
+    const items = [it('a', 'A', 20), it('b', 'A', 20), it('c', 'B', 20), it('d', 'A', 0)];
+    expect(floorBreaches(items, {})).toBe(2);                       // a, b short; B and u1=0 never count
+    expect(floorBreaches(items, { a: 20, b: 6 })).toBe(1);          // a covered
+    expect(floorBreaches(items, { a: 20, b: 19.6 })).toBe(0);       // within half a unit counts as covered
   });
 });
