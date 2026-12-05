@@ -55,6 +55,14 @@ def protected(it: pd.DataFrame, q: np.ndarray) -> np.ndarray:
     return it.slope1.to_numpy() * a + it.slope2.to_numpy() * b
 
 
+def objective(it: pd.DataFrame, q: np.ndarray) -> float:
+    """The model's objective for a given plan: revenue protected minus the A-class floor penalty (what PuLP maximises)."""
+    q = np.asarray(q, float)
+    a = np.minimum(q, it.u1.to_numpy())
+    slack = np.where((it.abc.to_numpy() == "A") & (it.u1.to_numpy() > 1e-9), it.u1.to_numpy() - a, 0.0)
+    return float(protected(it, q).sum() - (PENALTY_X * it.price_usd.to_numpy() * slack).sum())
+
+
 def solve(it: pd.DataFrame, budget: float, caps: dict[str, float], time_limit: int = 120) -> dict:
     m = pulp.LpProblem("po", pulp.LpMaximize)
     n = len(it)
@@ -82,7 +90,7 @@ def solve(it: pd.DataFrame, budget: float, caps: dict[str, float], time_limit: i
     slack = np.array([(sl[i].value() or 0) if sl[i] is not None else 0 for i in range(n)])
     spend = float((qty * it.cost_usd.to_numpy()).sum())
     return {"status": pulp.LpStatus[status], "qty": qty, "revenue_protected": float(protected(it, qty).sum()), "spend": spend,
-            "objective": float(pulp.value(m.objective) or 0), "floor_breaches": int((slack > 0.5).sum()),
+            "objective": objective(it, qty), "floor_breaches": int((slack > 0.5).sum()),
             "supplier_units": {s: float(qty[(it.supplier_id == s).to_numpy()].sum()) for s in caps}}
 
 
@@ -94,4 +102,4 @@ def greedy(it: pd.DataFrame, budget: float, caps: dict[str, float]) -> dict:
         q = int(it.order_qty[i]); c = q * float(it.cost_usd[i])
         if c <= left and used[it.supplier_id[i]] + q <= caps[it.supplier_id[i]]:
             qty[i] = q; left -= c; used[it.supplier_id[i]] += q
-    return {"qty": qty, "revenue_protected": float(protected(it, qty).sum()), "spend": float((qty * it.cost_usd.to_numpy()).sum())}
+    return {"qty": qty, "revenue_protected": float(protected(it, qty).sum()), "objective": objective(it, qty), "spend": float((qty * it.cost_usd.to_numpy()).sum())}

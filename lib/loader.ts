@@ -32,13 +32,14 @@ export function parseCsv(text: string): string[][] {
 }
 
 /** Bulk-load every data/processed/<table>.csv into table <table> (replacing its rows). */
-export async function loadProcessed(): Promise<Record<string, number>> {
+export async function loadProcessed(opts: { only?: string[] } = {}): Promise<Record<string, number>> {
   const dir = processedDir();
   const out: Record<string, number> = {};
   if (!fs.existsSync(dir)) return out;
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.csv')).sort()) {
     const table = f.replace(/\.csv$/, '');
     if (!/^[a-z_][a-z0-9_]*$/.test(table)) continue;
+    if (opts.only && !opts.only.includes(table)) continue;
     const [header, ...rows] = parseCsv(fs.readFileSync(path.join(dir, f), 'utf8'));
     if (!header) continue;
     await query(`TRUNCATE ${table}`);

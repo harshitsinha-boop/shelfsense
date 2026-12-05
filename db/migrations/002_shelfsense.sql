@@ -61,7 +61,7 @@ CREATE INDEX IF NOT EXISTS rec_rank ON recommendations(rank);
 CREATE TABLE IF NOT EXISTS po_reference (          -- PuLP/HiGHS optimum at 5 budget levels (the test oracle for the browser LP)
   budget_inr BIGINT NOT NULL, sku_id TEXT NOT NULL, store_id TEXT NOT NULL, supplier_id TEXT NOT NULL, qty INTEGER NOT NULL, cost_usd DOUBLE PRECISION NOT NULL);
 CREATE TABLE IF NOT EXISTS po_summary (
-  budget_inr BIGINT PRIMARY KEY, budget_usd DOUBLE PRECISION, status TEXT, revenue_protected_usd DOUBLE PRECISION, spend_usd DOUBLE PRECISION,
+  budget_inr BIGINT PRIMARY KEY, budget_usd DOUBLE PRECISION, status TEXT, revenue_protected_usd DOUBLE PRECISION, objective_usd DOUBLE PRECISION, greedy_objective_usd DOUBLE PRECISION, spend_usd DOUBLE PRECISION,
   floor_breaches INTEGER, greedy_revenue_usd DOUBLE PRECISION, n_lines INTEGER, total_need_usd DOUBLE PRECISION);
 CREATE TABLE IF NOT EXISTS po_curve (
   budget_usd DOUBLE PRECISION, budget_inr BIGINT, revenue_protected_usd DOUBLE PRECISION, spend_usd DOUBLE PRECISION,

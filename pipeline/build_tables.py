@@ -126,7 +126,7 @@ def main():
     for b_inr in levels_inr:
         b = b_inr / fx
         r = OPT.solve(items, b, caps); g = OPT.greedy(items, b, caps); ref[b_inr] = r
-        po_sum.append({"budget_inr": b_inr, "budget_usd": round(b, 2), "status": r["status"], "revenue_protected_usd": round(r["revenue_protected"], 2), "spend_usd": round(r["spend"], 2),
+        po_sum.append({"budget_inr": b_inr, "budget_usd": round(b, 2), "status": r["status"], "revenue_protected_usd": round(r["revenue_protected"], 2), "objective_usd": round(r["objective"], 2), "greedy_objective_usd": round(g["objective"], 2), "spend_usd": round(r["spend"], 2),
                        "floor_breaches": r["floor_breaches"], "greedy_revenue_usd": round(g["revenue_protected"], 2), "n_lines": int((r["qty"] > 0).sum()), "total_need_usd": round(total_need, 2)})
         for i in np.where(r["qty"] > 0)[0]:
             po_lines.append({"budget_inr": b_inr, "sku_id": items.sku_id[i], "store_id": items.store_id[i], "supplier_id": items.supplier_id[i], "qty": int(r["qty"][i]), "cost_usd": round(float(r["qty"][i] * items.cost_usd[i]), 2)})
