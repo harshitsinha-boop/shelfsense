@@ -39,17 +39,19 @@ export interface ActionRow {
 }
 
 /** One plain-English line per action, in ₹ (usdToInr = the day's FX rate). Built from structured facts only. */
+const num = (n: number): string => n.toLocaleString('en-IN');
+
 export function actionSentence(a: ActionRow, usdToInr: number): string {
   const worth = `${a.impactKind} ${inr(a.impactUsd * usdToInr)}`;
   switch (a.type) {
     case 'ORDER':
-      return `Order ${a.qty} × ${a.name} for ${a.storeName}${a.orderByDate ? ` by ${fmtDay(a.orderByDate)}` : ''} (${worth})`;
+      return `Order ${num(a.qty)} × ${a.name} for ${a.storeName}${a.orderByDate ? ` by ${fmtDay(a.orderByDate)}` : ''} (${worth})`;
     case 'TRANSFER':
-      return `Move ${a.qty} × ${a.name} from ${a.fromStoreName ?? 'another store'} to ${a.storeName} (${worth})`;
+      return `Move ${num(a.qty)} × ${a.name} from ${a.fromStoreName ?? 'another store'} to ${a.storeName} (${worth})`;
     case 'PAUSE_PROMO':
       return `Pause the promo on ${a.name} at ${a.storeName}: it would sell out early (${worth})`;
     case 'MARKDOWN':
-      return `Mark down ${a.qty} surplus × ${a.name} at ${a.storeName} (${worth})`;
+      return `Mark down ${num(a.qty)} surplus × ${a.name} at ${a.storeName} (${worth})`;
   }
 }
 

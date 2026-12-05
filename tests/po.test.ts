@@ -187,9 +187,9 @@ describe('action sentences and dates', () => {
     expect(fmtDay(asOf)).toMatch(/Sun.*22 May/);
     const acts = await topActions(2000);
     const by = (t: string) => acts.find((a) => a.type === t)!;
-    expect(actionSentence(by('ORDER'), 90)).toMatch(/^Order \d+ × .+ for Dark Store \d by .+ \(revenue protected ₹/);
-    expect(actionSentence(by('TRANSFER'), 90)).toMatch(/^Move \d+ × .+ from Dark Store \d to Dark Store \d/);
-    expect(actionSentence(by('MARKDOWN'), 90)).toMatch(/^Mark down \d+ surplus × /);
+    expect(actionSentence(by('ORDER'), 90)).toMatch(/^Order [\d,]+ × .+ for Dark Store \d by .+ \(revenue protected ₹/);
+    expect(actionSentence(by('TRANSFER'), 90)).toMatch(/^Move [\d,]+ × .+ from Dark Store \d to Dark Store \d/);
+    expect(actionSentence(by('MARKDOWN'), 90)).toMatch(/^Mark down [\d,]+ surplus × /);
     expect(actionSentence(by('PAUSE_PROMO'), 90)).toMatch(/^Pause the promo on /);
     expect(acts[0].rank).toBe(1);
     expect(acts[0].drivers.length).toBe(3);

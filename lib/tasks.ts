@@ -170,9 +170,44 @@ export async function generateScenarioNarrative(key: string, facts: string[], te
   }
 }
 
+/* --------------------------- weekly S&OP memo (/memo) --------------------------- */
+
+export const memoSchema = z.object({
+  headline: z.string().describe('One sentence: the single most important thing this week, with its figure'),
+  summary: z.string().describe('Three or four plain-English sentences for the founder covering the stock-out risk, forecast accuracy and cash tied up, using only the facts given'),
+  decisions: z.array(z.string()).min(1).max(5).describe('One sentence per decision needed from the founder, in the order of the Decision facts, using only the facts given'),
+});
+export type MemoNarrative = z.infer<typeof memoSchema>;
+
+export function memoPrompt(facts: string[]): string {
+  return `You are the planning analyst of a small D2C brand with dark stores. Write the opening of the weekly supply memo for the founder, who reads in two minutes and decides.
+Use ONLY the facts below. Copy every number, product, store and date exactly as written; never round, add or invent a figure. Do not promise outcomes. Plain English, no jargon, no bullet symbols.
+Facts:
+${facts.map((l) => `- ${l}`).join('\n')}`;
+}
+
+export const memoAllowed = (facts: string[]): number[] => {
+  const base = [...numbersIn(facts.join(' ')), 7, 28];
+  return [...base, ...base.map((x) => Math.round(x)), ...base.map((x) => Math.round(x * 10) / 10)];
+};
+
+/** SMART-tier narration of the memo. Falls back to the template (labelled) when there is no saved answer, the model fails, or a figure is not in the facts (±1%). Never throws. */
+export async function generateMemoNarrative(key: string, facts: string[], template: MemoNarrative): Promise<AiResult<MemoNarrative>> {
+  const tpl = (note: string): AiResult<MemoNarrative> => ({ data: template, meta: { mode: 'mock', model: 'template', latencyMs: 0, note } });
+  try {
+    if (aiMode() === 'mock' && readFixture('memo').responses[key] === undefined) return tpl('Template wording: no saved AI answer for this memo yet.');
+    const res = await generateJSON(memoPrompt(facts), memoSchema, { task: 'memo', key, tier: 'smart' });
+    if (grounded(`${res.data.headline} ${res.data.summary} ${res.data.decisions.join(' ')}`, memoAllowed(facts), 0.01)) return res;
+    return tpl('The AI wording contained a figure that is not in the plan, so template wording is shown.');
+  } catch {
+    return tpl('Template wording: the AI model was unavailable.');
+  }
+}
+
 /** Registry used by scripts/ai-record.ts: which tasks exist and how to build their prompts. */
 export const RECORD_TASKS = {
   supplier_email: { schema: supplierEmailSchema, build: supplierEmailPrompt },
   rec_narrative: { schema: recNarrativeSchema, build: recNarrativePrompt },
   scenario_narrative: { schema: scenarioNarrativeSchema, build: scenarioPrompt },
+  memo: { schema: memoSchema, build: memoPrompt },
 };

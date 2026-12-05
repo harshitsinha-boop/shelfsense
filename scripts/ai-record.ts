@@ -7,7 +7,8 @@ import { getRate } from '../lib/integrations/fx';
 import { asOfDate, topActions } from '../lib/queries';
 import { PRESETS, presetParams } from '../lib/planning/scenario';
 import { runScenario } from '../lib/scenario-run';
-import { RECORD_TASKS, grounded, allowedNumbers, recAllowed, recFacts, scenarioAllowed } from '../lib/tasks';
+import { buildMemo } from '../lib/memo';
+import { RECORD_TASKS, grounded, allowedNumbers, memoAllowed, recAllowed, recFacts, scenarioAllowed } from '../lib/tasks';
 
 /** Regenerates fixtures/ai/*.json from LIVE Gemini so mock mode mirrors real output. */
 if (aiMode() !== 'live') {
@@ -51,5 +52,13 @@ for (const pr of PRESETS) {
   if (!grounded(`${data.headline} ${data.why} ${data.next_step}`, scenarioAllowed(run.facts), 0.01)) { console.log(`  skipped scenario_narrative/${pr.id}: the model used a figure that is not in the facts`); continue; }
   writeFixture('scenario_narrative', pr.id, data);
   console.log(`  recorded scenario_narrative/${pr.id}`);
+}
+
+// memo: the weekly S&OP memo, SMART tier
+{
+  const memo = await buildMemo();
+  const { data } = await generateJSON(RECORD_TASKS.memo.build(memo.facts), RECORD_TASKS.memo.schema, { task: 'memo', key: 'weekly', tier: 'smart' });
+  if (!grounded(`${data.headline} ${data.summary} ${data.decisions.join(' ')}`, memoAllowed(memo.facts), 0.01)) console.log('  skipped memo/weekly: the model used a figure that is not in the facts');
+  else { writeFixture('memo', 'weekly', data); console.log('  recorded memo/weekly'); }
 }
 await closeDb();
