@@ -1,0 +1,38 @@
+{
+  "_doc": "Inventory is NOT in M5, so supplier, lead time, MOQ, pack size, unit cost and starting stock are SIMULATED. Everything here is seeded (pipeline/supply.py) and reproducible: same seed + same data = same numbers. Sales, prices, events, SNAP flags and weather are real.",
+  "seed": 20261205,
+  "fx_usd_inr": 88.0,
+  "fx_note": "Fixed fallback rate used to show M5's USD prices in rupees. The app swaps in the live Frankfurter USD->INR rate once that integration is wired. Values are converted, not purchasing-power adjusted.",
+  "review_period_days": 7,
+  "service_level_by_class": { "A": 0.98, "B": 0.95, "C": 0.90 },
+  "overstock_cover_days": 28,
+  "unit_cost_ratio_range": [0.55, 0.72],
+  "pack_rules": [
+    { "min_daily_units": 12, "pack": 24, "moq_packs": 3 },
+    { "min_daily_units": 4,  "pack": 12, "moq_packs": 2 },
+    { "min_daily_units": 0,  "pack": 6,  "moq_packs": 2 }
+  ],
+  "truck_capacity_weekly_demand_multiple": 1.35,
+  "suppliers": [
+    { "id": "SUP1", "name": "Sattva Snacks Co-packer", "depts": ["FOODS_1"], "lead_time_days": 4 },
+    { "id": "SUP2", "name": "Harvest Pantry Foods", "depts": ["FOODS_2"], "lead_time_days": 6 },
+    { "id": "SUP3", "name": "NutriBar Labs", "depts": ["FOODS_3"], "lead_time_days": 3, "share": 0.5 },
+    { "id": "SUP4", "name": "ColdChain Beverages", "depts": ["FOODS_3"], "lead_time_days": 6, "share": 0.5 },
+    { "id": "SUP5", "name": "CleanNest Home Care", "depts": ["HOUSEHOLD_1", "HOUSEHOLD_2"], "lead_time_days": 8 }
+  ],
+  "lead_time_jitter_days": [-1, 0, 1],
+  "starting_stock_mix": [
+    { "label": "tight",      "p": 0.14, "cover_days": [0.3, 3] },
+    { "label": "lean",       "p": 0.18, "cover_days": [3, 7] },
+    { "label": "healthy",    "p": 0.40, "cover_days": [7, 16] },
+    { "label": "heavy",      "p": 0.20, "cover_days": [21, 45] },
+    { "label": "very heavy", "p": 0.08, "cover_days": [45, 100] }
+  ],
+  "open_po_probability": 0.35,
+  "demo_overrides": [
+    { "sku_id": "FOODS_3_090", "m5_store": "TX_1", "supplier_id": "SUP3", "cover_days": 5.0, "open_po": false,
+      "why": "One cell is hand-set so the demo has a red cell: the best-selling SKU at Dark Store 2 starts with 5 days of stock." }
+  ],
+  "abc_cut": [0.80, 0.95],
+  "xyz_cut": [0.30, 0.60]
+}

@@ -1,0 +1,6 @@
+supplier_id,name,lead_time_days,truck_capacity_units
+SUP1,Sattva Snacks Co-packer,4,3176
+SUP2,Harvest Pantry Foods,6,3240
+SUP3,NutriBar Labs,3,16430
+SUP4,ColdChain Beverages,6,13710
+SUP5,CleanNest Home Care,8,6628

@@ -1,0 +1,8 @@
+numpy
+pandas
+scikit-learn
+lightgbm
+# PuLP 4.x dropped the bundled CBC binary (x86-only on macOS); 3.3.2 + HiGHS runs on Apple Silicon and Linux.
+pulp==3.3.2
+highspy
+holidays

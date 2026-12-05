@@ -1,0 +1,52 @@
+# CLAUDE.md – rules for every app built from this starter
+
+Goal: portfolio apps for senior Revenue / Partnerships / Founder's Office / Growth roles. Recruiters and non-technical hiring managers open the live link and must understand the app in 60 seconds without the author present.
+
+## Stack (fixed, do not swap)
+- Next.js 15 App Router, TypeScript strict. One app = UI + API routes. ESM (`"type": "module"`).
+- UI: CoreUI (MIT) via `@coreui/coreui`, `@coreui/react`, `@coreui/icons-react`, `@coreui/react-chartjs`. No Tailwind. Keep the CoreUI credit + MIT notice in README.
+- DB: Postgres SQL everywhere. `lib/db.ts` exposes one `query()` for `DB_MODE=pglite` (local) and `DB_MODE=neon` (prod). Plain SQL migrations in `db/migrations/*.sql`; `npm run db:migrate`.
+- AI: Gemini via `@google/genai`, only through `lib/ai.ts` (`generateJSON`, `generateText`). Never call the SDK elsewhere.
+- Data prep and modelling: Python in `/pipeline` -> clean CSVs in `data/processed` -> `npm run db:load`. Heavy compute never runs in a Vercel function; store scores/forecasts as tables.
+- Charts: Chart.js via CoreUI. Maps: Leaflet + OpenStreetMap tiles with attribution.
+- Tests: `vitest` in `tests/`; evals in `evals/` (`npm run eval` writes `evals/REPORT.md` and the `eval_results` table shown at `/evals`).
+
+## Conventions
+- `DB_MODE=pglite|neon`. pglite auto-migrates on first use; neon needs `npm run db:migrate && npm run db:load`.
+- `AI_MODE=mock|live`. Mock replays `fixtures/ai/<task>.json` (shape `{task, responses:{default, <key>}}`). **Every AI feature must have a task name and a fixture** so the full app works offline. `npm run ai:record` regenerates fixtures from live mode.
+- Never hardcode Gemini model ids. Run `npm run ai:models`; set `GEMINI_FAST_MODEL` (Flash-class) and `GEMINI_SMART_MODEL` (Pro-class).
+- Free-tier safety: AI calls go through the queue with 429 backoff and the `llm_cache` table. Keep API routes under `maxDuration` 30s.
+- Secrets live only in `.env.local` or Vercel env. Never commit them, print them, or return them from an API.
+
+## Free-tier rules
+Everything runs on: GitHub (public repos), Vercel Hobby, Neon Free (one project per app), Gemini API free tier, OpenStreetMap tiles, browser-native APIs. No paid services, no credit card. The story: "built on free tiers in a weekend; imagine real budgets and real data."
+
+## Keys come LAST
+1. Build and verify everything locally with pglite + mock AI (zero keys, zero cloud accounts).
+2. Only at the end run `npm run setup:keys`: Gemini key -> `ai:models` -> smoke call -> optional `ai:record` -> Neon -> `db:migrate`/`db:load` -> GitHub repo -> Vercel env + deploy -> `npm run smoke -- <url> --live`.
+3. Never ask for keys earlier, and never make a feature depend on one in dev.
+
+## UX rules (apply to every app)
+1. Home = the story: hero with Problem (1 line) -> What the agent does (1 line) -> Result in numbers (from evals). Buttons "▶ Take the 60-second tour" and "Try it yourself".
+2. Guided tour of 4-6 steps in plain English (`APP.tour`).
+3. Plain language. Jargon needs `<Explain term="...">` backed by `lib/explain.ts`.
+4. Every number is explainable: click a score -> `WhyPanel` with the top 3 drivers in plain words.
+5. AI is visible and honest: `AiDraftCard` ("✨ AI draft", Regenerate, Edit, "Based on: ..." sources).
+6. Dismissible data honesty banner: source, licence, real vs simulated/re-labelled.
+7. Fast and forgiving: skeleton loaders, empty states with "Load demo data", no dead ends, mobile-readable, keyboard accessible, light/dark.
+8. "How it works" page: Mermaid architecture, data flow, agent steps, models, evals, "With paid tier I would..." box.
+9. Footer badge "Built on free tiers: Vercel · Neon · Gemini · GitHub" + repo link.
+10. Each app has a memorable product name and one-line tagline.
+
+## Using `app.config.ts`
+It is the single place that turns the starter into an app: `name`, `tagline`, `repoUrl`, `problem`, `agent`, `dataNote`, `nav`, `tour` (CSS selectors use `data-tour="..."` attributes), `models`, `agentSteps`, `paidTier`, `currency` (INR/AED/USD for `lib/format.ts`). Home, How-it-works, the footer and the tour read from it, so edit it first and do not hardcode these strings in components.
+
+## Evals: never fudge a metric
+- **Never lower an eval target to make a metric pass.** Targets are set from what the use case needs, before looking at results.
+- Report the real number, compare it to a baseline (random, majority class, or the simple rule a human would use), and explain honestly in the UI, README and `evals/REPORT.md`, including when it misses the target.
+- A failing metric stays visible as "below target". If a target truly was wrong, change it in a separate commit with a written justification, never in the same change that fixes the number.
+- State caveats (simulated data, in-sample evaluation, small sample) next to the numbers.
+- The shipped example is labelled "template demo" everywhere its results appear.
+
+## Before declaring done
+`npm run lint && npm run typecheck && npm test && npm run eval && npm run build` must pass (a below-target eval is reported, not hidden). Then follow `docs/SUBMISSION.md`.

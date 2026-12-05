@@ -1,0 +1,57 @@
+{
+  "name": "portfolio-starter",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Template for AI-agent portfolio apps: Next.js 15 + CoreUI + Postgres (PGlite/Neon) + Gemini (mock/live). Runs with zero keys.",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "bootstrap": "tsx scripts/bootstrap.ts",
+    "dev": "npm run bootstrap && next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:migrate": "tsx scripts/db-migrate.ts",
+    "db:load": "tsx scripts/db-load.ts",
+    "ai:models": "tsx scripts/ai-models.ts",
+    "ai:record": "tsx scripts/ai-record.ts",
+    "eval": "tsx evals/harness.ts",
+    "smoke": "tsx scripts/smoke-test.ts",
+    "setup:keys": "tsx scripts/setup-keys.ts",
+    "data:prep": "if [ -x .venv/bin/python ]; then .venv/bin/python pipeline/run.py; else python3 pipeline/run.py; fi"
+  },
+  "dependencies": {
+    "@coreui/coreui": "^5.10.0",
+    "@coreui/icons": "^3.1.0",
+    "@coreui/icons-react": "^2.3.0",
+    "@coreui/react": "^5.14.0",
+    "@coreui/react-chartjs": "^3.0.0",
+    "@electric-sql/pglite": "^0.6.1",
+    "@google/genai": "^3.7.0",
+    "@neondatabase/serverless": "^1.2.2",
+    "chart.js": "^4.6.2",
+    "driver.js": "^1.14.0",
+    "javascript-lp-solver": "^1.2.0",
+    "mermaid": "^12.4.1",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.29",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

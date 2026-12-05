@@ -1,0 +1,212 @@
+suite,scope,scope_key,model,metric,value
+forecast,overall,all,lightgbm,wape,0.47026
+forecast,overall,all,lightgbm,wape7,0.27408
+forecast,overall,all,lightgbm,bias,-0.05343
+forecast,overall,all,lightgbm,rmsse,0.76265
+forecast,overall,all,lightgbm_no_weather,wape,0.47069
+forecast,overall,all,lightgbm_no_weather,wape7,0.27372
+forecast,overall,all,lightgbm_no_weather,bias,-0.05152
+forecast,overall,all,lightgbm_no_weather,rmsse,0.76212
+forecast,overall,all,seasonal_naive,wape,0.59015
+forecast,overall,all,seasonal_naive,wape7,0.30103
+forecast,overall,all,seasonal_naive,bias,-0.05932
+forecast,overall,all,seasonal_naive,rmsse,0.97689
+forecast,overall,all,ma28,wape,0.51726
+forecast,overall,all,ma28,wape7,0.30207
+forecast,overall,all,ma28,bias,-0.05428
+forecast,overall,all,ma28,rmsse,0.818
+forecast,overall,all,lightgbm,coverage80,0.80486
+forecast,category,Snacks & bars,lightgbm,wape,0.66358
+forecast,category,Snacks & bars,lightgbm,wape7,0.47603
+forecast,category,Snacks & bars,lightgbm,bias,-0.18641
+forecast,category,Snacks & bars,lightgbm,rmsse,0.86412
+forecast,category,Snacks & bars,lightgbm_no_weather,wape,0.66068
+forecast,category,Snacks & bars,lightgbm_no_weather,wape7,0.47451
+forecast,category,Snacks & bars,lightgbm_no_weather,bias,-0.18336
+forecast,category,Snacks & bars,lightgbm_no_weather,rmsse,0.86156
+forecast,category,Snacks & bars,seasonal_naive,wape,0.7721
+forecast,category,Snacks & bars,seasonal_naive,wape7,0.49916
+forecast,category,Snacks & bars,seasonal_naive,bias,-0.20779
+forecast,category,Snacks & bars,seasonal_naive,rmsse,1.02995
+forecast,category,Snacks & bars,ma28,wape,0.67116
+forecast,category,Snacks & bars,ma28,wape7,0.47575
+forecast,category,Snacks & bars,ma28,bias,-0.24728
+forecast,category,Snacks & bars,ma28,rmsse,0.88226
+forecast,category,Snacks & bars,lightgbm,coverage80,0.69462
+forecast,category,Pantry & breakfast,lightgbm,wape,0.503
+forecast,category,Pantry & breakfast,lightgbm,wape7,0.23713
+forecast,category,Pantry & breakfast,lightgbm,bias,-0.00144
+forecast,category,Pantry & breakfast,lightgbm,rmsse,0.75802
+forecast,category,Pantry & breakfast,lightgbm_no_weather,wape,0.50308
+forecast,category,Pantry & breakfast,lightgbm_no_weather,wape7,0.23475
+forecast,category,Pantry & breakfast,lightgbm_no_weather,bias,0.00056
+forecast,category,Pantry & breakfast,lightgbm_no_weather,rmsse,0.75775
+forecast,category,Pantry & breakfast,seasonal_naive,wape,0.65406
+forecast,category,Pantry & breakfast,seasonal_naive,wape7,0.27887
+forecast,category,Pantry & breakfast,seasonal_naive,bias,-0.05309
+forecast,category,Pantry & breakfast,seasonal_naive,rmsse,1.0124
+forecast,category,Pantry & breakfast,ma28,wape,0.53868
+forecast,category,Pantry & breakfast,ma28,wape7,0.25357
+forecast,category,Pantry & breakfast,ma28,bias,0.03404
+forecast,category,Pantry & breakfast,ma28,rmsse,0.79889
+forecast,category,Pantry & breakfast,lightgbm,coverage80,0.81273
+forecast,category,Ready-to-eat & drinks,lightgbm,wape,0.43301
+forecast,category,Ready-to-eat & drinks,lightgbm,wape7,0.25066
+forecast,category,Ready-to-eat & drinks,lightgbm,bias,-0.06869
+forecast,category,Ready-to-eat & drinks,lightgbm,rmsse,0.74759
+forecast,category,Ready-to-eat & drinks,lightgbm_no_weather,wape,0.43495
+forecast,category,Ready-to-eat & drinks,lightgbm_no_weather,wape7,0.25117
+forecast,category,Ready-to-eat & drinks,lightgbm_no_weather,bias,-0.06525
+forecast,category,Ready-to-eat & drinks,lightgbm_no_weather,rmsse,0.74877
+forecast,category,Ready-to-eat & drinks,seasonal_naive,wape,0.54929
+forecast,category,Ready-to-eat & drinks,seasonal_naive,wape7,0.27908
+forecast,category,Ready-to-eat & drinks,seasonal_naive,bias,-0.05017
+forecast,category,Ready-to-eat & drinks,seasonal_naive,rmsse,0.9656
+forecast,category,Ready-to-eat & drinks,ma28,wape,0.4893
+forecast,category,Ready-to-eat & drinks,ma28,wape7,0.28509
+forecast,category,Ready-to-eat & drinks,ma28,bias,-0.06532
+forecast,category,Ready-to-eat & drinks,ma28,rmsse,0.81584
+forecast,category,Ready-to-eat & drinks,lightgbm,coverage80,0.81609
+forecast,category,Home care,lightgbm,wape,0.53346
+forecast,category,Home care,lightgbm,wape7,0.30633
+forecast,category,Home care,lightgbm,bias,0.05665
+forecast,category,Home care,lightgbm,rmsse,0.76568
+forecast,category,Home care,lightgbm_no_weather,wape,0.52849
+forecast,category,Home care,lightgbm_no_weather,wape7,0.30356
+forecast,category,Home care,lightgbm_no_weather,bias,0.05063
+forecast,category,Home care,lightgbm_no_weather,rmsse,0.76012
+forecast,category,Home care,seasonal_naive,wape,0.65858
+forecast,category,Home care,seasonal_naive,wape7,0.31978
+forecast,category,Home care,seasonal_naive,bias,-0.03244
+forecast,category,Home care,seasonal_naive,rmsse,0.96839
+forecast,category,Home care,ma28,wape,0.56212
+forecast,category,Home care,ma28,wape7,0.32418
+forecast,category,Home care,ma28,bias,0.04492
+forecast,category,Home care,ma28,rmsse,0.80365
+forecast,category,Home care,lightgbm,coverage80,0.81772
+forecast,store,DS1,lightgbm,wape,0.45518
+forecast,store,DS1,lightgbm,wape7,0.2688
+forecast,store,DS1,lightgbm,bias,-0.04434
+forecast,store,DS1,lightgbm,rmsse,0.75584
+forecast,store,DS1,lightgbm_no_weather,wape,0.4555
+forecast,store,DS1,lightgbm_no_weather,wape7,0.26954
+forecast,store,DS1,lightgbm_no_weather,bias,-0.04584
+forecast,store,DS1,lightgbm_no_weather,rmsse,0.75498
+forecast,store,DS1,seasonal_naive,wape,0.57148
+forecast,store,DS1,seasonal_naive,wape7,0.29378
+forecast,store,DS1,seasonal_naive,bias,-0.0739
+forecast,store,DS1,seasonal_naive,rmsse,0.96718
+forecast,store,DS1,ma28,wape,0.5119
+forecast,store,DS1,ma28,wape7,0.29697
+forecast,store,DS1,ma28,bias,-0.04727
+forecast,store,DS1,ma28,rmsse,0.82039
+forecast,store,DS1,lightgbm,coverage80,0.79657
+forecast,store,DS2,lightgbm,wape,0.47816
+forecast,store,DS2,lightgbm,wape7,0.29522
+forecast,store,DS2,lightgbm,bias,-0.05726
+forecast,store,DS2,lightgbm,rmsse,0.76934
+forecast,store,DS2,lightgbm_no_weather,wape,0.47849
+forecast,store,DS2,lightgbm_no_weather,wape7,0.29374
+forecast,store,DS2,lightgbm_no_weather,bias,-0.05802
+forecast,store,DS2,lightgbm_no_weather,rmsse,0.76834
+forecast,store,DS2,seasonal_naive,wape,0.5949
+forecast,store,DS2,seasonal_naive,wape7,0.32241
+forecast,store,DS2,seasonal_naive,bias,-0.03044
+forecast,store,DS2,seasonal_naive,rmsse,0.982
+forecast,store,DS2,ma28,wape,0.50295
+forecast,store,DS2,ma28,wape7,0.31313
+forecast,store,DS2,ma28,bias,-0.05355
+forecast,store,DS2,ma28,rmsse,0.80491
+forecast,store,DS2,lightgbm,coverage80,0.80557
+forecast,store,DS3,lightgbm,wape,0.48183
+forecast,store,DS3,lightgbm,wape7,0.25669
+forecast,store,DS3,lightgbm,bias,-0.0615
+forecast,store,DS3,lightgbm,rmsse,0.76278
+forecast,store,DS3,lightgbm_no_weather,wape,0.48253
+forecast,store,DS3,lightgbm_no_weather,wape7,0.25612
+forecast,store,DS3,lightgbm_no_weather,bias,-0.05176
+forecast,store,DS3,lightgbm_no_weather,rmsse,0.76305
+forecast,store,DS3,seasonal_naive,wape,0.61035
+forecast,store,DS3,seasonal_naive,wape7,0.28609
+forecast,store,DS3,seasonal_naive,bias,-0.07292
+forecast,store,DS3,seasonal_naive,rmsse,0.98149
+forecast,store,DS3,ma28,wape,0.54135
+forecast,store,DS3,ma28,wape7,0.29619
+forecast,store,DS3,ma28,bias,-0.0648
+forecast,store,DS3,ma28,rmsse,0.82869
+forecast,store,DS3,lightgbm,coverage80,0.81243
+forecast,class,A,lightgbm,wape,0.3897
+forecast,class,A,lightgbm,wape7,0.2359
+forecast,class,A,lightgbm,bias,-0.06335
+forecast,class,A,lightgbm,rmsse,0.79167
+forecast,class,A,lightgbm_no_weather,wape,0.38982
+forecast,class,A,lightgbm_no_weather,wape7,0.23468
+forecast,class,A,lightgbm_no_weather,bias,-0.06224
+forecast,class,A,lightgbm_no_weather,rmsse,0.79034
+forecast,class,A,seasonal_naive,wape,0.4944
+forecast,class,A,seasonal_naive,wape7,0.25439
+forecast,class,A,seasonal_naive,bias,-0.04727
+forecast,class,A,seasonal_naive,rmsse,1.00689
+forecast,class,A,ma28,wape,0.44741
+forecast,class,A,ma28,wape7,0.26859
+forecast,class,A,ma28,bias,-0.06088
+forecast,class,A,ma28,rmsse,0.87555
+forecast,class,A,lightgbm,coverage80,0.79412
+forecast,class,B,lightgbm,wape,0.56748
+forecast,class,B,lightgbm,wape7,0.33592
+forecast,class,B,lightgbm,bias,-0.04987
+forecast,class,B,lightgbm,rmsse,0.7842
+forecast,class,B,lightgbm_no_weather,wape,0.56664
+forecast,class,B,lightgbm_no_weather,wape7,0.33438
+forecast,class,B,lightgbm_no_weather,bias,-0.04782
+forecast,class,B,lightgbm_no_weather,rmsse,0.78244
+forecast,class,B,seasonal_naive,wape,0.70501
+forecast,class,B,seasonal_naive,wape7,0.3682
+forecast,class,B,seasonal_naive,bias,-0.0844
+forecast,class,B,seasonal_naive,rmsse,1.00432
+forecast,class,B,ma28,wape,0.59588
+forecast,class,B,ma28,wape7,0.35099
+forecast,class,B,ma28,bias,-0.04093
+forecast,class,B,ma28,rmsse,0.82201
+forecast,class,B,lightgbm,coverage80,0.80758
+forecast,class,C,lightgbm,wape,0.74593
+forecast,class,C,lightgbm,wape7,0.3716
+forecast,class,C,lightgbm,bias,-0.00189
+forecast,class,C,lightgbm,rmsse,0.68202
+forecast,class,C,lightgbm_no_weather,wape,0.75085
+forecast,class,C,lightgbm_no_weather,wape7,0.37889
+forecast,class,C,lightgbm_no_weather,bias,0.0046
+forecast,class,C,lightgbm_no_weather,rmsse,0.68449
+forecast,class,C,seasonal_naive,wape,0.91924
+forecast,class,C,seasonal_naive,wape7,0.43784
+forecast,class,C,seasonal_naive,bias,-0.07841
+forecast,class,C,seasonal_naive,rmsse,0.88712
+forecast,class,C,ma28,wape,0.76825
+forecast,class,C,ma28,wape7,0.39873
+forecast,class,C,ma28,bias,-0.04301
+forecast,class,C,ma28,rmsse,0.70609
+forecast,class,C,lightgbm,coverage80,0.82143
+inventory,overall,all,shelfsense,fill_rate,0.95248
+inventory,overall,all,shelfsense,stockout_rate,0.04233
+inventory,overall,all,shelfsense,avg_inventory_usd,84012.66089
+inventory,overall,all,shelfsense,lost_revenue_usd,14289.14004
+inventory,class,A,shelfsense,fill_rate,0.96122
+inventory,class,B,shelfsense,fill_rate,0.93325
+inventory,class,C,shelfsense,fill_rate,0.94081
+inventory,overall,all,last_week,fill_rate,0.94492
+inventory,overall,all,last_week,stockout_rate,0.05048
+inventory,overall,all,last_week,avg_inventory_usd,109835.80609
+inventory,overall,all,last_week,lost_revenue_usd,16774.85006
+inventory,class,A,last_week,fill_rate,0.95354
+inventory,class,B,last_week,fill_rate,0.92548
+inventory,class,C,last_week,fill_rate,0.93445
+optimiser,budget_inr,400000,pulp,revenue_protected_usd,6665.61
+optimiser,budget_inr,400000,greedy,revenue_protected_usd,4636.42
+optimiser,budget_inr,800000,pulp,revenue_protected_usd,12571.06
+optimiser,budget_inr,800000,greedy,revenue_protected_usd,9225.9
+optimiser,budget_inr,1300000,pulp,revenue_protected_usd,18158.41
+optimiser,budget_inr,1300000,greedy,revenue_protected_usd,14246.42
+optimiser,budget_inr,1950000,pulp,revenue_protected_usd,22019.78
+optimiser,budget_inr,1950000,greedy,revenue_protected_usd,19755.03
+optimiser,budget_inr,2600000,pulp,revenue_protected_usd,23358.31
+optimiser,budget_inr,2600000,greedy,revenue_protected_usd,23306.87

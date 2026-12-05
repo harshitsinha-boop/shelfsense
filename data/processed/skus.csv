@@ -1,0 +1,251 @@
+sku_id,name,category,dept_id,cat_id,units_2y
+FOODS_3_090,Protein Bar – Choco,Ready-to-eat & drinks,FOODS_3,FOODS,84635
+FOODS_3_586,Granola – Berry (Small),Ready-to-eat & drinks,FOODS_3,FOODS,83894
+FOODS_3_252,Cold Brew – Coffee (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,58933
+FOODS_3_587,Cold Brew – Peanut (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,49715
+FOODS_3_226,Granola – Vanilla (Small),Ready-to-eat & drinks,FOODS_3,FOODS,47112
+FOODS_3_714,Granola – Classic (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,44020
+FOODS_3_120,Cold Brew – Vanilla (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,41422
+FOODS_3_555,Cold Brew – Spicy (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,38831
+FOODS_3_282,Granola – Classic (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,38191
+FOODS_3_694,Electrolyte Mix – Peanut (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,36346
+FOODS_3_202,Green Tea – Peanut (Family),Ready-to-eat & drinks,FOODS_3,FOODS,31323
+FOODS_3_681,Green Tea – Lemon (Family),Ready-to-eat & drinks,FOODS_3,FOODS,30755
+FOODS_3_607,Cold Brew – Almond (Small),Ready-to-eat & drinks,FOODS_3,FOODS,30130
+FOODS_3_080,Cold Brew – Almond (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,27817
+FOODS_3_739,Protein Bar – Lemon (Family),Ready-to-eat & drinks,FOODS_3,FOODS,27426
+FOODS_3_099,Peanut Butter – Lemon (Small),Ready-to-eat & drinks,FOODS_3,FOODS,26965
+FOODS_3_295,Peanut Butter – Classic (Family),Ready-to-eat & drinks,FOODS_3,FOODS,26215
+FOODS_3_499,Protein Bar – Peanut (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,25814
+FOODS_3_501,Peanut Butter – Peanut (Family),Ready-to-eat & drinks,FOODS_3,FOODS,24606
+FOODS_3_723,Electrolyte Mix – Spicy (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,24057
+FOODS_3_288,Electrolyte Mix – Peanut (Family),Ready-to-eat & drinks,FOODS_3,FOODS,24049
+FOODS_3_377,Protein Bar – Classic (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,23690
+FOODS_1_218,Trail Mix – Vanilla (Regular),Snacks & bars,FOODS_1,FOODS,22160
+FOODS_3_702,Protein Bar – Classic (Small),Ready-to-eat & drinks,FOODS_3,FOODS,21640
+FOODS_3_064,Granola – Lemon (Small),Ready-to-eat & drinks,FOODS_3,FOODS,21306
+FOODS_3_785,Granola – Spicy (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,21248
+FOODS_3_491,Granola – Mango (Small),Ready-to-eat & drinks,FOODS_3,FOODS,20807
+FOODS_1_085,Trail Mix – Mango (Regular),Snacks & bars,FOODS_1,FOODS,19652
+HOUSEHOLD_1_334,Toilet Cleaner – Vanilla (Regular),Home care,HOUSEHOLD_1,HOUSEHOLD,19642
+FOODS_3_389,Electrolyte Mix – Vanilla (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,19572
+FOODS_3_455,Green Tea – Coffee (Small),Ready-to-eat & drinks,FOODS_3,FOODS,19430
+FOODS_3_362,Electrolyte Mix – Lemon (Family),Ready-to-eat & drinks,FOODS_3,FOODS,19162
+FOODS_3_329,Peanut Butter – Vanilla (Small),Ready-to-eat & drinks,FOODS_3,FOODS,18882
+FOODS_3_668,Cold Brew – Coffee (Small),Ready-to-eat & drinks,FOODS_3,FOODS,18466
+FOODS_3_808,Cold Brew – Spicy (Family),Ready-to-eat & drinks,FOODS_3,FOODS,18400
+FOODS_3_811,Protein Bar – Peanut (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,18308
+FOODS_2_197,Muesli – Coffee (Small),Pantry & breakfast,FOODS_2,FOODS,17956
+FOODS_3_744,Peanut Butter – Mango (Small),Ready-to-eat & drinks,FOODS_3,FOODS,17813
+HOUSEHOLD_1_418,Fabric Softener – Coffee (Family),Home care,HOUSEHOLD_1,HOUSEHOLD,17796
+HOUSEHOLD_1_110,Hand Wash – Choco (Small),Home care,HOUSEHOLD_1,HOUSEHOLD,17773
+FOODS_3_541,Electrolyte Mix – Spicy (Small),Ready-to-eat & drinks,FOODS_3,FOODS,17736
+FOODS_3_406,Protein Bar – Lemon (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,17514
+HOUSEHOLD_1_459,Dishwash Liquid – Peanut (Family),Home care,HOUSEHOLD_1,HOUSEHOLD,17241
+FOODS_1_004,Date Bar – Spicy (Regular),Snacks & bars,FOODS_1,FOODS,17200
+FOODS_3_318,Peanut Butter – Berry (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,16494
+FOODS_3_635,Granola – Choco (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,16457
+FOODS_3_516,Cold Brew – Vanilla (Family),Ready-to-eat & drinks,FOODS_3,FOODS,16447
+FOODS_2_181,Quinoa – Spicy (Value pack),Pantry & breakfast,FOODS_2,FOODS,16430
+FOODS_3_462,Green Tea – Classic (Family),Ready-to-eat & drinks,FOODS_3,FOODS,16100
+FOODS_3_086,Electrolyte Mix – Coffee (Small),Ready-to-eat & drinks,FOODS_3,FOODS,15514
+FOODS_3_458,Cold Brew – Lemon (Small),Ready-to-eat & drinks,FOODS_3,FOODS,15435
+FOODS_1_043,Nut Cluster – Coffee (Small),Snacks & bars,FOODS_1,FOODS,15295
+FOODS_3_324,Electrolyte Mix – Vanilla (Small),Ready-to-eat & drinks,FOODS_3,FOODS,15260
+FOODS_3_042,Granola – Spicy (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,15158
+FOODS_3_741,Green Tea – Mango (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,14915
+FOODS_3_752,Protein Bar – Spicy (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,14511
+FOODS_3_444,Electrolyte Mix – Classic (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,14336
+FOODS_2_360,Quinoa – Almond (Family),Pantry & breakfast,FOODS_2,FOODS,14233
+FOODS_3_349,Protein Bar – Mango (Family),Ready-to-eat & drinks,FOODS_3,FOODS,14131
+FOODS_2_276,Rolled Oats – Choco (Regular),Pantry & breakfast,FOODS_2,FOODS,14041
+FOODS_2_326,Quinoa – Lemon (Family),Pantry & breakfast,FOODS_2,FOODS,14036
+FOODS_3_234,Cold Brew – Choco (Small),Ready-to-eat & drinks,FOODS_3,FOODS,13957
+HOUSEHOLD_1_447,Dishwash Liquid – Lemon (Value pack),Home care,HOUSEHOLD_1,HOUSEHOLD,13948
+FOODS_1_018,Millet Chips – Almond (Value pack),Snacks & bars,FOODS_1,FOODS,13853
+FOODS_3_319,Electrolyte Mix – Choco (Family),Ready-to-eat & drinks,FOODS_3,FOODS,13851
+HOUSEHOLD_1_303,Hand Wash – Berry (Family),Home care,HOUSEHOLD_1,HOUSEHOLD,13783
+FOODS_2_019,Cold-Pressed Oil – Spicy (Small),Pantry & breakfast,FOODS_2,FOODS,13764
+HOUSEHOLD_1_465,Laundry Liquid – Classic (Family),Home care,HOUSEHOLD_1,HOUSEHOLD,13663
+HOUSEHOLD_1_521,Laundry Liquid – Almond (Family),Home care,HOUSEHOLD_1,HOUSEHOLD,13654
+FOODS_3_711,Peanut Butter – Coffee (Family),Ready-to-eat & drinks,FOODS_3,FOODS,13624
+FOODS_3_697,Granola – Lemon (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,13533
+FOODS_2_347,Quinoa – Coffee (Value pack),Pantry & breakfast,FOODS_2,FOODS,13532
+FOODS_1_099,Trail Mix – Berry (Family),Snacks & bars,FOODS_1,FOODS,13373
+HOUSEHOLD_1_409,Dishwash Liquid – Classic (Small),Home care,HOUSEHOLD_1,HOUSEHOLD,13098
+FOODS_2_222,Chia Seeds – Vanilla (Regular),Pantry & breakfast,FOODS_2,FOODS,12912
+FOODS_1_161,Date Bar – Berry (Value pack),Snacks & bars,FOODS_1,FOODS,12877
+FOODS_3_511,Protein Bar – Mango (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,12831
+FOODS_3_245,Green Tea – Choco (Family),Ready-to-eat & drinks,FOODS_3,FOODS,12597
+FOODS_3_404,Cold Brew – Mango (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,12524
+FOODS_3_473,Peanut Butter – Lemon (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,12480
+FOODS_1_200,Makhana – Lemon (Family),Snacks & bars,FOODS_1,FOODS,12457
+HOUSEHOLD_1_351,Toilet Cleaner – Lemon (Regular),Home care,HOUSEHOLD_1,HOUSEHOLD,12361
+HOUSEHOLD_1_517,Floor Cleaner – Almond (Value pack),Home care,HOUSEHOLD_1,HOUSEHOLD,12243
+FOODS_3_228,Peanut Butter – Almond (Family),Ready-to-eat & drinks,FOODS_3,FOODS,12151
+HOUSEHOLD_1_179,Hand Wash – Classic (Small),Home care,HOUSEHOLD_1,HOUSEHOLD,12136
+FOODS_3_524,Peanut Butter – Almond (Small),Ready-to-eat & drinks,FOODS_3,FOODS,12134
+FOODS_3_756,Granola – Lemon (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,12112
+FOODS_3_376,Protein Bar – Choco (Family),Ready-to-eat & drinks,FOODS_3,FOODS,12052
+FOODS_3_007,Peanut Butter – Classic (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,11988
+FOODS_3_348,Protein Bar – Vanilla (Small),Ready-to-eat & drinks,FOODS_3,FOODS,11935
+HOUSEHOLD_1_254,Hand Wash – Lemon (Regular),Home care,HOUSEHOLD_1,HOUSEHOLD,11895
+FOODS_3_498,Peanut Butter – Vanilla (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,11856
+FOODS_1_046,Trail Mix – Peanut (Small),Snacks & bars,FOODS_1,FOODS,11716
+HOUSEHOLD_1_389,Toilet Cleaner – Classic (Family),Home care,HOUSEHOLD_1,HOUSEHOLD,11536
+FOODS_3_682,Peanut Butter – Peanut (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,11415
+HOUSEHOLD_1_339,Laundry Liquid – Classic (Value pack),Home care,HOUSEHOLD_1,HOUSEHOLD,11389
+FOODS_1_096,Millet Chips – Coffee (Family),Snacks & bars,FOODS_1,FOODS,11368
+HOUSEHOLD_1_304,Toilet Cleaner – Almond (Small),Home care,HOUSEHOLD_1,HOUSEHOLD,11251
+FOODS_3_547,Granola – Peanut (Small),Ready-to-eat & drinks,FOODS_3,FOODS,11221
+FOODS_3_654,Protein Bar – Choco (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,11156
+FOODS_3_030,Green Tea – Almond (Small),Ready-to-eat & drinks,FOODS_3,FOODS,11052
+FOODS_3_339,Green Tea – Vanilla (Family),Ready-to-eat & drinks,FOODS_3,FOODS,10902
+HOUSEHOLD_1_277,Dishwash Liquid – Almond (Family),Home care,HOUSEHOLD_1,HOUSEHOLD,10883
+FOODS_3_764,Protein Bar – Vanilla (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,10842
+HOUSEHOLD_1_399,Floor Cleaner – Peanut (Small),Home care,HOUSEHOLD_1,HOUSEHOLD,10742
+FOODS_3_077,Green Tea – Peanut (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,10693
+HOUSEHOLD_1_019,Laundry Liquid – Lemon (Value pack),Home care,HOUSEHOLD_1,HOUSEHOLD,10678
+FOODS_3_530,Protein Bar – Vanilla (Family),Ready-to-eat & drinks,FOODS_3,FOODS,10647
+FOODS_3_760,Cold Brew – Berry (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,10633
+FOODS_3_070,Electrolyte Mix – Berry (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,10624
+HOUSEHOLD_1_327,Dishwash Liquid – Mango (Regular),Home care,HOUSEHOLD_1,HOUSEHOLD,10509
+HOUSEHOLD_1_066,Floor Cleaner – Vanilla (Value pack),Home care,HOUSEHOLD_1,HOUSEHOLD,10498
+FOODS_1_110,Makhana – Mango (Small),Snacks & bars,FOODS_1,FOODS,10401
+HOUSEHOLD_1_051,Fabric Softener – Coffee (Small),Home care,HOUSEHOLD_1,HOUSEHOLD,10387
+HOUSEHOLD_1_096,Fabric Softener – Berry (Regular),Home care,HOUSEHOLD_1,HOUSEHOLD,10363
+FOODS_2_371,Quinoa – Berry (Family),Pantry & breakfast,FOODS_2,FOODS,10345
+HOUSEHOLD_1_414,Floor Cleaner – Mango (Value pack),Home care,HOUSEHOLD_1,HOUSEHOLD,10258
+FOODS_3_789,Granola – Vanilla (Family),Ready-to-eat & drinks,FOODS_3,FOODS,10223
+HOUSEHOLD_1_118,Toilet Cleaner – Spicy (Value pack),Home care,HOUSEHOLD_1,HOUSEHOLD,10187
+FOODS_3_135,Granola – Lemon (Family),Ready-to-eat & drinks,FOODS_3,FOODS,10131
+HOUSEHOLD_1_448,Laundry Liquid – Almond (Value pack),Home care,HOUSEHOLD_1,HOUSEHOLD,10094
+HOUSEHOLD_1_514,Laundry Liquid – Berry (Regular),Home care,HOUSEHOLD_1,HOUSEHOLD,10059
+FOODS_3_133,Peanut Butter – Spicy (Small),Ready-to-eat & drinks,FOODS_3,FOODS,10020
+FOODS_3_580,Peanut Butter – Peanut (Small),Ready-to-eat & drinks,FOODS_3,FOODS,9966
+HOUSEHOLD_1_429,Hand Wash – Spicy (Regular),Home care,HOUSEHOLD_1,HOUSEHOLD,9946
+FOODS_3_393,Cold Brew – Lemon (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,9945
+FOODS_2_204,Cold-Pressed Oil – Peanut (Family),Pantry & breakfast,FOODS_2,FOODS,9922
+HOUSEHOLD_1_198,Laundry Liquid – Coffee (Family),Home care,HOUSEHOLD_1,HOUSEHOLD,9892
+FOODS_3_313,Peanut Butter – Vanilla (Family),Ready-to-eat & drinks,FOODS_3,FOODS,9874
+FOODS_3_281,Cold Brew – Peanut (Small),Ready-to-eat & drinks,FOODS_3,FOODS,9842
+FOODS_3_692,Electrolyte Mix – Classic (Family),Ready-to-eat & drinks,FOODS_3,FOODS,9777
+FOODS_3_413,Peanut Butter – Lemon (Family),Ready-to-eat & drinks,FOODS_3,FOODS,9773
+FOODS_1_012,Trail Mix – Coffee (Family),Snacks & bars,FOODS_1,FOODS,9746
+FOODS_1_082,Nut Cluster – Berry (Value pack),Snacks & bars,FOODS_1,FOODS,9724
+FOODS_3_570,Cold Brew – Vanilla (Small),Ready-to-eat & drinks,FOODS_3,FOODS,9662
+FOODS_3_804,Granola – Peanut (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,9658
+FOODS_3_695,Granola – Choco (Family),Ready-to-eat & drinks,FOODS_3,FOODS,9646
+FOODS_3_136,Electrolyte Mix – Choco (Small),Ready-to-eat & drinks,FOODS_3,FOODS,9614
+FOODS_3_636,Electrolyte Mix – Vanilla (Family),Ready-to-eat & drinks,FOODS_3,FOODS,9521
+HOUSEHOLD_1_234,Laundry Liquid – Lemon (Family),Home care,HOUSEHOLD_1,HOUSEHOLD,9468
+HOUSEHOLD_1_439,Toilet Cleaner – Almond (Family),Home care,HOUSEHOLD_1,HOUSEHOLD,9260
+HOUSEHOLD_1_294,Hand Wash – Classic (Family),Home care,HOUSEHOLD_1,HOUSEHOLD,9233
+FOODS_3_363,Granola – Peanut (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,9014
+FOODS_3_652,Green Tea – Lemon (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,8978
+FOODS_3_109,Green Tea – Coffee (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,8977
+FOODS_2_325,Cold-Pressed Oil – Peanut (Value pack),Pantry & breakfast,FOODS_2,FOODS,8926
+FOODS_3_755,Green Tea – Vanilla (Small),Ready-to-eat & drinks,FOODS_3,FOODS,8899
+FOODS_3_734,Granola – Berry (Family),Ready-to-eat & drinks,FOODS_3,FOODS,8807
+FOODS_3_477,Peanut Butter – Choco (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,8800
+FOODS_3_412,Cold Brew – Choco (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,8800
+HOUSEHOLD_1_151,Fabric Softener – Almond (Small),Home care,HOUSEHOLD_1,HOUSEHOLD,8770
+FOODS_1_032,Trail Mix – Peanut (Regular),Snacks & bars,FOODS_1,FOODS,8684
+FOODS_3_399,Cold Brew – Lemon (Family),Ready-to-eat & drinks,FOODS_3,FOODS,8663
+FOODS_3_233,Protein Bar – Spicy (Small),Ready-to-eat & drinks,FOODS_3,FOODS,8623
+FOODS_3_435,Cold Brew – Spicy (Small),Ready-to-eat & drinks,FOODS_3,FOODS,8513
+FOODS_3_795,Peanut Butter – Classic (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,8463
+FOODS_3_476,Protein Bar – Choco (Small),Ready-to-eat & drinks,FOODS_3,FOODS,8440
+FOODS_1_042,Millet Chips – Spicy (Regular),Snacks & bars,FOODS_1,FOODS,8424
+FOODS_3_020,Protein Bar – Coffee (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,8393
+FOODS_3_474,Electrolyte Mix – Berry (Family),Ready-to-eat & drinks,FOODS_3,FOODS,8350
+FOODS_1_162,Trail Mix – Choco (Value pack),Snacks & bars,FOODS_1,FOODS,8288
+FOODS_3_566,Protein Bar – Spicy (Family),Ready-to-eat & drinks,FOODS_3,FOODS,8233
+FOODS_3_351,Green Tea – Coffee (Family),Ready-to-eat & drinks,FOODS_3,FOODS,8223
+FOODS_3_672,Cold Brew – Classic (Family),Ready-to-eat & drinks,FOODS_3,FOODS,8209
+HOUSEHOLD_1_373,Fabric Softener – Berry (Small),Home care,HOUSEHOLD_1,HOUSEHOLD,8187
+FOODS_2_128,Rolled Oats – Peanut (Value pack),Pantry & breakfast,FOODS_2,FOODS,8121
+FOODS_3_219,Granola – Classic (Small),Ready-to-eat & drinks,FOODS_3,FOODS,8055
+FOODS_3_087,Peanut Butter – Almond (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,7995
+FOODS_2_175,Quinoa – Peanut (Value pack),Pantry & breakfast,FOODS_2,FOODS,7990
+FOODS_3_526,Electrolyte Mix – Choco (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,7956
+FOODS_3_469,Peanut Butter – Mango (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,7934
+HOUSEHOLD_1_214,Laundry Liquid – Mango (Value pack),Home care,HOUSEHOLD_1,HOUSEHOLD,7927
+FOODS_3_454,Granola – Peanut (Family),Ready-to-eat & drinks,FOODS_3,FOODS,7918
+FOODS_3_688,Green Tea – Berry (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,7907
+FOODS_3_704,Cold Brew – Mango (Family),Ready-to-eat & drinks,FOODS_3,FOODS,7895
+HOUSEHOLD_1_262,Fabric Softener – Choco (Family),Home care,HOUSEHOLD_1,HOUSEHOLD,7829
+FOODS_3_661,Protein Bar – Mango (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,7803
+FOODS_1_021,Makhana – Berry (Regular),Snacks & bars,FOODS_1,FOODS,7781
+HOUSEHOLD_1_083,Fabric Softener – Spicy (Regular),Home care,HOUSEHOLD_1,HOUSEHOLD,7775
+FOODS_3_816,Protein Bar – Classic (Family),Ready-to-eat & drinks,FOODS_3,FOODS,7693
+FOODS_2_016,Rolled Oats – Choco (Value pack),Pantry & breakfast,FOODS_2,FOODS,7689
+FOODS_3_227,Granola – Choco (Small),Ready-to-eat & drinks,FOODS_3,FOODS,7681
+FOODS_3_503,Peanut Butter – Classic (Small),Ready-to-eat & drinks,FOODS_3,FOODS,7669
+FOODS_3_546,Electrolyte Mix – Choco (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,7669
+FOODS_3_002,Electrolyte Mix – Almond (Small),Ready-to-eat & drinks,FOODS_3,FOODS,7666
+FOODS_2_241,Muesli – Coffee (Regular),Pantry & breakfast,FOODS_2,FOODS,7608
+HOUSEHOLD_1_106,Laundry Liquid – Coffee (Regular),Home care,HOUSEHOLD_1,HOUSEHOLD,7563
+FOODS_2_152,Muesli – Lemon (Small),Pantry & breakfast,FOODS_2,FOODS,7549
+FOODS_3_634,Electrolyte Mix – Spicy (Family),Ready-to-eat & drinks,FOODS_3,FOODS,7541
+FOODS_2_183,Chia Seeds – Berry (Family),Pantry & breakfast,FOODS_2,FOODS,7491
+FOODS_3_300,Granola – Almond (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,7421
+FOODS_1_173,Millet Chips – Peanut (Regular),Snacks & bars,FOODS_1,FOODS,7413
+HOUSEHOLD_1_473,Laundry Liquid – Almond (Regular),Home care,HOUSEHOLD_1,HOUSEHOLD,7331
+FOODS_3_327,Green Tea – Spicy (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,7310
+HOUSEHOLD_1_191,Floor Cleaner – Lemon (Regular),Home care,HOUSEHOLD_1,HOUSEHOLD,7293
+FOODS_3_767,Protein Bar – Coffee (Small),Ready-to-eat & drinks,FOODS_3,FOODS,7288
+FOODS_2_013,Quinoa – Vanilla (Regular),Pantry & breakfast,FOODS_2,FOODS,7282
+FOODS_3_263,Green Tea – Peanut (Small),Ready-to-eat & drinks,FOODS_3,FOODS,7251
+FOODS_2_398,Chia Seeds – Spicy (Small),Pantry & breakfast,FOODS_2,FOODS,7251
+FOODS_3_757,Electrolyte Mix – Classic (Small),Ready-to-eat & drinks,FOODS_3,FOODS,7229
+HOUSEHOLD_1_430,Dishwash Liquid – Classic (Value pack),Home care,HOUSEHOLD_1,HOUSEHOLD,7184
+FOODS_3_321,Peanut Butter – Spicy (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,7077
+FOODS_3_578,Green Tea – Berry (Small),Ready-to-eat & drinks,FOODS_3,FOODS,7075
+FOODS_3_809,Green Tea – Choco (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,7035
+FOODS_2_294,Chia Seeds – Lemon (Small),Pantry & breakfast,FOODS_2,FOODS,7028
+FOODS_3_594,Cold Brew – Almond (Family),Ready-to-eat & drinks,FOODS_3,FOODS,7008
+FOODS_3_258,Electrolyte Mix – Lemon (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,6960
+FOODS_3_807,Granola – Coffee (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,6944
+HOUSEHOLD_1_535,Dishwash Liquid – Coffee (Family),Home care,HOUSEHOLD_1,HOUSEHOLD,6912
+FOODS_3_372,Electrolyte Mix – Mango (Small),Ready-to-eat & drinks,FOODS_3,FOODS,6865
+FOODS_3_532,Electrolyte Mix – Berry (Small),Ready-to-eat & drinks,FOODS_3,FOODS,6663
+FOODS_3_572,Protein Bar – Berry (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,6652
+FOODS_1_170,Makhana – Lemon (Small),Snacks & bars,FOODS_1,FOODS,6638
+FOODS_2_346,Rolled Oats – Classic (Family),Pantry & breakfast,FOODS_2,FOODS,6628
+FOODS_3_121,Cold Brew – Mango (Small),Ready-to-eat & drinks,FOODS_3,FOODS,6595
+FOODS_3_076,Peanut Butter – Mango (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,6588
+FOODS_3_107,Peanut Butter – Spicy (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,6543
+FOODS_2_368,Cold-Pressed Oil – Vanilla (Value pack),Pantry & breakfast,FOODS_2,FOODS,6536
+FOODS_3_561,Peanut Butter – Choco (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,6527
+FOODS_3_573,Cold Brew – Coffee (Family),Ready-to-eat & drinks,FOODS_3,FOODS,6496
+FOODS_3_131,Green Tea – Mango (Small),Ready-to-eat & drinks,FOODS_3,FOODS,6476
+HOUSEHOLD_1_385,Toilet Cleaner – Lemon (Family),Home care,HOUSEHOLD_1,HOUSEHOLD,6468
+FOODS_3_306,Electrolyte Mix – Mango (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,6418
+FOODS_3_024,Protein Bar – Mango (Small),Ready-to-eat & drinks,FOODS_3,FOODS,6414
+FOODS_3_113,Electrolyte Mix – Coffee (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,6397
+FOODS_3_801,Electrolyte Mix – Lemon (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,6390
+FOODS_3_302,Peanut Butter – Coffee (Small),Ready-to-eat & drinks,FOODS_3,FOODS,6330
+FOODS_3_439,Green Tea – Lemon (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,6303
+FOODS_3_292,Granola – Almond (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,6303
+FOODS_1_163,Trail Mix – Coffee (Small),Snacks & bars,FOODS_1,FOODS,6290
+FOODS_2_299,Chia Seeds – Berry (Value pack),Pantry & breakfast,FOODS_2,FOODS,6275
+FOODS_3_787,Electrolyte Mix – Coffee (Family),Ready-to-eat & drinks,FOODS_3,FOODS,6251
+FOODS_3_108,Cold Brew – Classic (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,6249
+FOODS_3_008,Green Tea – Vanilla (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,6247
+FOODS_3_039,Peanut Butter – Lemon (Regular),Ready-to-eat & drinks,FOODS_3,FOODS,6241
+FOODS_2_380,Cold-Pressed Oil – Vanilla (Regular),Pantry & breakfast,FOODS_2,FOODS,6240
+FOODS_3_738,Green Tea – Lemon (Small),Ready-to-eat & drinks,FOODS_3,FOODS,6229
+FOODS_3_449,Protein Bar – Peanut (Family),Ready-to-eat & drinks,FOODS_3,FOODS,6175
+FOODS_1_058,Millet Chips – Spicy (Value pack),Snacks & bars,FOODS_1,FOODS,6139
+FOODS_3_194,Granola – Classic (Family),Ready-to-eat & drinks,FOODS_3,FOODS,6126
+FOODS_2_257,Wild Honey – Berry (Small),Pantry & breakfast,FOODS_2,FOODS,6108
+FOODS_3_071,Cold Brew – Peanut (Family),Ready-to-eat & drinks,FOODS_3,FOODS,6098
+FOODS_1_086,Millet Chips – Coffee (Small),Snacks & bars,FOODS_1,FOODS,6092
+FOODS_1_184,Nut Cluster – Lemon (Value pack),Snacks & bars,FOODS_1,FOODS,6078
+FOODS_2_244,Rolled Oats – Berry (Family),Pantry & breakfast,FOODS_2,FOODS,6050
+FOODS_3_782,Protein Bar – Vanilla (Value pack),Ready-to-eat & drinks,FOODS_3,FOODS,6029
+FOODS_3_460,Protein Bar – Almond (Small),Ready-to-eat & drinks,FOODS_3,FOODS,6018
+HOUSEHOLD_1_361,Floor Cleaner – Berry (Small),Home care,HOUSEHOLD_1,HOUSEHOLD,6004
+HOUSEHOLD_1_338,Hand Wash – Choco (Value pack),Home care,HOUSEHOLD_1,HOUSEHOLD,5946
+FOODS_3_101,Granola – Spicy (Small),Ready-to-eat & drinks,FOODS_3,FOODS,5940

@@ -1,0 +1,17 @@
+:root { --app-radius: .75rem; }
+body { background: var(--cui-tertiary-bg); }
+.skip-link { position: absolute; left: -999px; top: 0; z-index: 2000; background: var(--cui-primary); color: #fff; padding: .5rem 1rem; }
+.skip-link:focus { left: 0; }
+.hero-card { border: 0; border-radius: var(--app-radius); background: linear-gradient(135deg, #321fdb 0%, #1f1498 100%); color: #fff; }
+.hero-card .hero-step small { text-transform: uppercase; letter-spacing: .08em; opacity: .75; font-size: .7rem; }
+.hero-metric { background: rgba(255,255,255,.12); border-radius: .5rem; padding: .6rem .9rem; }
+.hero-metric b { font-size: 1.6rem; display: block; line-height: 1.1; }
+.explain-i { cursor: help; color: var(--cui-primary); border: 0; background: none; padding: 0 0 0 .2rem; font-size: .85em; line-height: 1; }
+.explain-i:focus-visible, .btn:focus-visible { outline: 2px solid var(--cui-primary); outline-offset: 2px; }
+.ai-badge { background: #6f42c1; color: #fff; font-weight: 600; }
+.sortable { cursor: pointer; user-select: none; white-space: nowrap; }
+.mermaid-wrap { overflow-x: auto; }
+.mermaid-wrap svg { max-width: 100%; height: auto; }
+.table-responsive { -webkit-overflow-scrolling: touch; }
+.driver-list li { margin-bottom: .5rem; }
+@media (max-width: 575px) { .hero-metric b { font-size: 1.3rem; } }

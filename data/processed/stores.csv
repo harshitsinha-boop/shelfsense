@@ -1,0 +1,4 @@
+store_id,m5_store_id,name,state_id,weather_city
+DS1,CA_1,Dark Store 1,CA,Los Angeles
+DS2,TX_1,Dark Store 2,TX,Houston
+DS3,WI_1,Dark Store 3,WI,Milwaukee

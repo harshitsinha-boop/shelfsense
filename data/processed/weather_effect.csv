@@ -1,0 +1,5 @@
+dept_id,category,pct_per_degc
+FOODS_1,Snacks & bars,0.145
+FOODS_2,Pantry & breakfast,-0.056
+FOODS_3,Ready-to-eat & drinks,0.614
+HOUSEHOLD_1,Home care,0.586
