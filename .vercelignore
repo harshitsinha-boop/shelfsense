@@ -1,0 +1,8 @@
+data/raw
+.data
+.venv
+.next
+data/interim
+node_modules
+.git
+.claude
