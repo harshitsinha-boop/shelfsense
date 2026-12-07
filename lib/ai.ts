@@ -58,7 +58,8 @@ export function modelFor(tier: Tier = 'fast'): string {
 /* ---------------------------- fixtures (mock) ---------------------------- */
 
 export function fixturesDir() {
-  return path.join(process.cwd(), 'fixtures', 'ai');
+  // AI_FIXTURES_DIR lets the unit tests use their own fixed answers, independent of what `npm run ai:record` saved
+  return process.env.AI_FIXTURES_DIR || path.join(process.cwd(), 'fixtures', 'ai');
 }
 
 interface FixtureFile {

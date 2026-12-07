@@ -1,0 +1,35 @@
+{
+  "task": "supplier_email",
+  "responses": {
+    "default": {
+      "subject": "Purchase order for this week",
+      "intro": "Hello, and thank you for your continued support. Our purchase order for this week is attached as a table in this email and as a CSV. We would be grateful if you could confirm the delivery date at your earliest convenience.",
+      "closing": "If any line cannot be fully supplied, please tell us as soon as you can so we can adjust."
+    },
+    "SUP1": {
+      "subject": "Purchase order for Sattva Snacks",
+      "intro": "Hello team, thank you for the steady supply so far. This week's purchase order is attached as a table below and as a CSV. Could you confirm the delivery date, keeping to your usual lead time?",
+      "closing": "If any snack line cannot be fully supplied, please let us know early so we can rebalance across stores."
+    },
+    "SUP2": {
+      "subject": "Purchase order for Harvest Pantry",
+      "intro": "Hello, thanks for working with us. Our purchase order for pantry staples is attached below and as a CSV. Please confirm when we can expect the delivery.",
+      "closing": "Please flag any line you cannot fully fill, so we can plan around it."
+    },
+    "SUP3": {
+      "subject": "Purchase order for NutriBar Labs",
+      "intro": "Hello team, this week's purchase order is below and attached as a CSV. Your short lead time makes these easy to plan, so please confirm the delivery date when you can.",
+      "closing": "If any line is short, a quick heads-up lets us move stock between stores instead."
+    },
+    "SUP4": {
+      "subject": "Purchase order for ColdChain Beverages",
+      "intro": "Hello, our purchase order for chilled drinks is attached below and as a CSV. As usual, please confirm the delivery date, and let us know if the cold-chain slot changes.",
+      "closing": "Please tell us promptly if any line cannot be fully supplied."
+    },
+    "SUP5": {
+      "subject": "Purchase order for CleanNest Home Care",
+      "intro": "Hello team, thank you for your help. Our purchase order for home-care products is attached below and as a CSV. Given your longer lead time, we would appreciate an early confirmation of the delivery date.",
+      "closing": "If any item is delayed or short, please let us know as early as possible."
+    }
+  }
+}

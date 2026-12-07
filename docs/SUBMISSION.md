@@ -6,9 +6,9 @@
 - [x] `npm run lint && npm run typecheck && npm test && npm run eval` all green
 - [x] `evals/REPORT.md` committed; headline numbers on home read from it
 - [x] README filled (results, limits, licences, differentiation note); GIF and live link still to add
-- [ ] `npm run ai:record` run once with a live Gemini key (replaces the hand-written placeholder fixtures)
+- [x] `npm run ai:record` run once with a live Gemini key
 - [ ] `npm run setup:keys` completed; `npm run smoke -- <prod-url> --live` passes
-- [ ] `repoUrl` in `app.config.ts` points at the real GitHub repo
+- [x] `repoUrl` in `app.config.ts` points at the real GitHub repo
 - [ ] 2-minute demo recorded (see `DEMO.md`); link added to README
 - [ ] Repo public, MIT licence, CoreUI credit intact
 - [ ] Hub updated (`builds.json`, slug `shelfsense`) and redeployed; container shows "● LIVE"

@@ -45,7 +45,7 @@ From `npm run eval`; see [`evals/REPORT.md`](evals/REPORT.md) and the in-app `/e
 - **The festival lift is a projection.** Diwali, Holi, Eid and the rest use the uplift learned from US retail events of the same type (Religious, National, Cultural, Sporting), not Indian sales.
 - **Weather is a state-level proxy** (CA → Los Angeles, TX → Houston, WI → Milwaukee) and realised weather stands in for a forecast.
 - **Evaluation is a single backtest window.** One 28-day holdout is a demonstration of the method, not a production benchmark.
-- **Until `npm run ai:record` is run with a Gemini key, AI answers are hand-written demo placeholders**, labelled "saved demo" in the UI and evals.
+- **Saved AI answers are real Gemini output** (recorded 7 Dec 2026 with `gemini-3.5-flash-lite` and `gemini-3.8-flash`), covering the supplier notes, the top 30 recommendations, the five scenario presets and the memo. They are shown when AI is in mock mode or the daily budget is used up, and only while their ₹ figures are within 1% of today's exchange rate; otherwise the template wording appears. Live mode drafts fresh answers, and each one passes the same number check.
 
 ## Dataset
 [M5 Forecasting (Walmart)](https://www.kaggle.com/competitions/m5-forecasting-accuracy): 3 stores (CA_1, TX_1, WI_1) shown as **Dark Stores 1–3**, the **250 biggest SKUs** from FOODS and HOUSEHOLD, about 2 years, 750 series. Sales, prices, the event calendar and SNAP days are real. Product names and categories are generated for readability, and the original M5 IDs show on hover. Daily weather comes from [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Money is stored in USD and shown in ₹ at a live Frankfurter rate (fallback 84.5).

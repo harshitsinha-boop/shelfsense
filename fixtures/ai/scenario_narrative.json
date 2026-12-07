@@ -1,1 +1,30 @@
-{ "task": "scenario_narrative", "responses": {} }
+{
+  "task": "scenario_narrative",
+  "responses": {
+    "diwali-promo": {
+      "headline": "Revenue at risk in 7 days increases to ₹6.5 L in this scenario, with 182 lines running out within 7 days out of 750 SKU × store lines.",
+      "why": "The 30% promo on Protein Bar creates a typical Diwali lift for 7 days from day 4 (Thu 26 May), causing 5 newly short lines and increasing lines running out within 7 days from 177 today to 182 in this scenario. Consequently, the policy order increases to 22,728 units across 417 lines costing ₹28.9 L.",
+      "next_step": "Place an order today for Protein Bar – Mango (Value pack) at Dark Store 2 for 108 units."
+    },
+    "heatwave": {
+      "headline": "A heatwave of +8 °C for 7 days from day 2 (Tue 24 May) increases lines running out within 7 days to 182 out of 750 SKU × store lines, putting ₹6.5 L of revenue at risk.",
+      "why": "The heatwave scenario causes 5 newly short lines, bringing the total to 182 lines running out within 7 days and 126 lines running out before an order placed today could arrive. To respond to this change, the policy order shifts to 22,722 units across 420 lines costing ₹29.1 L. Additionally, the weekly budget of ₹10 L spends ₹10 L on 109 lines, protecting ₹13.2 L of revenue while leaving 76 top-seller (A class) lines short.",
+      "next_step": "Place an order for 312 units of Cold Brew – Coffee (Value pack) at Dark Store 2 by Mon 23 May."
+    },
+    "late-trucks": {
+      "headline": "When supplier lead times increase by 3 days, lines running out before an order placed today can arrive increase from 121 today to 209 in this scenario, while lines running out within 7 days remain at 177 out of 750 SKU × store lines.",
+      "why": "The scenario of supplier lead times +3 days increases the policy order to 33,414 units across 493 lines costing ₹42.4 L, compared to 21,612 units across 411 lines costing ₹27.5 L today. Revenue at risk in 7 days remains unchanged at ₹6 L today and in this scenario. Under the weekly budget of ₹10 L, the optimised plan spends ₹10 L on 109 lines and protects ₹13.1 L of revenue, leaving 76 top-seller (A class) lines short.",
+      "next_step": "Order today for Cold Brew – Vanilla (Value pack) at Dark Store 2."
+    },
+    "safer": {
+      "headline": "Under the 99% service level scenario, the policy order increases to 24,702 units across 435 lines costing ₹30.5 L.",
+      "why": "The scenario maintains 177 lines running out within 7 days and ₹6 L of revenue at risk, while lines running out before an order placed today could arrive shift from 121 today to 122 in this scenario. The weekly budget of ₹10 L spends on 109 lines to protect ₹13.2 L of revenue, leaving 76 top-seller (A class) lines short.",
+      "next_step": "Order 96 units of Protein Bar – Mango (Value pack) at Dark Store 1 by Sat 28 May."
+    },
+    "cash-squeeze": {
+      "headline": "Under the unchanged scenario, 177 lines out of 750 SKU × store lines will run out within 7 days and revenue at risk remains ₹6 L.",
+      "why": "Because there is no change to demand or supply, the metrics remain identical to today's baseline. Specifically, 121 lines will run out before an order placed today could arrive, and the policy order requires 21,612 units across 411 lines costing ₹27.5 L. Additionally, the weekly budget of ₹5 L spends ₹5 L on 60 lines, protecting ₹7.2 L of revenue while leaving 135 top-seller (A class) lines short.",
+      "next_step": "Execute the optimised plan within the weekly budget of ₹5 L to spend ₹5 L on 60 lines and protect ₹7.2 L of revenue."
+    }
+  }
+}

@@ -1,1 +1,15 @@
-{ "task": "memo", "responses": {} }
+{
+  "task": "memo",
+  "responses": {
+    "weekly": {
+      "headline": "This week, 177 of 750 SKU × store lines run out within 7 days, putting ₹6 L of revenue at risk.",
+      "summary": "Across our dark stores, 177 of 750 SKU × store lines will run out within 7 days and endanger ₹6 L of revenue. On the 28-day holdout, our forecasting model misses 47% of units (WAPE) compared to 59% for a naive same-day-last-week guess, making it 20% better. Meanwhile, ₹26.7 L of capital is stuck in overstock beyond 28 days of demand plus safety stock at cost.",
+      "decisions": [
+        "Set this week's purchase budget, where the full policy order costs ₹27.5 L on 411 lines, and from ₹15.7 L no top-seller line is left short.",
+        "Approve 21 transfers between stores, which protect ₹68.6 K of revenue faster than a supplier order can.",
+        "Pick a markdown for 13 overstocked lines to release up to ₹14.1 L of cash.",
+        "Decide on 88 promos that would sell out before the next delivery."
+      ]
+    }
+  }
+}

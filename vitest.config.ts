@@ -5,7 +5,7 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',
-    env: { DB_MODE: 'pglite', PGLITE_DIR: 'memory://', AI_MODE: 'mock' },
+    env: { DB_MODE: 'pglite', PGLITE_DIR: 'memory://', AI_MODE: 'mock', AI_FIXTURES_DIR: path.resolve(import.meta.dirname, 'tests', 'fixtures-ai') },
     testTimeout: 30000,
   },
 });

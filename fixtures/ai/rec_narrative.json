@@ -1,1 +1,155 @@
-{ "task": "rec_narrative", "responses": {} }
+{
+  "task": "rec_narrative",
+  "responses": {
+    "R001-MAR-DS2-FOODS_3_586": {
+      "headline": "Mark down 3,166 surplus units of Granola – Berry (Small) at Dark Store 2.",
+      "why": "There are 4,752 units on hand with nothing on order, resulting in 88.3 days of cover and 3,166 units more than 4 weeks of forecast demand plus safety stock. No stock-out is expected within 28 days, with a 0% chance of running out within 7 days.",
+      "next_step": "Execute the markdown for the 3,166 surplus units at Dark Store 2."
+    },
+    "R002-MAR-DS3-FOODS_3_785": {
+      "headline": "Mark down 747 surplus units of Granola – Spicy (Regular) at Dark Store 3 to free up ₹1.4 L.",
+      "why": "There are 977 units on hand with 87.6 days of cover and no stock-out expected within 28 days. Demand for the next 14 days is forecast -26% versus the last 14 days. Additionally, there are 747 units more than 4 weeks of forecast demand plus safety stock.",
+      "next_step": "Review the markdown details for Granola – Spicy (Regular) at Dark Store 3 and initiate the price reduction."
+    },
+    "R003-MAR-DS3-FOODS_3_324": {
+      "headline": "Mark down 705 surplus Electrolyte Mix – Vanilla (Small) units at Dark Store 3, freeing ₹1.4 L.",
+      "why": "There are 841 units on hand with 69.4 days of cover, which is 705 units more than 4 weeks of forecast demand plus safety stock. Additionally, demand for the next 14 days is forecast -30% versus the last 14 days, and Memorial Day falls on 2016-05-30 while national days moved this category about +9% in past years.",
+      "next_step": "Proceed with marking down 705 surplus units of Electrolyte Mix – Vanilla (Small) at Dark Store 3."
+    },
+    "R004-MAR-DS2-FOODS_3_455": {
+      "headline": "Mark down 829 surplus Green Tea – Coffee (Small) at Dark Store 2 to free up ₹1.2 L.",
+      "why": "There are 1049 units on hand and 108 already on order, resulting in 95.9 days of cover. This creates 829 units more than 4 weeks of forecast demand plus safety stock, while demand for the next 14 days is forecast to be -9% compared to the last 14 days and no stock-out is expected within 28 days.",
+      "next_step": "Review the surplus inventory and initiate the markdown for the 829 units at Dark Store 2."
+    },
+    "R005-MAR-DS2-FOODS_3_263": {
+      "headline": "Mark down 705 surplus Green Tea – Peanut (Small) at Dark Store 2 to free up ₹1 L.",
+      "why": "There are 1041 units on hand and 96 already on order, resulting in 71.6 days of cover. This leaves 705 units more than 4 weeks of forecast demand plus safety stock, while Memorial Day falls on 2016-05-30 and demand is spiky.",
+      "next_step": "Review the surplus inventory and initiate the markdown for the 705 units at Dark Store 2."
+    },
+    "R006-MAR-DS1-FOODS_3_785": {
+      "headline": "Mark down 464 surplus units of Granola – Spicy (Regular) at Dark Store 1 to free up ₹90 K.",
+      "why": "There are 917 units on hand with nothing on order, resulting in 54.1 days of cover and no stock-out expected within 28 days. There are 464 units more than 4 weeks of forecast demand plus safety stock, and demand for the next 14 days is forecast -20% versus the last 14 days. Memorial Day falls on 2016-05-30 on day 8, and national days moved this category about +9% in past years.",
+      "next_step": "Review the surplus inventory of 464 units for Granola – Spicy (Regular) at Dark Store 1 to initiate the markdown."
+    },
+    "R007-MAR-DS2-FOODS_3_476": {
+      "headline": "Mark down 249 surplus Protein Bar – Choco (Small) at Dark Store 2 to free up ₹88.1 K of capital.",
+      "why": "We currently have 357 units on hand and 48 already on order, resulting in 76.9 days of cover with no stock-out expected within 28 days. Furthermore, we have 249 units more than 4 weeks of forecast demand plus safety stock, and demand for the next 14 days is forecast -25% versus the last 14 days.",
+      "next_step": "Review the surplus inventory and initiate the markdown for the 249 units at Dark Store 2."
+    },
+    "R008-MAR-DS2-FOODS_3_682": {
+      "headline": "Mark down 458 surplus units of Peanut Butter – Peanut (Value pack) at Dark Store 2 to free up ₹86.6 K by 2016-05-30.",
+      "why": "There are 599 units on hand with nothing on order, resulting in 118.3 days of cover and 458 units more than 4 weeks of forecast demand plus safety stock. Demand for the next 14 days is forecast -25% compared to the last 14 days, and Memorial Day falls on 2016-05-30, which historically moved this category about +9% in past years.",
+      "next_step": "Implement the markdown for the 458 surplus units at Dark Store 2."
+    },
+    "R009-MAR-DS1-FOODS_3_363": {
+      "headline": "Mark down 456 surplus units of Granola – Peanut (Regular) at Dark Store 1 to free up ₹77.2 K.",
+      "why": "Dark Store 1 has 728 units on hand with nothing on order, resulting in 84.2 days of cover and 456 units more than 4 weeks of forecast demand plus safety stock. Additionally, demand for the next 14 days is forecast to be -19% compared to the last 14 days. No stock-out is expected within 28 days, and the chance of running out within 7 days is 0%.",
+      "next_step": "Review the surplus inventory and initiate the markdown for the 456 units at Dark Store 1."
+    },
+    "R010-MAR-DS3-FOODS_2_398": {
+      "headline": "Mark down 501 surplus units of Chia Seeds – Spicy (Small) at Dark Store 3, freeing ₹69.4 K in capital.",
+      "why": "There are 687 units on hand with 60 already on order, resulting in 89.7 days of cover and no expected stock-out within 28 days. There are 501 units more than 4 weeks of forecast demand plus safety stock, driving this recommendation. Additionally, Memorial Day falls on 2016-05-30 and temperatures average 20°C over the next 14 days.",
+      "next_step": "Review the surplus inventory levels and initiate the markdown for the 501 units at Dark Store 3."
+    },
+    "R011-MAR-DS2-FOODS_1_043": {
+      "headline": "Mark down 563 surplus Nut Cluster – Coffee (Small) at Dark Store 2 to free up ₹66.4 K on Memorial Day 2016-05-30.",
+      "why": "Dark Store 2 has 817 units on hand with 87.9 days of cover, which is 563 units more than four weeks of forecast demand plus safety stock. There are 36 units already on order, no stock-out is expected within 28 days, and demand for the next 14 days is forecast to be -10% compared to the last 14 days.",
+      "next_step": "Review the markdown plan for 563 units of Nut Cluster – Coffee (Small) at Dark Store 2."
+    },
+    "R012-MAR-DS2-FOODS_3_785": {
+      "headline": "Mark down 339 surplus units of Granola – Spicy (Regular) at Dark Store 2 to free up ₹65.8 K on 2016-05-30.",
+      "why": "There are 537 units on hand with nothing on order, resulting in 77.7 days of cover. This leaves 339 units more than 4 weeks of forecast demand plus safety stock. Additionally, demand for the next 14 days is forecast -24% versus the last 14 days.",
+      "next_step": "Review the surplus inventory of Granola – Spicy (Regular) at Dark Store 2 and initiate the markdown."
+    },
+    "R013-MAR-DS2-FOODS_3_804": {
+      "headline": "Mark down 515 surplus Granola – Peanut (Value pack) at Dark Store 2.",
+      "why": "We currently have 965 units on hand with nothing on order, giving us 62.9 days of cover. This represents 515 units more than 4 weeks of forecast demand plus safety stock, freeing up ₹61.8 K.",
+      "next_step": "Review the markdown pricing strategy for the 515 surplus units at Dark Store 2."
+    },
+    "R014-ORD-DS1-FOODS_3_444": {
+      "headline": "Order 192 × Electrolyte Mix – Classic (Regular) for Dark Store 1 by Sun 22 May to protect ₹56.2 K in revenue.",
+      "why": "Dark Store 1 has only 71 units on hand with nothing on order, resulting in 4.3 days of cover against a 3-day supplier lead time. The forecast indicates the stock will run out on Fri 27 May with no new order, leading to a 90% chance of running out within 7 days and ₹31.5 K in revenue at risk in 7 days.",
+      "next_step": "Place the purchase order for 192 units of Electrolyte Mix – Classic (Regular) for Dark Store 1 by Sun 22 May."
+    },
+    "R015-ORD-DS2-FOODS_3_120": {
+      "headline": "Order 168 × Cold Brew – Vanilla (Value pack) for Dark Store 2 by Sun 22 May to protect ₹46.5 K in revenue.",
+      "why": "The forecast indicates this product runs out on day 8 with no new order and there are only 7.6 days of stock on hand against a 6-day supplier lead time. Additionally, demand for the next 14 days is forecast to be 15 percent higher compared to the last 14 days.",
+      "next_step": "Place the order for 168 units of Cold Brew – Vanilla (Value pack) for Dark Store 2 by Sun 22 May."
+    },
+    "R016-ORD-DS1-HOUSEHOLD_1_096": {
+      "headline": "Order 156 × Fabric Softener – Berry (Regular) for Dark Store 1 by Sun 22 May to protect ₹43.7 K in revenue.",
+      "why": "Dark Store 1 has only 30 units on hand with nothing on order, resulting in 3.2 days of cover against a 9-day supplier lead time. The forecast indicates the stock will run out on Fri 27 May, with a 100% chance of running out within 7 days and ₹12.4 K in revenue at risk in that period.",
+      "next_step": "Place the order for 156 units of Fabric Softener – Berry (Regular) by Sun 22 May."
+    },
+    "R017-ORD-DS1-FOODS_2_197": {
+      "headline": "Order 192 units of Muesli – Coffee (Small) for Dark Store 1 by Sun 22 May to protect ₹42.6 K in revenue.",
+      "why": "Dark Store 1 currently holds 156 units with nothing on order, leaving only 7.5 days of cover against a 7-day supplier lead time and risking a stock-out by Tue 31 May. Additionally, Memorial Day on 2016-05-30 falls on day 8, and national days historically moved this category by about -1%.",
+      "next_step": "Place the order for 192 units by Sun 22 May."
+    },
+    "R018-ORD-DS1-HOUSEHOLD_1_514": {
+      "headline": "Order 144 units of Laundry Liquid – Berry (Regular) for Dark Store 1 by Sun 22 May to protect ₹42.1 K in revenue.",
+      "why": "Dark Store 1 has only 4 units on hand with nothing on order, resulting in 0.5 days of cover against an 8-day supplier lead time, creating a 100% chance of running out by Mon 23 May. Furthermore, forecast demand is 52.8 units in 7 days and 217.9 in 28 days, putting ₹18 K in revenue at risk in the next 7 days.",
+      "next_step": "Place the purchase order for 144 units of Laundry Liquid – Berry (Regular) for Dark Store 1."
+    },
+    "R019-ORD-DS1-FOODS_3_120": {
+      "headline": "Order 192 units of Cold Brew – Vanilla (Value pack) for Dark Store 1 by Fri 27 May to protect ₹41.9 K in revenue.",
+      "why": "Only 4.8 days of stock on hand against a 6-day supplier lead time, with the forecast indicating this runs out on day 12 with no new order. Demand for the next 14 days is forecast +15% vs the last 14 days.",
+      "next_step": "Place the purchase order for 192 units of Cold Brew – Vanilla (Value pack) for Dark Store 1 by Fri 27 May."
+    },
+    "R020-ORD-DS2-FOODS_3_511": {
+      "headline": "Order 96 × Protein Bar – Mango (Value pack) for Dark Store 2 by Sun 22 May to protect ₹40.3 K in revenue.",
+      "why": "Dark Store 2 has only 4 units on hand with nothing on order, leaving just 0.8 days of cover against a 6-day supplier lead time. The forecast indicates stock will run out on Mon 23 May, creating a 100% chance of running out within 7 days with ₹20.9 K in revenue at risk in that period.",
+      "next_step": "Place the order for 96 units of Protein Bar – Mango (Value pack) for Dark Store 2 by Sun 22 May."
+    },
+    "R021-ORD-DS2-FOODS_1_096": {
+      "headline": "Order 96 units of Millet Chips – Coffee (Family) for Dark Store 2 by Sun 22 May to protect ₹40.1 K in revenue.",
+      "why": "Dark Store 2 currently has only 3 units on hand with nothing on order, providing just 0.4 days of cover against a 3-day supplier lead time, which means stock is expected to run out by Mon 23 May. The 7-day forecast demand is 49.5 units and there is a 100% chance of running out within 7 days, putting ₹27.5 K at risk in that window. Additionally, Memorial Day falls on 2016-05-30, and national days have historically moved this category up by about +7% in past years.",
+      "next_step": "Place the order for 96 units by Sun 22 May."
+    },
+    "R022-ORD-DS2-FOODS_3_090": {
+      "headline": "Order 336 units of Protein Bar – Choco for Dark Store 2 by Tue 24 May to protect ₹33.5 K in revenue.",
+      "why": "Dark Store 2 currently has 244 units on hand with nothing on order, providing only 4.9 days of cover against a 3-day supplier lead time. The forecast predicts the item will run out within 7 days, putting ₹14.1 K at risk during this period due to strong demand and upcoming holiday impacts.",
+      "next_step": "Place the purchase order for 336 units of Protein Bar – Choco for Dark Store 2 by Tue 24 May."
+    },
+    "R023-ORD-DS2-FOODS_1_012": {
+      "headline": "Order 96 units of Trail Mix – Coffee (Family) for Dark Store 2 by Sun 22 May to protect ₹33.5 K in revenue.",
+      "why": "Dark Store 2 currently has 25 units on hand with nothing on order, leaving only 3 days of cover against a 3-day supplier lead time. The forecast predicts this item will run out on Thu 26 May, with a 99% chance of running out within 7 days and ₹18.9 K in revenue at risk during that period. Additionally, Memorial Day falls on 2016-05-30 and national days have historically moved this category up by about +7% in past years.",
+      "next_step": "Place the purchase order for 96 units of Trail Mix – Coffee (Family) for Dark Store 2 by Sun 22 May."
+    },
+    "R024-ORD-DS2-HOUSEHOLD_1_106": {
+      "headline": "Order 84 units of Laundry Liquid – Coffee (Regular) for Dark Store 2 by Sun 22 May to protect ₹33.5 K in revenue.",
+      "why": "Dark Store 2 currently has 62 units on hand with nothing on order, leaving only 8.7 days of cover against a 7-day supplier lead time. Without a new order, the forecast indicates the stock will run out on day 9, leading to an expected stock-out on Tue 31 May. Additionally, demand for the next 14 days is forecast to be down 36% compared to the last 14 days.",
+      "next_step": "Place the order for 84 units of Laundry Liquid – Coffee (Regular) for Dark Store 2 by Sun 22 May."
+    },
+    "R025-ORD-DS2-FOODS_3_252": {
+      "headline": "Order 288 units of Cold Brew – Coffee (Value pack) for Dark Store 2 by Mon 23 May to protect ₹33.1 K in revenue.",
+      "why": "Dark Store 2 currently has 105 units on hand with nothing on order, leaving only 2.9 days of cover against a 2-day supplier lead time and a 100% chance of running out within 7 days. The forecasted demand is 254.8 units in 7 days and 1061.3 in 28 days, with the stock-out expected on Thu 26 May. Additionally, Memorial Day on 2016-05-30 falls on day 8 and national days have historically moved this category about +9% in past years.",
+      "next_step": "Place the purchase order for 288 units of Cold Brew – Coffee (Value pack) for Dark Store 2 by Mon 23 May."
+    },
+    "R026-ORD-DS2-FOODS_3_555": {
+      "headline": "Order 240 units of Cold Brew – Spicy (Regular) for Dark Store 2 by Sun 22 May to protect ₹28.6 K in revenue.",
+      "why": "Dark Store 2 currently has 72 units on hand with nothing on order, leaving only 2.8 days of cover against a 3-day supplier lead time. The forecast indicates the stock will run out on Thu 26 May, leading to a 100% chance of running out within 7 days and ₹16.4 K in revenue at risk in that period. Additionally, Memorial Day falls on 2016-05-30, and national days have historically moved this category by about +9% in past years.",
+      "next_step": "Place the order of 240 units for Cold Brew – Spicy (Regular) for Dark Store 2 by Sun 22 May."
+    },
+    "R027-ORD-DS1-FOODS_2_347": {
+      "headline": "Order 168 Quinoa – Coffee (Value pack) for Dark Store 1 by Sun 22 May to protect ₹27.6 K in revenue.",
+      "why": "Dark Store 1 has only 25 units on hand with 2.2 days of cover, nothing on order, and a 7-day supplier lead time causing an expected stock-out on Wed 25 May. The forecast expects 73.5 units of demand in 7 days and 317.9 in 28 days, creating a 100% chance of running out within 7 days and ₹10.1 K in revenue at risk in that period. Additionally, Memorial Day falls on 2016-05-30, and national days historically moved this category about -1% in past years.",
+      "next_step": "Place the order for 168 units of Quinoa – Coffee (Value pack) by Sun 22 May."
+    },
+    "R028-ORD-DS3-HOUSEHOLD_1_106": {
+      "headline": "Order 54 units of Laundry Liquid – Coffee (Regular) for Dark Store 3 by Sun 22 May to protect ₹27.6 K in revenue.",
+      "why": "Dark Store 3 currently has 14 units on hand with nothing on order, providing only 4.3 days of cover against a 7-day supplier lead time. The expected stock-out date is Fri 27 May, and the chance of running out within 7 days is 89% with ₹7.8 K in revenue at risk in that timeframe. Additionally, forecast demand shows 22.6 units needed in 7 days and 89.3 units in 28 days.",
+      "next_step": "Place the order for 54 units of Laundry Liquid – Coffee (Regular) for Dark Store 3 by Sun 22 May."
+    },
+    "R029-PAU-DS2-FOODS_1_096": {
+      "headline": "Pause the promo on Millet Chips – Coffee (Family) at Dark Store 2 to protect ₹27.5 K in revenue.",
+      "why": "Dark Store 2 has only 3 units on hand with nothing on order, resulting in 0.4 days of cover against a 3-day supplier lead time, creating a 100% chance of running out within 7 days. The forecast indicates the stock will run out on Mon 23 May with no new order. Pausing the promo protects ₹27.5 K of revenue at risk.",
+      "next_step": "Pause the promotion for Millet Chips – Coffee (Family) at Dark Store 2."
+    },
+    "R030-ORD-DS3-FOODS_3_039": {
+      "headline": "Order 108 units of Peanut Butter – Lemon (Regular) for Dark Store 3 by Sun 22 May to protect ₹27.2 K in revenue.",
+      "why": "Dark Store 3 has only 7 units on hand with nothing currently on order, resulting in 1 days of cover against a 5-day supplier lead time and an expected stock-out on Tue 24 May. The chance of running out within 7 days is 100%, putting ₹15.6 K at risk in 7 days out of a total revenue protected of ₹27.2 K. Furthermore, forecast demand indicates 49.2 units are needed in 7 days and 196.3 units in 28 days.",
+      "next_step": "Place the order for 108 units of Peanut Butter – Lemon (Regular) for Dark Store 3 by Sun 22 May."
+    }
+  }
+}

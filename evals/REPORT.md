@@ -1,6 +1,6 @@
 # Eval report
 
-_Generated 2026-12-05T17:46:04.541Z · AI mode: **mock**_
+_Generated 2026-12-07T15:22:19.518Z · AI mode: **mock**_
 
 | Suite | Metric | Value | Target | Pass |
 |---|---|---|---|---|
@@ -18,9 +18,9 @@ _Generated 2026-12-05T17:46:04.541Z · AI mode: **mock**_
 | inventory | Less stock held than the simple rule | 23.5% | ≥ 5% | ✅ |
 | optimiser | Browser plan vs exact PuLP optimum (worst of 5 budgets) | 0.631% | ≤ 1% | ✅ |
 | optimiser | Revenue protected vs “biggest risk first” | 24.1% | ≥ 5% | ✅ |
-| optimiser | Slowest solve in the browser path | 101 ms | – | – |
+| optimiser | Slowest solve in the browser path | 103 ms | – | – |
 | agent | AI-written numbers that match the tables | 100% | ≥ 100% | ✅ |
-| agent | Saved demo answers checked | 5 | – | – |
+| agent | Saved demo answers checked | 41 | – | – |
 | scenarios | Scenario maths: invariant violations | 0 | ≤ 0 | ✅ |
 
 ## Notes
@@ -39,6 +39,6 @@ _Generated 2026-12-05T17:46:04.541Z · AI mode: **mock**_
 - **Browser plan vs exact PuLP optimum (worst of 5 budgets)** – The in-browser LP (relaxation plus rounding) is scored on the same objective as the exact PuLP/HiGHS solution at 5 budget levels; the worst gap is shown. Target: within 1%.
 - **Revenue protected vs “biggest risk first”** – Average over the 5 budgets: what the optimiser protects compared with funding the highest-risk lines first at the same budget (min 0.2%, max 43.7%). The gap closes as the budget reaches the full order.
 - **Slowest solve in the browser path** – Measured here in Node on the full 411-line order; the Reorder desk runs the same code in a web worker so the slider never freezes. Depends on the machine, so no target.
-- **AI-written numbers that match the tables** – 46 of 46 texts have every number inside ±1% of the planner’s facts (5 saved demo answers, 41 template wordings). The model only phrases facts; at request time any text that fails this check is replaced by template wording.
-- **Saved demo answers checked** – Answers saved in fixtures/ai. Until npm run ai:record is run with a Gemini key these are hand-written placeholders, not model output, and the UI labels them “saved demo”; after it, this eval checks the real model answers.
+- **AI-written numbers that match the tables** – 82 of 82 texts have every number inside ±1% of the planner’s facts (41 saved demo answers, 41 template wordings). The model only phrases facts; at request time any text that fails this check is replaced by template wording.
+- **Saved demo answers checked** – Answers saved in fixtures/ai, recorded from Gemini with npm run ai:record and checked here against the planner’s numbers. ₹ figures use the exchange rate of the day, so a saved answer is shown only while the rate stays within 1% of the one it was recorded at; otherwise the template wording is used.
 - **Scenario maths: invariant violations** – 3001 checks across all 750 series: neutral equals baseline, longer lead time never lowers the reorder point, higher service never lowers safety stock, more demand never moves a stock-out later, lead time alone does not change who runs out within 7 days.

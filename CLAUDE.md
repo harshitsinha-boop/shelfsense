@@ -63,7 +63,7 @@ It is the single place that turns the starter into an app: `name`, `tagline`, `r
 ## ShelfSense rules
 - **Raw data is read-only.** `data/raw/` (M5 CSVs, gitignored) is never modified or deleted. The pipeline opens raw files only through `pipeline/common.raw_path()` inside `raw_readonly()`, which aborts if anything there changes. Restore a missing file from the M5 zip; never re-create it.
 - **One process per `.data/pglite`.** Stop `npm run dev` before running `eval`, `db:load` or `ai:record`, or restart it afterwards; otherwise the dev server shows a stale database.
-- **AI only phrases facts.** Every AI task passes structured facts; the answer is checked with `grounded()` (exact for supplier emails, ±1% elsewhere) and replaced by template wording if it fails. Saved answers in `fixtures/ai/` are hand-written placeholders until `npm run ai:record` is run with a Gemini key, and the UI labels them "saved demo".
+- **AI only phrases facts.** Every AI task passes structured facts; the answer is checked with `grounded()` (exact for supplier emails, ±1% elsewhere) and replaced by template wording if it fails. Saved answers in `fixtures/ai/` are real Gemini output from `npm run ai:record`; unit tests use their own fixed answers in `tests/fixtures-ai/` (via `AI_FIXTURES_DIR`) so re-recording never breaks them.
 - **Money** is stored in USD and shown in ₹ at the live Frankfurter rate (`getRate`, with a fixed fallback).
 - **Demo "today"** is 2016-05-22, the last day of real data; the holdout is the 28 days before it.
 - **Shared planner maths.** The browser worker (`app/reorder/po.worker.ts`) is reused by `/scenarios`; any change under `lib/planning/` must keep `npm test` and the PuLP-gap eval (≤ 1%) passing.
