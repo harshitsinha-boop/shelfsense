@@ -15,3 +15,4 @@ data/interim
 evals/promptfoo/.build
 evals/promptfoo/results.json
 .claude/
+.env*

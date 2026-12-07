@@ -5,7 +5,7 @@
 export const APP = {
   name: 'ShelfSense',
   tagline: 'Never run out, never over-stock.',
-  repoUrl: 'https://github.com/YOUR-USER/shelfsense',
+  repoUrl: 'https://github.com/harshitsinha-boop/shelfsense',
   problem: 'A D2C brand with a few dark stores either runs out of the fast sellers or ties its cash up in slow ones, because the reorder call is made by gut on a spreadsheet.',
   agent: 'ShelfSense forecasts demand for every SKU in every dark store, works out when each one hits zero, and plans this week’s purchase order inside the cash you have.',
   dataNote: {

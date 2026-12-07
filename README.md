@@ -1,5 +1,5 @@
 # ShelfSense
-<!-- CI badge: add once the GitHub repo exists -->
+[![CI](https://github.com/harshitsinha-boop/shelfsense/actions/workflows/ci.yml/badge.svg)](https://github.com/harshitsinha-boop/shelfsense/actions/workflows/ci.yml)
 > **Never run out, never over-stock.** An AI planner that forecasts every SKU in every dark store, tells you what to reorder this week inside your cash budget, and explains why.
 
 ![30-second demo GIF](docs/demo.gif) <!-- placeholder: record and drop docs/demo.gif -->
@@ -97,7 +97,7 @@ Vercel Hobby · Neon Free · Gemini API free tier · GitHub public repos · brow
 
 ## Run locally (no keys, no accounts)
 ```bash
-git clone <this-repo> && cd shelfsense
+git clone https://github.com/harshitsinha-boop/shelfsense && cd shelfsense
 npm install
 npm run dev          # migrates + loads demo data + runs evals, then starts http://localhost:3000
 npm test             # 110 unit tests
@@ -126,7 +126,8 @@ Manual equivalents: `npm run ai:models`, `npm run db:migrate && npm run db:load`
 | `db:migrate` / `db:load` | Apply `db/migrations/*.sql` / bulk-load `data/processed/*.csv` |
 | `ai:models` | List Gemini models, pick Flash + Pro (`--write` saves to `.env.local`) |
 | `ai:record` | Regenerate `fixtures/ai/*.json` from live Gemini (supplier notes, top 30 recommendations, scenario presets, memo) |
-| `eval` | Run evals → `evals/REPORT.md` + `eval_results` table |
+| `eval` | Run evals → `evals/REPORT.md` + `eval_results` table (local database) |
+| `eval:push` | Copy the local eval results into Neon (the eval reads ~550k rows, too big for Neon's HTTP driver, so it runs locally) |
 | `send:test` | Send one live test message to yourself (`slack`, `telegram`, `email`, `whatsapp`, `langfuse`) |
 | `smoke` | Check home, data, reorder, scenarios and `/evals` on any URL |
 

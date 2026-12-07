@@ -13,12 +13,14 @@ CREATE TABLE IF NOT EXISTS skus (
 
 CREATE TABLE IF NOT EXISTS suppliers (
   supplier_id TEXT PRIMARY KEY, name TEXT NOT NULL, lead_time_days INTEGER NOT NULL,
-  truck_capacity_units INTEGER NOT NULL);   -- weekly truck capacity, SIMULATED
+-- weekly truck capacity, SIMULATED
+  truck_capacity_units INTEGER NOT NULL);
 
 CREATE TABLE IF NOT EXISTS daily_sales (
   sku_id TEXT NOT NULL, store_id TEXT NOT NULL, date DATE NOT NULL,
   units INTEGER NOT NULL, price_usd DOUBLE PRECISION NOT NULL,
-  PRIMARY KEY (sku_id, store_id, date));          -- REAL M5 sales + prices
+-- REAL M5 sales + prices
+  PRIMARY KEY (sku_id, store_id, date));
 
 CREATE TABLE IF NOT EXISTS calendar_days (
   date DATE PRIMARY KEY, event_name_1 TEXT, event_type_1 TEXT, event_name_2 TEXT, event_type_2 TEXT,
@@ -26,7 +28,8 @@ CREATE TABLE IF NOT EXISTS calendar_days (
 
 CREATE TABLE IF NOT EXISTS weather (
   state_id TEXT NOT NULL, date DATE NOT NULL, tmax_c DOUBLE PRECISION, tmin_c DOUBLE PRECISION, precip_mm DOUBLE PRECISION,
-  PRIMARY KEY (state_id, date));                  -- Open-Meteo, state-level proxy city
+-- Open-Meteo, state-level proxy city
+  PRIMARY KEY (state_id, date));
 
 CREATE TABLE IF NOT EXISTS forecasts (
   sku_id TEXT NOT NULL, store_id TEXT NOT NULL, date DATE NOT NULL, kind TEXT NOT NULL,   -- 'backtest' | 'live'

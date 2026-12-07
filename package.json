@@ -21,6 +21,7 @@
     "ai:models": "tsx scripts/ai-models.ts",
     "ai:record": "tsx scripts/ai-record.ts",
     "eval": "tsx evals/harness.ts",
+    "eval:push": "tsx scripts/evals-to-neon.ts",
     "smoke": "tsx scripts/smoke-test.ts",
     "setup:keys": "tsx scripts/setup-keys.ts",
     "data:prep": "if [ -x .venv/bin/python ]; then .venv/bin/python pipeline/run.py; else python3 pipeline/run.py; fi",
