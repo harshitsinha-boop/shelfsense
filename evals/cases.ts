@@ -116,7 +116,7 @@ export async function groundingCase(): Promise<EvalMetric[]> {
   const bad: string[] = [];
   let saved = 0, tmpl = 0, ok = 0;
   const check = (label: string, text: string, allowed: number[], tol: number, isSaved: boolean) => {
-    isSaved ? saved++ : tmpl++;
+    if (isSaved) saved++; else tmpl++;
     if (grounded(text, allowed, tol)) ok++; else bad.push(label);
   };
 

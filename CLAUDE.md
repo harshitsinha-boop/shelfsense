@@ -67,3 +67,10 @@ It is the single place that turns the starter into an app: `name`, `tagline`, `r
 - **Money** is stored in USD and shown in ₹ at the live Frankfurter rate (`getRate`, with a fixed fallback).
 - **Demo "today"** is 2016-05-22, the last day of real data; the holdout is the 28 days before it.
 - **Shared planner maths.** The browser worker (`app/reorder/po.worker.ts`) is reused by `/scenarios`; any change under `lib/planning/` must keep `npm test` and the PuLP-gap eval (≤ 1%) passing.
+
+## Look and feel (neubrutalism)
+- Paper canvas, 2px ink borders and hard offset shadows (`--nb-sh-sm/md/lg`) on every surface; all tokens live at the top of `app/globals.css`. CoreUI is still the component layer; we override its variables and classes rather than forking it.
+- Colour means something, and it is the same on every page: pink = brand and primary action, coral = about to run out, canary = watch, mint = healthy, lilac = overstock / AI. Text on a bright fill is always black (`--nb-on-fill`), in light and dark.
+- Fonts: Archivo Black for headings and big numbers, Space Grotesk for body, Space Mono for numbers and meta. They come from `next/font/google` in `app/layout.tsx`.
+- Icons are inline SVG in `components/Icons.tsx` (no icon font). Charts read their colours from `useChartTheme()` in `components/SkuCharts.tsx`.
+- Light is the default; dark is opt-in through the toggle and never follows the OS setting.

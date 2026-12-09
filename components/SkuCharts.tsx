@@ -2,9 +2,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CCard, CCardBody, CCardHeader, CFormSwitch } from '@coreui/react';
 import { CChart } from '@coreui/react-chartjs';
+import { Chart as ChartJS } from 'chart.js';
 import { fmtDay } from '@/lib/actions';
 import { firstZeroDay, projectStock } from '@/lib/planning/projection';
 import type { SkuDetail, SkuStore } from '@/lib/sku';
+
+/** Canvas text can't read CSS variables, so set the house fonts once. */
+ChartJS.defaults.font.family = '"Space Mono", ui-monospace, monospace';
+ChartJS.defaults.font.size = 11;
 
 /** Light/dark colours for canvas charts (CSS variables don't reach a canvas). Follows the app's theme toggle. */
 export function useChartTheme() {
@@ -17,8 +22,8 @@ export function useChartTheme() {
     return () => mo.disconnect();
   }, []);
   return dark
-    ? { text: '#c4c9d4', grid: 'rgba(255,255,255,.08)', actual: '#e6e9ef', marker: 'rgba(230,233,239,.45)', forecast: '#9f8cff', bandLive: 'rgba(159,140,255,.22)', bandBt: 'rgba(255,171,64,.20)', btLine: '#ffb04a', temp: '#5ec2ff', price: '#7ddc9a' }
-    : { text: '#5b6472', grid: 'rgba(0,0,0,.07)', actual: '#1f2733', marker: 'rgba(31,39,51,.45)', forecast: '#321fdb', bandLive: 'rgba(50,31,219,.13)', bandBt: 'rgba(245,140,20,.18)', btLine: '#e07b00', temp: '#0b84c6', price: '#1e8e46' };
+    ? { text: '#d8d2c4', grid: 'rgba(253,249,240,.12)', actual: '#fdf9f0', marker: 'rgba(253,249,240,.55)', forecast: '#ff6aa0', bandLive: 'rgba(255,106,160,.22)', bandBt: 'rgba(200,162,255,.22)', btLine: '#c8a2ff', temp: '#7cc8ff', price: '#3ddc97', ink: '#fdf9f0' }
+    : { text: '#3b3731', grid: 'rgba(17,17,17,.09)', actual: '#111111', marker: 'rgba(17,17,17,.5)', forecast: '#ff3d81', bandLive: 'rgba(255,61,129,.18)', bandBt: 'rgba(200,162,255,.35)', btLine: '#8a55f0', temp: '#1f9bff', price: '#14a86b', ink: '#111111' };
 }
 
 interface Mark { index: number; label: string; color: string; row?: number; solid?: boolean }
@@ -32,7 +37,7 @@ const markerPlugin = {
     const { ctx, chartArea, scales } = chart;
     const x = scales.x;
     ctx.save();
-    ctx.font = '11px system-ui, sans-serif';
+    ctx.font = '700 11px "Space Mono", ui-monospace, monospace';
     ctx.textBaseline = 'top';
     const rowEnd: number[] = [];                 // right edge (px) of the last label drawn on each row, so labels never overlap
     for (const m of marks) {
@@ -146,12 +151,12 @@ export function StockChart({ store, asOf }: { store: SkuStore; asOf: string }) {
     ];
     if (withOrder) datasets.push({ label: 'Stock if the recommended order is placed', data: withOrder.map((v) => Math.round(v)), borderColor: t.price, borderDash: [6, 4], borderWidth: 2.2, pointRadius: 0, tension: 0.1, order: 1 });
     datasets.push(
-      { label: 'Reorder point', data: flat(p.rop), borderColor: '#f59e0b', borderDash: [2, 3], borderWidth: 1.6, pointRadius: 0, order: 3 },
-      { label: 'Safety stock', data: flat(p.safetyStock), borderColor: '#e55353', borderDash: [1, 3], borderWidth: 1.4, pointRadius: 0, order: 4 },
+      { label: 'Reorder point', data: flat(p.rop), borderColor: '#e0a800', borderDash: [2, 3], borderWidth: 1.6, pointRadius: 0, order: 3 },
+      { label: 'Safety stock', data: flat(p.safetyStock), borderColor: '#ff6b5e', borderDash: [1, 3], borderWidth: 1.4, pointRadius: 0, order: 4 },
     );
     const marks: Mark[] = [];
     const zero = firstZeroDay(noOrder);
-    if (zero > 0) marks.push({ index: zero - 1, label: `Runs out ${fmtDay(dates[zero - 1])}`, color: '#e55353', solid: true });
+    if (zero > 0) marks.push({ index: zero - 1, label: `Runs out ${fmtDay(dates[zero - 1])}`, color: '#ff6b5e', solid: true });
     if (p.needsOrder && p.orderByDay >= 0 && p.orderByDay < f.length) marks.push({ index: Math.max(0, p.orderByDay - 1), label: p.orderByDay === 0 ? 'Order today' : `Order by ${fmtDay(dates[p.orderByDay - 1])}`, color: t.forecast, row: 1 });
     if (withOrder && orderDay <= f.length) marks.push({ index: orderDay - 1, label: 'Order arrives', color: t.price, row: 2 });
     if (existing.length && existing[0].day <= f.length) marks.push({ index: existing[0].day - 1, label: 'Open PO arrives', color: t.marker, row: 3 });

@@ -6,6 +6,8 @@ export const APP = {
   name: 'ShelfSense',
   tagline: 'Never run out, never over-stock.',
   repoUrl: 'https://github.com/harshitsinha-boop/shelfsense',
+  /** Facts shown in the top bar and sidebar (the data is fixed). */
+  facts: { today: 'Sun 22 May 2016', stores: 3, skus: 250, lines: 750 },
   problem: 'A D2C brand with a few dark stores either runs out of the fast sellers or ties its cash up in slow ones, because the reorder call is made by gut on a spreadsheet.',
   agent: 'ShelfSense forecasts demand for every SKU in every dark store, works out when each one hits zero, and plans this week’s purchase order inside the cash you have.',
   dataNote: {
@@ -15,14 +17,14 @@ export const APP = {
     simulated: 'current stock, supplier lead times, minimum orders, pack sizes and truck capacity (seeded, see config/supply.json). Product names and categories are relabelled. Money is shown in ₹ at the day’s USD→INR rate. “Today” is fixed at 22 May 2016, the last day of real data. AI text uses saved demo answers unless AI_MODE=live.',
   },
   nav: [
-    { href: '/', label: 'Control tower', icon: 'cilSpeedometer' },
-    { href: '/reorder', label: 'Reorder desk', icon: 'cilBasket' },
-    { href: '/scenarios', label: 'Scenarios', icon: 'cilLoopCircular' },
-    { href: '/memo', label: 'Weekly memo', icon: 'cilNotes' },
-    { href: '/accuracy', label: 'Accuracy', icon: 'cilChartLine' },
-    { href: '/how-it-works', label: 'How it works', icon: 'cilLightbulb' },
-    { href: '/automations', label: 'Automations', icon: 'cilBolt' },
-    { href: '/evals', label: 'Evals', icon: 'cilTask' },
+    { href: '/', label: 'Control tower', icon: 'tower' },
+    { href: '/reorder', label: 'Reorder desk', icon: 'basket' },
+    { href: '/scenarios', label: 'Scenarios', icon: 'scenario' },
+    { href: '/memo', label: 'Weekly memo', icon: 'memo' },
+    { href: '/accuracy', label: 'Accuracy', icon: 'accuracy' },
+    { href: '/how-it-works', label: 'How it works', icon: 'bulb' },
+    { href: '/automations', label: 'Automations', icon: 'bolt' },
+    { href: '/evals', label: 'Evals', icon: 'evals' },
   ],
   tour: [
     { selector: '[data-tour="hero"]', title: 'The story in 3 lines', text: 'The problem, what the agent does, and how well it works, measured on held-out days, not claimed.' },

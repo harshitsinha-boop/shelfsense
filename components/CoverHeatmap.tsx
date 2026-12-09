@@ -56,9 +56,9 @@ export function CoverHeatmap({ cells, stores, pageSize = 40 }: { cells: HeatCell
         <span className="small text-body-secondary ms-auto">{view.length} of {rows.length} products</span>
       </div>
 
-      <div className="d-flex flex-wrap gap-3 small mb-2" aria-label="Legend">
+      <div className="heat-legend d-flex flex-wrap gap-2 small mb-3" aria-label="Legend">
         {(Object.keys(STATUS_LABEL) as CoverStatus[]).map((s) => (
-          <span key={s}><span className={`heat-swatch heat-${s}`} aria-hidden /> {STATUS_LABEL[s]} <b>({counts[s]})</b></span>
+          <span key={s}><span className={`heat-swatch heat-${s}`} aria-hidden />{STATUS_LABEL[s]} <b>{counts[s]}</b></span>
         ))}
       </div>
 

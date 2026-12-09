@@ -21,7 +21,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       {children}
       <CToaster placement="top-end" className="p-3" style={{ zIndex: 2000 }}>
         {toasts.map((t) => (
-          <CToast key={t.id} autohide delay={5000} visible color={t.color} className="text-white align-items-center border-0" onClose={() => setToasts((x) => x.filter((y) => y.id !== t.id))}>
+          <CToast key={t.id} autohide delay={5000} visible color={t.color} className="align-items-center" onClose={() => setToasts((x) => x.filter((y) => y.id !== t.id))}>
             <CToastBody role="status">{t.msg}</CToastBody>
           </CToast>
         ))}

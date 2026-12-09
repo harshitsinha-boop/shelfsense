@@ -1,6 +1,7 @@
 'use client';
 import { CButton } from '@coreui/react';
 import Link from 'next/link';
+import { Icon } from './Icons';
 
 export function EmptyState({
   title,
@@ -19,7 +20,7 @@ export function EmptyState({
 }) {
   return (
     <div className="text-center py-5 px-3" role="status">
-      <div className="display-6 mb-2" aria-hidden>📭</div>
+      <div className="empty-art" aria-hidden><Icon name="box" size={40} /></div>
       <h2 className="h5">{title}</h2>
       {text && <p className="text-body-secondary mx-auto" style={{ maxWidth: 480 }}>{text}</p>}
       {actionLabel && onAction && (

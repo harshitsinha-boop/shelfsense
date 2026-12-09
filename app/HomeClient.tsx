@@ -15,6 +15,7 @@ import { StatusPill, type Tone } from '@/components/StatusPill';
 import { WhyPanel } from '@/components/WhyPanel';
 import { EmptyState } from '@/components/EmptyState';
 import { CoverHeatmap, type HeatStore } from '@/components/CoverHeatmap';
+import { Icon } from '@/components/Icons';
 import type { HeatCell } from '@/lib/sku';
 
 const TYPE: Record<ActionRow['type'], { label: string; tone: Tone }> = {
@@ -51,25 +52,37 @@ export function HomeClient({ kpis, protect, markdown, cells, stores, headline, u
   return (
     <>
       <DataNoteBanner />
-      <CCard className="hero-card mb-4" data-tour="hero">
-        <CCardBody className="p-4">
-          <h1 className="h3 mb-1">{APP.name}</h1>
-          <p className="mb-3 opacity-75">{APP.tagline}</p>
+      <CCard className="nb-hero" data-tour="hero">
+        <CCardBody>
+          <div className="nb-hero-badge" aria-hidden>Dark<br />store<br />brain</div>
+          <span className="nb-kicker">D2C demand planning · {APP.facts.stores} dark stores</span>
+          <h1>Never <span className="hl">run out</span>,<br />never over-stock.</h1>
+          <p className="tagline">{APP.agent}</p>
           <CRow className="g-3 mb-3">
-            <CCol md={6} className="hero-step"><small>The problem</small><div>{APP.problem}</div></CCol>
-            <CCol md={6} className="hero-step"><small>What this agent does</small><div>{APP.agent}</div></CCol>
+            <CCol md={6}><div className="nb-sticker"><span className="nb-kicker">The problem</span><p>{APP.problem}</p></div></CCol>
+            <CCol md={6}><div className="nb-sticker"><span className="nb-kicker">The weekly loop</span><p>Forecast every SKU × store, find the day each one hits zero, then spend this week’s cash where it protects the most revenue. A human approves the PO.</p></div></CCol>
           </CRow>
-          <div className="hero-step mb-2"><small>The result, in numbers</small></div>
+          <div className="mb-2"><span className="nb-kicker">The result, in numbers</span></div>
           <CRow className="g-3 mb-4">
-            {headline.length ? headline.slice(0, 3).map((h) => (
-              <CCol sm={4} key={h.metric}><div className="hero-metric"><b>{h.value}{h.unit}</b><span className="small">{h.label}</span></div></CCol>
-            )) : <CCol><div className="hero-metric small">No eval results yet – run <code>npm run eval</code>.</div></CCol>}
+            {headline.length ? headline.slice(0, 3).map((h, i) => (
+              <CCol sm={4} key={h.metric}><div className="nb-metric" style={{ background: ['var(--nb-mint)', 'var(--nb-lilac)', 'var(--nb-pink)'][i % 3] }}><b>{h.value}{h.unit}</b><span>{h.label}</span></div></CCol>
+            )) : <CCol><div className="nb-sticker small">No eval results yet – run <code>npm run eval</code>.</div></CCol>}
           </CRow>
           <div className="d-flex gap-2 flex-wrap">
-            <CButton color="light" onClick={startTour}>▶ Take the 60-second tour</CButton>
+            <CButton color="light" size="lg" onClick={startTour}><Icon name="play" size={14} />Take the 60-second tour</CButton>
+            <Link href="/reorder" className="btn btn-lg btn-light" style={{ background: '#fff', color: '#111', boxShadow: '4px 4px 0 #111' }}>Plan this week’s PO <Icon name="arrowUpRight" size={16} /></Link>
           </div>
         </CCardBody>
       </CCard>
+
+      <div className="nb-tape" aria-hidden>
+        <div className="nb-tape-track">
+          {[0, 1].map((k) => (
+            <span key={k}>
+              <i>★</i>Never run out <i>★</i><b className="y">Never over-stock</b> <i>★</i><b className="m">Forecast every SKU × store</b> <i>★</i><b className="c">Spot the stock-out day</b> <i>★</i><b className="l">Spend cash where it counts</b> <i>★</i>A human approves the PO <i>★</i><b className="y">Dark store 1 · 2 · 3</b> <i>★</i><b className="m">Honest backtest, real LightGBM</b> </span>
+          ))}
+        </div>
+      </div>
 
       {!kpis || kpis.seriesTotal === 0 ? (
         <CCard><CCardBody><EmptyState title="No data loaded yet" text="Load the demo data to see stock-out risk, actions and the purchase plan." actionLabel="Load demo data" onAction={loadDemo} busy={loadingDemo} /></CCardBody></CCard>
@@ -77,10 +90,10 @@ export function HomeClient({ kpis, protect, markdown, cells, stores, headline, u
         <>
           <p className="small text-body-secondary mb-2">Today is <b>{fmtDay(asOf)} 2016</b>, the last day of real sales in the data. {fxNote}.</p>
           <CRow className="g-3 mb-4" data-tour="kpis">
-            <CCol sm={6} lg={3}><KpiCard label="Lines about to stock out" term="stock-out" value={kpis.atRiskLines} sub={`of ${kpis.seriesTotal} SKU × store lines, within 7 days`} tone="danger" /></CCol>
-            <CCol sm={6} lg={3}><KpiCard label="Revenue at risk" term="revenue at risk" value={inr(kpis.revenueAtRiskUsd * usdToInr)} sub="expected sales lost in 7 days without orders" tone="warning" /></CCol>
-            <CCol sm={6} lg={3}><KpiCard label="Cash stuck in overstock" term="overstock" value={inr(kpis.overstockUsd * usdToInr)} sub="at cost, beyond 4 weeks of demand + safety stock" tone="info" /></CCol>
-            <CCol sm={6} lg={3}><KpiCard label="Forecast vs naive" term="forecast vs naive" value={kpis.betterThanNaive === null ? '–' : pct(kpis.betterThanNaive)} sub={kpis.wape === null || kpis.wapeNaive === null ? undefined : `better: error ${kpis.wape.toFixed(2)} vs ${kpis.wapeNaive.toFixed(2)} (WAPE, 28 held-out days)`} tone="success" /></CCol>
+            <CCol sm={6} lg={3}><KpiCard label="Lines about to stock out" term="stock-out" value={kpis.atRiskLines} sub={`of ${kpis.seriesTotal} SKU × store lines, within 7 days`} tone="danger" icon="alert" chip={{ text: `${((kpis.atRiskLines / Math.max(1, kpis.seriesTotal)) * 100).toFixed(0)}% of lines`, tone: 'coral' }} /></CCol>
+            <CCol sm={6} lg={3}><KpiCard label="Revenue at risk" term="revenue at risk" value={inr(kpis.revenueAtRiskUsd * usdToInr)} sub="expected sales lost in 7 days without orders" tone="warning" icon="rupee" chip={{ text: 'next 7 days', tone: 'yellow' }} /></CCol>
+            <CCol sm={6} lg={3}><KpiCard label="Cash stuck in overstock" term="overstock" value={inr(kpis.overstockUsd * usdToInr)} sub="at cost, beyond 4 weeks of demand + safety stock" tone="info" icon="layers" chip={{ text: 'cash tied up', tone: 'lilac' }} /></CCol>
+            <CCol sm={6} lg={3}><KpiCard label="Forecast vs naive" term="forecast vs naive" value={kpis.betterThanNaive === null ? '–' : pct(kpis.betterThanNaive)} sub={kpis.wape === null || kpis.wapeNaive === null ? undefined : `better: error ${kpis.wape.toFixed(2)} vs ${kpis.wapeNaive.toFixed(2)} (WAPE, 28 held-out days)`} tone="success" icon="trend" chip={kpis.betterThanNaive === null ? undefined : { text: `▲ ${pct(kpis.betterThanNaive)} better`, tone: 'mint' }} /></CCol>
           </CRow>
 
           <CCard className="mb-4">
