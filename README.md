@@ -2,9 +2,9 @@
 [![CI](https://github.com/harshitsinha-boop/shelfsense/actions/workflows/ci.yml/badge.svg)](https://github.com/harshitsinha-boop/shelfsense/actions/workflows/ci.yml)
 > **Never run out, never over-stock.** An AI planner that forecasts every SKU in every dark store, tells you what to reorder this week inside your cash budget, and explains why.
 
-![30-second demo GIF](docs/demo.gif) <!-- placeholder: record and drop docs/demo.gif -->
+![ShelfSense demo: control tower, SKU detail, reorder desk budget slider, scenarios, weekly memo, accuracy](docs/demo.gif)
 
-**Live demo:** _add after deploy_ · **Demo video:** _add_
+**Live demo:** https://shelfsense-harshit-a8cf.vercel.app · **Demo script:** [docs/DEMO.md](docs/DEMO.md)
 
 ## The problem
 A D2C brand with a few dark stores either runs out of its fast sellers or ties cash up in slow ones, because the weekly reorder call is made by gut on a spreadsheet.
